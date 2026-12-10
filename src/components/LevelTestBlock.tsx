@@ -17,7 +17,7 @@ export async function LevelTestBlock() {
             sizes="(max-width: 1120px) 100vw, 50vw"
             className="object-cover transition-transform duration-800 group-hover/zoom:scale-106"
           />
-          <span className="absolute top-5 left-5 flex size-28 flex-col items-center justify-center rounded-full bg-gold text-navy shadow-badge md:top-8 md:left-8 md:size-[132px]">
+          <span className="absolute top-5 left-5 flex size-28 flex-col items-center justify-center rounded-full bg-gold text-white shadow-badge md:top-8 md:left-8 md:size-[132px]">
             <b className="font-heading text-4xl leading-none font-extrabold md:text-[46px]">
               {t("badgePrice")}
             </b>

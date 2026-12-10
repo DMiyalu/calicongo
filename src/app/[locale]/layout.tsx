@@ -29,7 +29,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("homeDescription"),
     applicationName: "myCALI",
     appleWebApp: { capable: true, title: "myCALI", statusBarStyle: "black-translucent" },
-    icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
   };
 }
 

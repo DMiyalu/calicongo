@@ -2,7 +2,7 @@
  * - fichiers statiques (_next/static, images, polices) : cache d'abord ;
  * - pages : réseau d'abord, puis dernière version en cache si hors ligne.
  * Incrémentez VERSION pour invalider les caches. */
-const VERSION = "cali-v1";
+const VERSION = "cali-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 

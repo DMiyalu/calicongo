@@ -24,7 +24,7 @@ function Badge({ className }: { className: string }) {
   return (
     <span
       aria-hidden
-      className={`flex flex-none items-center justify-center rounded-full bg-gold font-heading font-extrabold text-navy ${className}`}
+      className={`flex flex-none items-center justify-center rounded-full bg-gold font-heading font-extrabold text-white ${className}`}
     >
       MZ
     </span>
