@@ -1,26 +1,321 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================================
+   Design system CALI : tokens extraits de la maquette (Main.dc.html).
+   Aucune couleur ne doit être codée en dur ailleurs que dans ce fichier.
+   ========================================================================= */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* --- Couleurs principales (PROMPT.md) --- */
+  --color-navy: #0d132d;
+  --color-navy-deep: #0a0f22;
+  --color-navy-soft: #1a2142;
+  --color-glory: #0a3161;
+  --color-gold: #b2975e;
+  --color-gold-light: #d9c59a;
+  --color-ivory: #f6f3ec;
+  --color-mist: #f3f4f7;
+  --color-ink: #0d132d;
+  --color-ink-soft: #1f2638;
+  --color-slate: #3d4559;
+  --color-body: #4a5265;
+  --color-muted: #5a6170;
+  --color-dim: #5a6170; /* foncé pour le contraste AA (4,5:1) sur cream et sand */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* --- Neutres des cartes et contrôles (landing) --- */
+  --color-line: #e4e6ec;
+  --color-track: #d9dce4;
+  --color-line-strong: #c5c9d3;
+  --color-footer-link: rgb(205 212 226 / 0.6);
+
+  /* --- Pages campus, inscription, connexion --- */
+  --color-cream: #f8f6f1;
+  --color-paper: #f3f1ec;
+  --color-sand: #f1e8d4;
+  --color-sand-line: #ece7dc;
+  --color-stone-line: #e6e1d6;
+  --color-stone: #cfc8ba;
+  --color-segment: #eeeae1;
+  --color-bronze: #8a6d33;
+  --color-bronze-deep: #6b5224;
+  --color-sky: #e3eaf6;
+  --color-sky-soft: #f4f7fc;
+  --color-sky-line: #dce4f2;
+  --color-sky-ink: #1e3a6b;
+  --color-select: #f5f7fb;
+
+  /* --- États --- */
+  --color-success: #1f7a45;
+  --color-success-soft: #e3f2e8;
+  --color-danger: #a33a2b;
+  --color-danger-soft: #fbede9;
+  --color-danger-ink: #8a2d20;
+  --color-online: #3ccb7f;
+  --color-whatsapp: #1a7a43; /* contraste AA avec le texte blanc */
+
+  /* --- Typographie --- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --text-display: clamp(3.5rem, 15vw, 11.5rem); /* « Let’s talk. » ≈ 184px */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-campus-hero: clamp(3.5rem, 1rem + 9vw, 8.25rem); /* 132px */
+  --text-campus-hero--line-height: 1;
+  --text-campus-hero--letter-spacing: -0.045em;
+  --text-section: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem); /* 76px */
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.035em;
+  --text-section-sm: clamp(2.5rem, 1.2rem + 4vw, 4.25rem); /* 68px */
+  --text-section-sm--line-height: 1.02;
+  --text-section-sm--letter-spacing: -0.035em;
+  --text-page-title: clamp(2rem, 1.4rem + 2vw, 3.25rem); /* 52px */
+  --text-page-title--line-height: 1.05;
+  --text-page-title--letter-spacing: -0.02em;
+  --text-title: clamp(2rem, 1.5rem + 1.6vw, 2.5rem); /* 40px : titres des pages secondaires */
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-title-sm: clamp(1.625rem, 1.3rem + 1vw, 2rem); /* 32px */
+  --text-title-sm--line-height: 1.15;
+  --text-card-title: 1.625rem; /* 26px */
+  --text-card-title--line-height: 1.2;
+  --text-campus-name: 2.375rem; /* 38px */
+  --text-campus-name-fluid: clamp(1.75rem, 2.3vw, 2.375rem); /* cartes étroites */
+  --text-campus-name-fluid--line-height: 1.05;
+  --text-campus-name--line-height: 1.05;
+  --text-lead: clamp(1.25rem, 1rem + 0.9vw, 1.5625rem); /* 25px */
+  --text-lead--line-height: 1.5;
+  --text-date: 1.375rem; /* 22px */
+  --text-link: 1.0625rem; /* 17px */
+  --text-link--line-height: 1.3;
+  --text-small: 0.9375rem; /* 15px */
+  --text-caption: 0.8125rem; /* 13px */
+
+  --tracking-eyebrow: 0.14em;
+  --tracking-tight-heading: -0.02em;
+
+  /* --- Ombres --- */
+  --shadow-card-hover: 0 24px 48px rgb(13 19 45 / 0.16);
+  --shadow-header: 0 8px 30px rgb(0 0 0 / 0.25);
+  --shadow-tag: 0 6px 18px rgb(0 0 0 / 0.15);
+  --shadow-badge: 0 18px 40px rgb(0 0 0 / 0.3);
+  --shadow-zola: 0 30px 70px rgb(0 0 0 / 0.35);
+  --shadow-zola-btn: 0 10px 26px rgb(0 0 0 / 0.3);
+  --shadow-zola-btn-hover: 0 16px 34px rgb(0 0 0 / 0.35);
+  --shadow-bubble: 0 1px 2px rgb(13 19 45 / 0.06);
+
+  /* --- Rayons --- */
+  --radius-card: 1.5rem; /* 24px */
+  --radius-tile: 1rem; /* 16px */
+  --radius-panel: 1.75rem; /* 28px : bloc d’intro des campus */
+  --radius-block: 1.25rem; /* 20px */
+  --radius-field: 0.625rem; /* 10px : boutons et champs des pages secondaires */
+
+  /* --- Mouvement --- */
+  --ease-cali: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 1s ease both;
+  --animate-rise-late: rise 1s 0.2s ease both;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-pulse-gold: pulse-gold 2.4s infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-gold {
+    0% {
+      box-shadow: 0 0 0 0 rgb(178 151 94 / 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgb(178 151 94 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(178 151 94 / 0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Variables shadcn/ui, rattachées aux tokens CALI */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: var(--color-navy);
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-navy);
+  --popover-foreground: #ffffff;
+  --primary: var(--color-navy);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-mist);
+  --secondary-foreground: var(--color-ink);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-mist);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-line);
+  --input: var(--color-stone);
+  --ring: var(--color-glory);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Focus visible partout, contrasté sur fond clair comme sur fond sombre */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  /* Le header fixe ne doit pas masquer les ancres */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  /* Conteneur de la maquette : 1320px, 40px de marge (20px sur mobile) */
+  .container-cali {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82.5rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .container-cali {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Soulignement « barre de progression » (liens type harvard.edu) */
+  .u-grow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% var(--u-h, 2px);
+    transition:
+      background-size var(--u-d, 0.55s) var(--ease-cali),
+      color 0.3s ease;
+  }
+  .u-grow:hover,
+  .u-grow:focus-visible,
+  .u-trigger:hover .u-grow,
+  .u-trigger:focus-visible .u-grow {
+    background-size: 100% var(--u-h, 2px);
+  }
+
+  /* Écoles partenaires : bandes en fondu sur les bords */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-mask:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Barre de défilement masquée (carrousel) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respect de prefers-reduced-motion : aucune animation décorative */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Voiles photographiques (dégradés de la maquette, construits sur les tokens) */
+@utility veil-hero {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.62) 0%,
+    rgb(0 0 0 / 0.12) 30%,
+    rgb(0 0 0 / 0.18) 60%,
+    color-mix(in srgb, var(--color-navy) 96%, transparent) 100%
+  );
+}
+@utility veil-campus-hero {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.6) 0%,
+    rgb(0 0 0 / 0.1) 35%,
+    color-mix(in srgb, var(--color-navy) 92%, transparent) 100%
+  );
+}
+@utility veil-card {
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    color-mix(in srgb, var(--color-navy-deep) 92%, transparent) 100%
+  );
 }

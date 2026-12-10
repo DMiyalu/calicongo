@@ -1,0 +1,575 @@
+{
+  "meta": {
+    "siteName": "CALI – Congo American Language Institute",
+    "homeTitle": "CALI – Apprendre l’anglais à Kinshasa et Lubumbashi depuis 1962",
+    "homeDescription": "Le Congo American Language Institute, fondé en 1962 par l’ambassade des États-Unis : cours d’anglais en présentiel dans 5 campus, PowerEnglish, TOEFL et GRE, CALI Online Universities.",
+    "campusTitle": "Campus CALI {name} – Apprendre l’anglais à {city}",
+    "campusDescription": "Programmes, vacations, sessions 2027 et accès du campus CALI de {name}, {city}.",
+    "programTitle": "{name} – CALI",
+    "registrationTitle": "Inscription – CALI",
+    "registrationDescription": "Inscrivez-vous en 4 étapes : programme, campus et vacation, coordonnées, paiement.",
+    "loginTitle": "Se connecter à myCALI – CALI",
+    "loginDescription": "Apprenants, formateurs, entreprises et tuteurs : accédez à votre espace myCALI.",
+    "mycaliTitle": "myCALI – Espace {role}",
+    "programsTitle": "Nos programmes – CALI"
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "ourCampuses": "Nos campus",
+    "programmes": "Programmes",
+    "logoAlt": "CALI – Congo American Language Institute",
+    "logoHomeAlt": "CALI – retour à l’accueil",
+    "sealAlt": "Sceau CALI 1962",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "header": {
+    "mainNav": "Navigation principale",
+    "nav": {
+      "classic": "CALI Classic",
+      "power": "PowerEnglish",
+      "toefl": "TOEFL & GRE",
+      "campus": "Campus"
+    },
+    "signIn": "Se connecter",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "menuTitle": "Menu",
+    "socials": "Réseaux sociaux",
+    "language": "Langue",
+    "switchTo": "Passer en {language}",
+    "languages": {
+      "fr": "français",
+      "en": "anglais"
+    }
+  },
+  "hero": {
+    "eyebrow": "Congo American Language Institute · Since 1962",
+    "title": "Let’s talk",
+    "imageAlt": "Des apprenants du CALI discutent et rient ensemble",
+    "intro": "Depuis 1962, le CALI aide les Congolais à communiquer en anglais avec assurance : à l’école, au travail et partout dans le monde. Des cours en présentiel dans nos cinq campus, avec des professeurs qui vous font parler dès le premier jour.",
+    "ctaPrograms": "Découvrir nos programmes",
+    "ctaTest": "Tester mon niveau"
+  },
+  "references": {
+    "title": "Une école américaine, reconnue par ceux qui comptent",
+    "subtitle": "Ambassade, ETS, universités et éditeurs partenaires",
+    "embassyAlt": "Fondé en 1962 par l’ambassade des États-Unis à Kinshasa",
+    "etsAlt": "ETS TOEFL et GRE",
+    "etsCaption": "Centre de tests officiel",
+    "powerAlt": "PowerEnglish by CALI",
+    "edxCaption": "Harvard · MIT"
+  },
+  "programs": {
+    "title": "Un programme pour chaque ambition",
+    "intro": "Anglais général, anglais professionnel, cours d’universités américaines ou tests officiels : chaque programme du CALI a ses propres horaires, son rythme et ses campus.",
+    "discover": "Découvrir le programme",
+    "seeAll": "Voir tous les programmes",
+    "carouselLabel": "Programmes du CALI",
+    "prev": "Programmes précédents",
+    "next": "Programmes suivants",
+    "slideLabel": "{index} sur {total}",
+    "items": {
+      "classic": {
+        "name": "CALI Classic English",
+        "cat": "Anglais général",
+        "tag": "Présentiel · 5 campus",
+        "alt": "Apprenants en classe au CALI",
+        "desc": "Le programme historique du CALI pour apprendre l’anglais américain, du débutant à l’avancé.",
+        "points": [
+          "7 niveaux, du débutant à l’avancé",
+          "10 semaines par niveau",
+          "Plusieurs vacations, de 6 h à 18 h"
+        ],
+        "meta": "1 session = 1 niveau",
+        "mode": "Présentiel",
+        "date": "",
+        "dateLabel": "Prochaine session"
+      },
+      "power": {
+        "name": "PowerEnglish",
+        "cat": "Anglais professionnel",
+        "tag": "En centre ou en entreprise",
+        "alt": "Apprenants PowerEnglish",
+        "desc": "L’anglais professionnel conçu pour l’Afrique, avec des horaires en présentiel dans les campus CALI.",
+        "points": [
+          "8 semaines par niveau",
+          "2 cours par semaine",
+          "Dans nos centres ou dans votre entreprise"
+        ],
+        "meta": "100 $ par niveau",
+        "mode": "Présentiel",
+        "date": "Sessions régulières",
+        "dateLabel": "Horaires selon le campus"
+      },
+      "online": {
+        "name": "CALI Online Universities",
+        "cat": "Cours universitaires",
+        "tag": "Universités américaines",
+        "alt": "Diplômés de CALI Online Universities avec leurs certificats",
+        "desc": "Des cours d’universités américaines suivis depuis le campus CALI, avec un coach académique et notre laboratoire informatique.",
+        "points": [
+          "8 à 10 semaines par cours",
+          "Certificat de l’université et du CALI",
+          "Plus de 100 cours en français"
+        ],
+        "meta": "115 à 500 $ par cours",
+        "mode": "Campus et en ligne",
+        "date": "Places limitées",
+        "dateLabel": "Niveau 4 CALI (B2) pour la plupart des cours"
+      },
+      "toefl": {
+        "name": "TOEFL & GRE",
+        "cat": "Tests officiels",
+        "tag": "Centre de tests officiel",
+        "alt": "Candidate souriante avant son test",
+        "desc": "Passez les tests officiels TOEFL et GRE à Kinshasa, dans un centre agréé par ETS.",
+        "points": [
+          "TOEFL iBT : deux samedis par mois",
+          "GRE : un vendredi par mois",
+          "Préparation avec nos programmes partenaires"
+        ],
+        "meta": "Inscription sur ets.org",
+        "mode": "Présentiel",
+        "date": "",
+        "dateLabel": "Prochain TOEFL"
+      },
+      "partners": {
+        "name": "CALI Partner Schools",
+        "cat": "Pour les écoles",
+        "tag": "Maternelle au secondaire",
+        "alt": "Élèves d’une école partenaire avec leurs manuels",
+        "desc": "L’anglais dans votre établissement : manuels National Geographic Learning, multimédia et professeurs CALI.",
+        "points": [
+          "18 écoles partenaires",
+          "143 écoles de l’archidiocèse de Kinshasa",
+          "Sites web d’exercices pour les élèves"
+        ],
+        "meta": "Sur devis",
+        "mode": "Dans votre école",
+        "date": "Rentrée scolaire",
+        "dateLabel": "Contactez l’équipe CPS"
+      }
+    },
+    "roledescription": "carrousel"
+  },
+  "levelTest": {
+    "title": "Commencez au bon niveau",
+    "intro": "Un test écrit et oral, sur place, avec un professeur du CALI. Vous repartez avec votre niveau et le programme qui vous correspond.",
+    "imageAlt": "Une apprenante échange avec une professeure du CALI",
+    "badgePrice": "10 $",
+    "badgeLabel": "en présentiel",
+    "steps": [
+      {
+        "title": "Choisissez votre campus",
+        "text": "Gombe, Limete, Binza Pigeon, Kinkole ou Lubumbashi."
+      },
+      {
+        "title": "Passez le test sur place",
+        "text": "Compréhension, grammaire et un court échange oral."
+      },
+      {
+        "title": "Recevez votre niveau",
+        "text": "Et inscrivez-vous à la prochaine session. Les vrais débutants commencent directement au niveau 1."
+      }
+    ],
+    "cta": "Tester mon niveau"
+  },
+  "campusSection": {
+    "title": "Un campus CALI près de chez vous",
+    "intro": "Quatre campus à Kinshasa et un à Lubumbashi. Chacun a sa cour, son ambiance et ses horaires : venez le visiter.",
+    "visit": "Visiter le campus",
+    "imageAlt": "Campus de {name} (photo provisoire)",
+    "provisionalNote": "Photos provisoires : à remplacer par une photo de la cour de chaque campus."
+  },
+  "schools": {
+    "title": "The CALI Way, dans les écoles du Congo",
+    "intro": "De la maternelle au secondaire : manuels National Geographic Learning, multimédia en classe et professeurs CALI. Les 143 écoles de l’archidiocèse de Kinshasa rejoignent le réseau.",
+    "cta": "Faire de mon école une CALI Partner School",
+    "listLabel": "Écoles partenaires du CALI"
+  },
+  "footer": {
+    "programs": "Programmes",
+    "campuses": "Nos campus",
+    "discover": "Découvrir",
+    "contact": "Nous contacter",
+    "links": {
+      "classic": "CALI Classic English",
+      "power": "PowerEnglish",
+      "online": "CALI Online",
+      "toefl": "TOEFL & GRE",
+      "about": "À propos",
+      "news": "Actualités",
+      "partners": "CALI Partner Schools",
+      "gallery": "Galerie",
+      "mycali": "Espace myCALI"
+    },
+    "copyright": "Copyright © {year} Congo American Language Institute",
+    "accel": "Un programme d’Accel Academies of Congo asbl",
+    "fullName": "CONGO AMERICAN LANGUAGE INSTITUTE"
+  },
+  "zola": {
+    "name": "Mister Zola",
+    "status": "Assistant CALI · français et anglais",
+    "launcherTitle": "Mister Zola",
+    "launcherText": "Une question ? Parlons-en",
+    "open": "Discuter avec Mister Zola",
+    "close": "Fermer Mister Zola",
+    "dialogLabel": "Conversation avec Mister Zola",
+    "placeholder": "Écrivez votre question…",
+    "inputLabel": "Votre question pour Mister Zola",
+    "send": "Envoyer",
+    "typing": "Mister Zola écrit…",
+    "greeting": [
+      "Hello ! Je suis Mister Zola, l’assistant du CALI.",
+      "Je peux vous aider à choisir un programme, trouver un campus ou réserver votre test de niveau."
+    ],
+    "chips": {
+      "prog": "Quel programme pour moi ?",
+      "camp": "Trouver un campus",
+      "test": "Tester mon niveau",
+      "human": "Parler à un conseiller"
+    },
+    "replies": {
+      "prog": "Pour l’anglais général, CALI Classic English : 7 niveaux de 10 semaines. Pour le travail, PowerEnglish. Voulez-vous d’abord tester votre niveau ?",
+      "camp": "Nous avons 5 campus : Gombe, Limete, Binza Pigeon, Kinkole et Lubumbashi. Lequel est le plus proche de chez vous ?",
+      "test": "Le test coûte 10 $ et se passe sur place, dans le campus de votre choix. Je vous ouvre l’inscription ?",
+      "human": "Bien sûr. Un conseiller vous répond sur WhatsApp au 081 0 888 838, du lundi au samedi.",
+      "fallback": "Je n’ai pas bien compris. Je peux vous parler de nos programmes, de nos campus ou du test de niveau. Vous pouvez aussi écrire à un conseiller."
+    },
+    "actions": {
+      "whatsapp": "Écrire sur WhatsApp",
+      "register": "Ouvrir l’inscription",
+      "campuses": "Voir les campus",
+      "programs": "Voir les programmes"
+    },
+    "error": "Mister Zola ne répond pas pour le moment. Réessayez ou écrivez-nous sur WhatsApp."
+  },
+  "campusPage": {
+    "eyebrow": "Campus CALI · {city}",
+    "heroAlt": "Cour du campus CALI {name} (photo provisoire)",
+    "tabsLabel": "Choisir un campus",
+    "learnAt": "Apprendre l’anglais à <accent>{name}</accent>",
+    "register": "S’inscrire à {name}",
+    "directions": "Itinéraire",
+    "facadeAlt": "Campus CALI {name} (photo d’illustration)",
+    "facadeNote": "Photo d’illustration · à remplacer par la façade du campus",
+    "programsTitle": "Programmes à {name}",
+    "programsIntro": "Chaque programme a ses propres horaires dans ce campus.",
+    "classicAlt": "Classe CALI Classic English",
+    "classicBadges": ["7 niveaux", "10 semaines par niveau"],
+    "classicText": "Du lundi au vendredi, 1 h 50 de cours par jour. Choisissez la vacation qui convient à votre emploi du temps.",
+    "slotsLabel": "Vacations CALI Classic English",
+    "powerAlt": "Apprenants PowerEnglish",
+    "powerBadges": ["8 semaines par niveau", "100 $ par niveau"],
+    "powerText": "Deux cours par semaine en centre, complétés par l’application et le coach IA Pépé. Formules adaptée (1 cours par semaine) et personnalisée possibles.",
+    "powerSlots": {
+      "monWed": "Lun · Mer [HORAIRE]",
+      "tueThu": "Mar · Jeu [HORAIRE]",
+      "saturday": "Samedi [HORAIRE]"
+    },
+    "discover": "Découvrir le programme",
+    "sessionsTitle": "Sessions CALI Classic English 2027",
+    "sessionUntil": "jusqu’au {date}",
+    "testPrompt": "Pas sûr de votre niveau ? Passez le test dans ce campus : <price>10 $</price>.",
+    "testCta": "Tester mon niveau",
+    "galleryTitle": "Visitez le campus",
+    "galleryAlts": [
+      "Apprenants dans la cour",
+      "Cérémonie",
+      "Professeure avec des élèves",
+      "Célébration"
+    ],
+    "galleryNote": "Galerie à alimenter avec les photos de la cour, des salles et de l’accueil de chaque campus.",
+    "mapPlaceholder": "Carte Google Maps du campus",
+    "frontDesk": "Accueil du campus",
+    "phone": "Téléphone",
+    "hours": "Heures d’ouverture",
+    "hoursValue": "[À CONFIRMER]",
+    "whatsapp": "Écrire sur WhatsApp",
+    "items": {
+      "gombe": {
+        "landmark": "Derrière la Banque centrale du Congo",
+        "intro": "Au centre-ville, à deux pas des ministères et des bureaux : le campus idéal pour suivre vos cours avant ou après le travail."
+      },
+      "limete": {
+        "landmark": "Dans la Bibliothèque urbaine de Kinshasa",
+        "intro": "Un campus au cœur de la Bibliothèque urbaine, pour apprendre dans un cadre calme et studieux."
+      },
+      "binzaPigeon": {
+        "landmark": "Dans l’école ASCITECH",
+        "intro": "Le campus de l’ouest de Kinshasa, accueilli par notre école partenaire ASCITECH."
+      },
+      "kinkole": {
+        "landmark": "Derrière le marché de Kinkole, en face de la maison communale",
+        "intro": "Le campus de l’est de Kinshasa, pour les apprenants de la Nsele et des environs."
+      },
+      "lubumbashi": {
+        "landmark": "2e étage de l’immeuble Hypnose",
+        "intro": "Le CALI au Katanga : les mêmes programmes et la même exigence qu’à Kinshasa."
+      }
+    }
+  },
+  "programPage": {
+    "eyebrow": "Programme CALI · {cat}",
+    "overview": "Le programme en bref",
+    "campusesTitle": "Où suivre ce programme",
+    "campusesIntro": "Les horaires varient selon le campus : choisissez le vôtre.",
+    "register": "M’inscrire",
+    "test": "Tester mon niveau",
+    "contact": "Poser une question à Mister Zola",
+    "details": "Contenu détaillé du programme [À CONFIRMER] : objectifs par niveau, manuels, évaluations et certification.",
+    "allTitle": "Un programme pour chaque ambition",
+    "allIntro": "Anglais général, anglais professionnel, cours d’universités américaines, tests officiels ou anglais dans votre école : comparez les programmes du CALI.",
+    "nextDate": "Prochaine date",
+    "rhythm": "Rythme et tarif",
+    "mode": "Format"
+  },
+  "registration": {
+    "help": "Besoin d’aide ?",
+    "helpLink": "WhatsApp +243 [NUMÉRO]",
+    "title": "Inscription",
+    "saved": "Vos réponses sont enregistrées à chaque étape, même si la connexion coupe.",
+    "stepsLabel": "Étapes",
+    "steps": ["Programme", "Campus et vacation", "Coordonnées", "Paiement"],
+    "stepStatus": "Étape {current} sur {total}",
+    "back": "← Retour",
+    "continue": "Continuer",
+    "pay": "Payer {price}",
+    "sendLink": "Envoyer le lien de paiement",
+    "reserve": "Réserver ma place",
+    "step1": {
+      "title": "Programme et niveau",
+      "intro": "Quel cours voulez-vous suivre ?",
+      "programs": {
+        "classic": {
+          "name": "CALI Classic English",
+          "detail": "7 niveaux · session de 10 semaines · 1 h 50 par jour, lun–ven"
+        },
+        "power": {
+          "name": "PowerEnglish",
+          "detail": "En centre · 8 semaines par niveau · 2 cours par semaine"
+        },
+        "levelTest": {
+          "name": "Test de niveau",
+          "detail": "En présentiel, dans le campus de votre choix"
+        }
+      },
+      "testResult": "Résultat de votre test : niveau 3",
+      "testResultDetail": "Pré-intermédiaire · test passé le [DATE]",
+      "noTest": "Je n’ai pas passé le test"
+    },
+    "step2": {
+      "title": "Campus et vacation",
+      "session": "Session du 11 janvier au 19 mars 2027 · 10 semaines",
+      "campusLabel": "Campus",
+      "slotLabel": "Vacation",
+      "slotName": "Vacation de {hour} h",
+      "slotTime": "{start} – {end}",
+      "left": "{count, plural, one {# place restante} other {# places restantes}}",
+      "full": "Complet"
+    },
+    "step3": {
+      "title": "Vos coordonnées",
+      "intro": "Votre numéro de téléphone sera votre identifiant. Pas de mot de passe à retenir.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "optional": "facultatif",
+      "emailPlaceholder": "vous@exemple.com",
+      "phonePlaceholder": "81 234 5678",
+      "sendCode": "Recevoir le code par SMS",
+      "codeSent": "Code reçu par SMS au +243 {phone}",
+      "codeDigit": "Chiffre {index} du code",
+      "codeHelp": "Pas reçu ?",
+      "resend": "Renvoyer par WhatsApp",
+      "resendIn": "nouveau code dans 0:42"
+    },
+    "step4": {
+      "title": "Paiement",
+      "intro": "Choisissez comment payer. Vous recevrez un reçu par SMS.",
+      "methods": {
+        "mpesa": {
+          "name": "M-Pesa",
+          "note": "Vodacom"
+        },
+        "orange": {
+          "name": "Orange Money",
+          "note": "Orange"
+        },
+        "airtel": {
+          "name": "Airtel Money",
+          "note": "Airtel"
+        },
+        "card": {
+          "name": "Carte bancaire",
+          "note": "Visa, Mastercard · diaspora"
+        },
+        "desk": {
+          "name": "Au guichet",
+          "note": "Espèces sous 72 h"
+        },
+        "share": {
+          "name": "Faire payer un proche",
+          "note": "Lien WhatsApp ou SMS"
+        }
+      },
+      "mobileNumber": "Numéro {method} à débiter",
+      "mobileHelp": "Vous recevrez une demande de confirmation sur votre téléphone. Saisissez votre code PIN Mobile Money pour valider.",
+      "cardHelp": "Vous serez redirigé vers la page de paiement sécurisée de notre prestataire [À CONFIRMER].",
+      "shareHelp": "Nous créons un lien de paiement valable 48 h. Envoyez-le par WhatsApp ou SMS à la personne qui paie. Votre place est réservée pendant ce délai.",
+      "deskHelp": "Présentez la référence <b>{reference}</b> au guichet du CALI sous 72 h. Votre place est réservée pendant ce délai."
+    },
+    "done": {
+      "title": "Bienvenue au CALI, {firstName} !",
+      "text": "Paiement reçu. Votre reçu et votre référence <b>{reference}</b> ont été envoyés par SMS. Votre classe commence le [DATE].",
+      "space": "Ouvrir mon espace apprenant",
+      "receipt": "Télécharger le reçu (PDF)"
+    },
+    "summary": {
+      "title": "Récapitulatif",
+      "program": "Programme",
+      "level": "Niveau",
+      "levelValue": "3 · Pré-intermédiaire",
+      "campus": "Campus",
+      "slot": "Vacation",
+      "session": "Session",
+      "sessionValue": "11 janv. 2027",
+      "total": "Total",
+      "cdf": "≈ [MONTANT] CDF · taux du jour",
+      "note": "Manuel Life inclus. Frais Mobile Money compris dans le prix affiché."
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "phone": "Entrez un numéro à 9 chiffres, sans le 0 initial (ex. 81 234 5678).",
+      "email": "Adresse e-mail invalide.",
+      "code": "Entrez les 6 chiffres reçus par SMS.",
+      "slotFull": "Cette vacation est complète."
+    }
+  },
+  "login": {
+    "welcome": "Content de vous revoir.",
+    "welcomeText": "Apprenants, formateurs, entreprises et tuteurs : retrouvez classes, horaires, présences, notes et attestations au même endroit.",
+    "founded": "Congo American Language Institute · fondé en 1962 par l’ambassade des États-Unis à Kinshasa",
+    "title": "Se connecter",
+    "intro": "Accédez à votre espace myCALI.",
+    "iAm": "Je suis",
+    "roles": {
+      "apprenant": {
+        "name": "Apprenant",
+        "note": "Cours, horaires, progrès"
+      },
+      "formateur": {
+        "name": "Formateur",
+        "note": "Classes et présences"
+      },
+      "entreprise": {
+        "name": "Entreprise / tuteur",
+        "note": "Suivi des apprenants"
+      }
+    },
+    "methodLabel": "Méthode de connexion",
+    "otp": "Code par SMS",
+    "password": "Mot de passe",
+    "identifier": "Numéro de téléphone ou e-mail",
+    "identifierPlaceholder": "+243 81 234 5678",
+    "passwordLabel": "Mot de passe",
+    "forgot": "Mot de passe oublié ?",
+    "otpHelp": "Nous vous envoyons un code à 6 chiffres par SMS. Pas de réseau SMS ? Choisissez WhatsApp à l’étape suivante.",
+    "codeLabel": "Code reçu par SMS",
+    "remember": "Rester connecté sur cet appareil",
+    "sendCode": "Recevoir mon code",
+    "submit": "Se connecter",
+    "or": "ou",
+    "google": "Continuer avec Google",
+    "googleSoon": "Bientôt disponible",
+    "notRegistered": "Ce numéro n’est pas encore inscrit. Vérifiez-le ou <link>créez votre compte</link>.",
+    "newHere": "Pas encore élève au CALI ?",
+    "testLink": "Tester mon niveau",
+    "errors": {
+      "identifier": "Entrez un numéro de téléphone (+243…) ou une adresse e-mail.",
+      "password": "Le mot de passe doit contenir au moins 6 caractères.",
+      "code": "Entrez les 6 chiffres reçus par SMS."
+    }
+  },
+  "mycali": {
+    "navLabel": "Espace myCALI",
+    "signOut": "Se déconnecter",
+    "provisional": "Espace provisoire : il sera refait d’après les écrans de l’ancienne plateforme.",
+    "roles": {
+      "apprenant": "apprenant",
+      "formateur": "formateur",
+      "entreprise": "entreprise / tuteur"
+    },
+    "nav": {
+      "home": "Accueil",
+      "courses": "Mes cours",
+      "practice": "Pratique et Pépé",
+      "progress": "Progression",
+      "grades": "Notes et présences",
+      "homework": "Devoirs",
+      "certificates": "Certificats",
+      "payments": "Paiements",
+      "profile": "Profil"
+    },
+    "learner": {
+      "hello": "Bonjour {name}",
+      "program": "{program} · Niveau {level}, {levelName} · {slot}",
+      "reenrol": "<b>Réinscription au niveau 4 ouverte.</b> Gardez votre vacation en payant avant le [DATE].",
+      "reenrolCta": "Payer [PRIX] USD",
+      "nextClass": "Prochain cours · aujourd’hui",
+      "courseMaterial": "Voir le support du cours",
+      "reportAbsence": "Signaler une absence",
+      "week": "Semaine {current} sur {total}",
+      "attendance": "Assiduité : <b>{rate} %</b> ({present} cours sur {total})",
+      "average": "Moyenne des tests : <b>{score} / 100</b>",
+      "finalTest": "Test final : [DATE]",
+      "practice": "Pratique du jour",
+      "streak": "{days} jours d’affilée",
+      "start": "Commencer",
+      "pathTitle": "Mon parcours vers le diplôme",
+      "pathLeft": "Encore {count} niveaux avant le diplôme CALI",
+      "todo": "À faire",
+      "gradesTitle": "Mes notes · niveau {level}",
+      "gradeCols": ["Évaluation", "Date", "Note"],
+      "loading": "Chargement…",
+      "certificates": "<b>Certificats</b> · attestations des niveaux 1 et 2",
+      "download": "Télécharger",
+      "qr": "Chaque document porte un QR code de vérification.",
+      "payments": "<b>Paiements</b> · niveau 3 payé par M-Pesa",
+      "receipt": "Reçu PDF",
+      "teacherComment": "Commentaire de l’enseignante :",
+      "practicePepe": "Parler avec Pépé",
+      "badge": "{count} en attente",
+      "levelLabel": "Niveau {n} : {name}",
+      "current": "en cours",
+      "doneLabel": "validé",
+      "error": "Impossible de charger vos données. Vérifiez votre connexion.",
+      "kinds": {
+        "homework": "Devoir",
+        "test": "Test",
+        "payment": "Paiement",
+        "practice": "Pratique"
+      }
+    },
+    "soon": {
+      "title": "Espace {role}",
+      "text": "Cet espace est en préparation. Il permettra d’organiser les classes, de suivre les présences et les progrès des apprenants."
+    },
+    "levels": [
+      "Débutant",
+      "Élémentaire",
+      "Pré-inter.",
+      "Intermédiaire",
+      "Inter. +",
+      "Avancé · diplôme",
+      "Avancé +"
+    ]
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée.",
+    "home": "Retour à l’accueil"
+  }
+}
