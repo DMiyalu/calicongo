@@ -178,7 +178,7 @@ export default async function ProgramPage({ params }: PageProps<"/[locale]/progr
                   <li key={c.id}>
                     <Link
                       href={`/campus/${c.slug}`}
-                      className="group/card u-trigger flex h-full flex-col gap-1 rounded-tile border border-line bg-white p-5 transition-[transform,box-shadow] duration-350 hover:-translate-y-1 hover:shadow-card-hover"
+                      className="group/card u-trigger flex h-full flex-col gap-1 rounded-tile border border-line bg-white p-5 transition-[border-color] duration-300 hover:border-gold"
                     >
                       <span className="text-caption font-semibold tracking-eyebrow text-bronze uppercase">
                         {c.region}

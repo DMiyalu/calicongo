@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 function Tile({ children }: { children: ReactNode }) {
   return (
-    <li className="flex h-32 flex-col items-center justify-center gap-2.5 rounded-tile border border-white/14 px-[18px] text-center transition-[border-color,background-color,transform] duration-300 hover:-translate-y-[3px] hover:border-gold hover:bg-white/7">
+    <li className="flex h-32 flex-col items-center justify-center gap-2.5 rounded-tile border border-white/14 px-[18px] text-center transition-[border-color,background-color] duration-300 hover:border-gold hover:bg-white/7">
       {children}
     </li>
   );

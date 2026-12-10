@@ -23,7 +23,7 @@ export async function ProgramCard({ program }: { program: Program }) {
     : t(`items.${k}.date`);
 
   return (
-    <article className="group/lift relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-[transform,box-shadow] duration-350 hover:-translate-y-1.5 hover:shadow-card-hover">
+    <article className="group/lift relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-[border-color] duration-300 hover:border-gold">
       <div className="relative h-[220px] overflow-hidden md:h-[250px]">
         <Image
           src={program.image}

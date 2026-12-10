@@ -97,7 +97,6 @@
   --tracking-tight-heading: -0.02em;
 
   /* --- Ombres --- */
-  --shadow-card-hover: 0 24px 48px rgb(13 19 45 / 0.16);
   --shadow-header: 0 8px 30px rgb(0 0 0 / 0.25);
   --shadow-tag: 0 6px 18px rgb(0 0 0 / 0.15);
   --shadow-badge: 0 18px 40px rgb(0 0 0 / 0.3);

@@ -27,7 +27,7 @@ export function CampusProgramCard({
   linkLabel,
 }: CampusProgramCardProps) {
   return (
-    <article className="group/lift flex flex-wrap gap-7 rounded-block border border-sand-line bg-white p-4 transition-[transform,box-shadow] duration-350 hover:-translate-y-1.5 hover:shadow-card-hover">
+    <article className="group/lift flex flex-wrap gap-7 rounded-block border border-sand-line bg-white p-4 transition-[border-color] duration-300 hover:border-gold">
       <div className="relative min-h-60 flex-[1_1_320px] overflow-hidden rounded-[14px]">
         <Image
           src={image}
