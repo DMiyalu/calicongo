@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable jsx-a11y/anchor-is-valid -- liens href="#" en attente des écrans/API correspondants (à remplacer, puis retirer cette exception) */
 
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
@@ -61,7 +62,7 @@ export function LearnerDashboard() {
             {tm("learner.program", {
               program: data.program,
               level: data.level,
-              levelName: levels[data.level - 1],
+              levelName: levels[data.level - 1] ?? "",
               slot: data.slot,
             })}
           </p>

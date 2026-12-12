@@ -1,0 +1,19 @@
+# Contrôles BLOQUANTS avant chaque push (rejoués en CI).
+set -e
+
+# 1. Pas de push direct sur main : tout passe par une pull request revue.
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "✖ Push direct sur main interdit. Créez une branche et ouvrez une pull request."
+    exit 1
+  fi
+done
+
+# 2. Tests + couverture minimale.
+pnpm test:ci
+
+# 3. Dépendances : aucune vulnérabilité haute ou critique en production.
+pnpm audit:deps
+
+# 4. Le build de production doit passer.
+pnpm build

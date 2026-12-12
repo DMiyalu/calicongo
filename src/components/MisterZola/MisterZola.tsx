@@ -109,6 +109,7 @@ export function MisterZola() {
   return (
     <>
       {open && (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Échap ferme la boîte de dialogue (pattern ARIA dialog)
         <div
           role="dialog"
           aria-labelledby={titleId}

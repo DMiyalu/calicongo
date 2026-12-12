@@ -71,6 +71,13 @@ export const programs: Program[] = [
   },
 ];
 
+/** Programme du référentiel statique : erreur explicite (au build) s'il manque. */
+export function requireProgram(id: ProgramId): Program {
+  const program = programs.find((p) => p.id === id);
+  if (!program) throw new Error(`Programme introuvable : ${id}`);
+  return program;
+}
+
 export function getProgram(slug: string): Program | undefined {
   return programs.find((p) => p.slug === slug);
 }

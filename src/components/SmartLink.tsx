@@ -12,6 +12,7 @@ export function SmartLink({ href, ...props }: Props) {
   if (isRaw) {
     const external = href.startsWith("http");
     return (
+      // eslint-disable-next-line jsx-a11y/anchor-has-content -- le contenu arrive via {...props}.children
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

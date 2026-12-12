@@ -9,7 +9,7 @@ interface OtpInputProps {
   length?: number;
   digitLabel: (index: number) => string;
   invalid?: boolean;
-  describedBy?: string;
+  describedBy?: string | undefined;
   idPrefix: string;
 }
 

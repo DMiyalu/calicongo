@@ -1,0 +1,10 @@
+# Revue obligatoire de l'équipe DevSecOps sur la configuration qualité/sécurité.
+# À ACTIVER : remplacer <equipe-devsecops> par l'identifiant GitHub réel (ex. @cali/devsecops)
+# puis retirer les « # » ci-dessous. Un propriétaire invalide casse la règle.
+# /.github/           <equipe-devsecops>
+# /.husky/            <equipe-devsecops>
+# /eslint.config.mjs  <equipe-devsecops>
+# /.gitleaks.toml     <equipe-devsecops>
+# /next.config.ts     <equipe-devsecops>
+# /src/env.ts         <equipe-devsecops>
+# /src/proxy.ts       <equipe-devsecops>

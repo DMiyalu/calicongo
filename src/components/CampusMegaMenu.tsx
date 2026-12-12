@@ -47,13 +47,14 @@ export function CampusMegaMenu({
   useEffect(() => cancelClose, []);
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- gestion déléguée (survol/focus/Échap) du menu ; les déclencheurs internes sont des boutons/liens
     <li
       ref={rootRef}
       onMouseEnter={show}
       onMouseLeave={scheduleClose}
       onFocus={show}
       onBlur={(e) => {
-        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) close();
+        if (!rootRef.current?.contains(e.relatedTarget)) close();
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {

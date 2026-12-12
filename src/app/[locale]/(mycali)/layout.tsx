@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/anchor-is-valid -- liens href="#" en attente des écrans/API correspondants (à remplacer, puis retirer cette exception) */
 import type { Metadata } from "next";
 import Image from "next/image";
 import { locale as rootLocale } from "next/root-params";

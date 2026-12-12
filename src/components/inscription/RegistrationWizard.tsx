@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable jsx-a11y/anchor-is-valid -- liens href="#" en attente des écrans/API correspondants (à remplacer, puis retirer cette exception) */
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -512,7 +513,7 @@ export function RegistrationWizard() {
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm">
           <SummaryRow label={t("summary.program")} value={t(`step1.programs.${program.id}.name`)} />
           <SummaryRow label={t("summary.level")} value={t("summary.levelValue")} />
-          <SummaryRow label={t("summary.campus")} value={campus.name} />
+          <SummaryRow label={t("summary.campus")} value={campus?.name ?? ""} />
           {!isTest && (
             <SummaryRow
               label={t("summary.slot")}

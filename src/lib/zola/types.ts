@@ -19,7 +19,7 @@ export interface ZolaRequest {
   locale: string;
   message: string;
   /** Renseigné quand l'utilisateur clique une réponse rapide. */
-  intent?: ZolaIntent;
+  intent?: ZolaIntent | undefined;
   history: Pick<ZolaMessage, "from" | "text">[];
 }
 

@@ -10,7 +10,7 @@ import { CampusTabs } from "@/components/campus/CampusTabs";
 import { PhoneIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { campuses, getCampus, type Campus } from "@/content/campuses";
-import { programHref, programs } from "@/content/programs";
+import { programHref, requireProgram } from "@/content/programs";
 import { classicSlotHours, powerEnglishSlots } from "@/content/sessions";
 import { site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
@@ -87,9 +87,10 @@ async function CampusContent({ params }: Pick<PageProps<"/[locale]/campus/[slug]
   const tc = await getTranslations("common");
   const tp = await getTranslations("programs");
   const { name, city } = campus;
-  const classic = programs.find((p) => p.id === "classic")!;
-  const power = programs.find((p) => p.id === "power")!;
-  const powerLogo = power.logo!;
+  const classic = requireProgram("classic");
+  const power = requireProgram("power");
+  const powerLogo = power.logo;
+  if (!powerLogo) throw new Error("Logo Power English manquant dans le référentiel");
   const galleryAlts = t.raw("galleryAlts") as string[];
 
   const place = {
@@ -339,7 +340,7 @@ async function CampusContent({ params }: Pick<PageProps<"/[locale]/campus/[slug]
                 >
                   <Image
                     src={src}
-                    alt={galleryAlts[i]}
+                    alt={galleryAlts[i] ?? name}
                     fill
                     sizes={
                       span ? "(max-width: 768px) 100vw, 640px" : "(max-width: 768px) 50vw, 320px"

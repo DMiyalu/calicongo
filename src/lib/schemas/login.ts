@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { roles } from "@/lib/session";
 
+// eslint-disable-next-line security/detect-unsafe-regex -- motif ancré, longueur bornée, sans quantificateurs imbriqués
 const phonePattern = /^(\+?243|0)?[89]\d{8}$/;
 
 /** Téléphone congolais (+243…, 0…, ou 9 chiffres) ou adresse e-mail. */
