@@ -68,54 +68,57 @@ export function CampusMegaMenu({
         id="campus-mega-menu"
         inert={!open || undefined}
         className={cn(
-          "absolute inset-x-0 top-full border-t border-white/10 bg-navy/97 shadow-header transition-[opacity,translate,visibility] duration-300 ease-(--ease-cali)",
+          // pt-3 : écart avec le menu principal ; zone transparente mais survolable (pas de fermeture en la traversant)
+          "absolute inset-x-0 top-full pt-3 transition-[opacity,translate,visibility] duration-300 ease-(--ease-cali)",
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
         )}
       >
-        <div className="container-cali py-8">
-          <ul className="grid grid-cols-5 gap-5">
-            {campuses.map((c) => {
-              const current = pathname === `/campus/${c.slug}`;
-              return (
-                <li key={c.id}>
-                  <Link
-                    href={`/campus/${c.slug}`}
-                    onClick={close}
-                    aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "group/zoom flex h-full flex-col gap-1 rounded-tile border p-3 transition-[border-color] duration-300 hover:border-gold focus-visible:border-gold",
-                      current ? "border-gold" : "border-white/10",
-                    )}
-                  >
-                    <span className="relative mb-2 block h-24 overflow-hidden rounded-lg">
-                      <Image
-                        src={c.cardImage}
-                        alt=""
-                        fill
-                        sizes="240px"
-                        className="object-cover transition-transform duration-800 group-hover/zoom:scale-106"
-                        style={{ objectPosition: c.cardPosition }}
-                      />
-                    </span>
-                    <span className="text-caption font-semibold tracking-eyebrow text-gold-light uppercase">
-                      {c.region}
-                    </span>
-                    <span
+        {/* Une seule bande horizontale : les 5 campus puis « Tous nos campus » */}
+        <div className="container-cali">
+          <div className="flex items-center gap-4 rounded-tile border border-white/10 bg-navy/97 p-4 shadow-header">
+            <ul className="flex flex-1 gap-3">
+              {campuses.map((c) => {
+                const current = pathname === `/campus/${c.slug}`;
+                return (
+                  <li key={c.id} className="min-w-0 flex-1">
+                    <Link
+                      href={`/campus/${c.slug}`}
+                      onClick={close}
+                      aria-current={current ? "page" : undefined}
                       className={cn(
-                        "font-heading text-lg font-bold",
-                        current ? "text-gold-light" : "text-white",
+                        "group/zoom flex items-center gap-3 rounded-tile border p-2.5 transition-[border-color] duration-300 hover:border-gold focus-visible:border-gold",
+                        current ? "border-gold" : "border-white/10",
                       )}
                     >
-                      {c.name}
-                    </span>
-                    <span className="text-xs font-normal text-white/65">{c.address}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-6 flex justify-end">
-            <ArrowLink href="/#campus" variant="light" className="text-base">
+                      <span className="relative size-12 flex-none overflow-hidden rounded-lg">
+                        <Image
+                          src={c.cardImage}
+                          alt=""
+                          fill
+                          sizes="48px"
+                          className="object-cover transition-transform duration-800 group-hover/zoom:scale-106"
+                          style={{ objectPosition: c.cardPosition }}
+                        />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span
+                          className={cn(
+                            "truncate font-heading text-base font-bold",
+                            current ? "text-gold-light" : "text-white",
+                          )}
+                        >
+                          {c.name}
+                        </span>
+                        <span className="truncate text-caption font-semibold tracking-eyebrow text-gold-light/80 uppercase">
+                          {c.region}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <ArrowLink href="/#campus" variant="light" className="flex-none text-base">
               {t("allCampuses")}
             </ArrowLink>
           </div>

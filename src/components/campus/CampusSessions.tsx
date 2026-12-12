@@ -12,8 +12,8 @@ interface CampusSessionsProps {
   animate?: boolean;
 }
 
-/** Délai entre deux lignes dorées quand `animate` est actif. */
-const LINE_STAGGER_MS = 120;
+/** Durée de remplissage d'une ligne (même tempo que le soulignement des liens). */
+const LINE_FILL_MS = 550;
 
 /**
  * Bloc « Sessions CALI Classic English 2027 » : page campus et page
@@ -36,7 +36,11 @@ export function CampusSessions({
       </h2>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4">
         {classicSessions2027.map((s, i) => (
-          <li key={s.start} className="relative pt-[17px]">
+          <li key={s.start} className="relative pt-6">
+            {/* Rail discret, puis ligne dorée qui le remplit : une ligne après l'autre */}
+            {animate && (
+              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-white/12" />
+            )}
             <span
               aria-hidden
               className={cn(
@@ -44,7 +48,14 @@ export function CampusSessions({
                 i % 2 === 0 ? "bg-gold" : "bg-gold-light",
                 animate && "animate-draw-line",
               )}
-              style={animate ? { animationDelay: `${i * LINE_STAGGER_MS}ms` } : undefined}
+              style={
+                animate
+                  ? {
+                      animationDuration: `${LINE_FILL_MS}ms`,
+                      animationDelay: `${i * LINE_FILL_MS}ms`,
+                    }
+                  : undefined
+              }
             />
             <b className="block font-heading text-xl">{dayMonth(s.start)}</b>
             <span className="text-sm text-white/75">

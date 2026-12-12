@@ -17,7 +17,8 @@ type CampusCard = Pick<Campus, "id" | "slug" | "name" | "region" | "address">;
 export function CampusSessionPicker({ campuses }: { campuses: CampusCard[] }) {
   const tcs = useTranslations("campusSection");
   const [selected, setSelected] = useState(campuses[0]?.slug);
-  const [touched, setTouched] = useState(false);
+  // Incrémenté à chaque clic (même sur la carte déjà active) : rejoue l'animation.
+  const [round, setRound] = useState(0);
 
   return (
     <>
@@ -38,7 +39,7 @@ export function CampusSessionPicker({ campuses }: { campuses: CampusCard[] }) {
                   aria-controls="campus-sessions"
                   onClick={() => {
                     setSelected(c.slug);
-                    setTouched(true);
+                    setRound((r) => r + 1);
                   }}
                   className="absolute inset-0 cursor-pointer rounded-tile focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
@@ -59,7 +60,7 @@ export function CampusSessionPicker({ campuses }: { campuses: CampusCard[] }) {
       </ul>
       {selected && (
         <div className="mt-8">
-          <CampusSessions key={selected} campusSlug={selected} animate={touched} />
+          <CampusSessions key={round} campusSlug={selected} animate={round > 0} />
         </div>
       )}
     </>
