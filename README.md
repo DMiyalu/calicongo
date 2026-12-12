@@ -26,16 +26,40 @@ pnpm dev                     # http://localhost:3000 → redirige vers /fr
 | `pnpm audit:deps` | Vulnérabilités hautes/critiques des dépendances de prod        |
 | `pnpm check`      | Tout ce que la CI vérifie, dans l'ordre                        |
 
+## Branches
+
+Toute modification, correctif urgent compris, suit le même parcours, par pull request :
+
+```
+branche de travail → develop → staging → prod
+```
+
+| Branche   | Rôle                  | Reçoit uniquement                           |
+| --------- | --------------------- | ------------------------------------------- |
+| `develop` | Développement         | Les branches de travail (`feat/…`, `fix/…`) |
+| `staging` | Environnement de test | `develop`                                   |
+| `prod`    | Production            | `staging`, une fois les tests validés       |
+
+```bash
+git switch develop && git pull && git switch -c feat/ma-fonction   # puis PR vers develop
+gh pr create --base staging --head develop --fill                  # mise en test
+gh pr create --base prod --head staging --fill                     # mise en production
+```
+
+- Promotions (`staging`, `prod`) : fusionner par **merge commit**, jamais « squash » ni « rebase », qui réécrivent les
+  commits et font diverger les branches.
+- Contrôlé par le hook `pre-push` et par `.github/workflows/parcours.yml`. `main` n'est plus utilisée.
+
 ## Règles qualité et sécurité (bloquantes)
 
 Les contrôles sont exécutés par des hooks Git, puis **rejoués en CI** (`.github/workflows/ci.yml`) : contourner un hook avec `--no-verify` ne sert à rien, la pull request restera rouge.
 
-| Moment       | Contrôles                                                                               |
-| ------------ | --------------------------------------------------------------------------------------- |
-| `pre-commit` | gitleaks (secrets) → ESLint + Prettier sur les fichiers indexés → typecheck complet     |
-| `commit-msg` | [Conventional Commits](https://www.conventionalcommits.org/fr/) via commitlint          |
-| `pre-push`   | push direct sur `main` refusé → tests + couverture → `pnpm audit` → build               |
-| CI (PR)      | tout ce qui précède + Semgrep, CodeQL, gitleaks sur l'historique, revue des dépendances |
+| Moment       | Contrôles                                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------- |
+| `pre-commit` | gitleaks (secrets) → ESLint + Prettier sur les fichiers indexés → typecheck complet             |
+| `commit-msg` | [Conventional Commits](https://www.conventionalcommits.org/fr/) via commitlint                  |
+| `pre-push`   | push direct sur `develop`, `staging`, `prod` refusé → tests + couverture → `pnpm audit` → build |
+| CI (PR)      | tout ce qui précède + Semgrep, CodeQL, gitleaks sur l'historique, revue des dépendances         |
 
 **Messages de commit** : `<type>(<portée>)?: <sujet>`, types `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`, `security`. Exemple : `feat(inscription): ajoute le récapitulatif de paiement`.
 
