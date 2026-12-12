@@ -799,5 +799,108 @@
     "open": "Open",
     "closed": "Closed",
     "full": "full"
+  },
+  "courses": {
+    "choose": "Choose a course",
+    "empty": "You are not enrolled in any course",
+    "emptyText": "Choose a program on the home page and enroll in the next session.",
+    "emptyCta": "See programs",
+    "subtitle": "{program} · {level} · Class {classCode}",
+    "classLevel": "{level} · Class {classCode}",
+    "trainer": "Trainer",
+    "noTrainer": "To be confirmed",
+    "schedule": "Schedule",
+    "campus": "Campus",
+    "room": "Room",
+    "period": "Period",
+    "online": "Online (Zoom)",
+    "join": "Join",
+    "joinLabel": "Join the session on Zoom (new tab)",
+    "progress": "Week {n} of {total}",
+    "progressLabel": "Progress: {done} of {total} weeks completed",
+    "endsOn": "Level ends on {date}",
+    "endedOn": "Level completed on {date}",
+    "suspended": "Course suspended: {reason}",
+    "suspendedNoReason": "Course suspended.",
+    "kpi": {
+      "attendance": "Attendance",
+      "attendanceSub": "{x, plural, one {# session} other {# sessions}} of {y}",
+      "participation": "Participation",
+      "homework": "Homework",
+      "average": "Average",
+      "averageValue": "{letter} · {score}",
+      "provisional": "provisional",
+      "final": "final",
+      "weeksAverage": "weekly average",
+      "noData": "no grade yet"
+    },
+    "tab": {
+      "label": "Course views",
+      "weekly": "Weekly tracking",
+      "grades": "Grades and report card"
+    },
+    "legend": "Legend",
+    "week": "Week {n}",
+    "col": {
+      "week": "Week",
+      "dates": "Dates",
+      "attendance": "Attendance ({days})",
+      "participation": "Participation",
+      "homework": "Homework",
+      "status": "Status"
+    },
+    "finalExamMark": "+ final exam",
+    "participationShort": "Particip.",
+    "homeworkShort": "Homework",
+    "dayLabel": "{day}: {state}",
+    "showMoreWeeks": "Show weeks {from} to {to}",
+    "showLessWeeks": "Hide weeks {from} to {to}",
+    "error": {
+      "title": "This course could not be loaded.",
+      "text": "Check your connection, then try again.",
+      "retry": "Try again"
+    }
+  },
+  "attendance": {
+    "present": "Present",
+    "late": "Late",
+    "absent": "Absent",
+    "upcoming": "Upcoming",
+    "cancelled": "Session cancelled"
+  },
+  "week": {
+    "done": "Completed",
+    "current": "In progress",
+    "upcoming": "Upcoming"
+  },
+  "grades": {
+    "quiz1": "Quiz 1",
+    "quiz2": "Quiz 2",
+    "presentation": "Presentation",
+    "final": "Final exam",
+    "col": {
+      "assessment": "Assessment",
+      "when": "When",
+      "score": "Score",
+      "letter": "Letter",
+      "status": "Status"
+    },
+    "published": "Published",
+    "upcoming": "Upcoming",
+    "provisionalAverage": "Provisional average",
+    "finalAverage": "Final average",
+    "weekShort": "Week {n}",
+    "when": "Week {n} · {date}",
+    "scoreLetter": "{score} · {letter}"
+  },
+  "reportCard": {
+    "title": "Report cards",
+    "level": "{level} report card",
+    "locked": "Available as a PDF once the final exam is published.",
+    "ready": "Available as a PDF.",
+    "download": "Download",
+    "downloadLocked": "Download report card",
+    "downloadLabel": "Download the {level} report card (PDF)",
+    "endedOn": "Completed on {date} · Average {letter} · {score}"
   }
 }

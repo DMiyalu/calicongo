@@ -109,6 +109,13 @@
   --color-status-done-ink: #323338;
   --color-status-closed: #e1e4ec; /* « Fermées » */
   --color-skeleton: #eef0f4;
+  /* Mes cours (module 04) : présence par séance et semaine en cours. */
+  --color-attendance-present: #00a86b; /* présent (comme status-active) */
+  --color-attendance-late: #f2a33a; /* retard (comme status-paused) */
+  --color-attendance-absent: #e2445c; /* absent */
+  --color-attendance-upcoming: #e1e4ec; /* séance à venir */
+  --color-attendance-upcoming-ink: #8a90a0;
+  --color-week-current: #0a3161; /* semaine en cours (texte blanc) */
 
   /* --- Typographie --- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

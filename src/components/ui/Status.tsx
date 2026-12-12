@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
  * Statuts en couleur pleine (style monday). Le texte est toujours dans l'élément : le
  * statut reste lisible sans la couleur. Texte blanc en 600 et 14 px au minimum (contraste).
  */
-export type StatusTone = "active" | "paused" | "done" | "open" | "closed";
+export type StatusTone =
+  "active" | "paused" | "done" | "open" | "closed" | "weekDone" | "weekCurrent" | "weekUpcoming";
 
 const tones: Record<StatusTone, string> = {
   active: "bg-status-active text-white",
@@ -13,6 +14,10 @@ const tones: Record<StatusTone, string> = {
   done: "bg-status-done text-status-done-ink",
   open: "bg-status-active text-white",
   closed: "bg-status-closed text-status-done-ink",
+  /* Semaines et évaluations de « Mes cours » : Terminée / Publiée, En cours, À venir. */
+  weekDone: "bg-status-active text-white",
+  weekCurrent: "bg-week-current text-white",
+  weekUpcoming: "bg-attendance-upcoming text-status-done-ink",
 };
 
 export const enrollmentTone: Record<EnrollmentStatus, StatusTone> = {

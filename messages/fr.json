@@ -803,5 +803,108 @@
     "open": "Ouvertes",
     "closed": "Fermées",
     "full": "complet"
+  },
+  "courses": {
+    "choose": "Choisir un cours",
+    "empty": "Vous n’êtes inscrit à aucun cours",
+    "emptyText": "Choisissez un programme sur l’accueil et inscrivez-vous à la prochaine session.",
+    "emptyCta": "Voir les programmes",
+    "subtitle": "{program} · {level} · Classe {classCode}",
+    "classLevel": "{level} · Classe {classCode}",
+    "trainer": "Formateur",
+    "noTrainer": "À confirmer",
+    "schedule": "Horaire",
+    "campus": "Campus",
+    "room": "Salle",
+    "period": "Période",
+    "online": "En ligne (Zoom)",
+    "join": "Rejoindre",
+    "joinLabel": "Rejoindre la séance sur Zoom (nouvel onglet)",
+    "progress": "Semaine {n} sur {total}",
+    "progressLabel": "Avancement : {done} semaines terminées sur {total}",
+    "endsOn": "Fin du niveau le {date}",
+    "endedOn": "Niveau achevé le {date}",
+    "suspended": "Cours suspendu : {reason}",
+    "suspendedNoReason": "Cours suspendu.",
+    "kpi": {
+      "attendance": "Présence",
+      "attendanceSub": "{x, plural, one {# séance} other {# séances}} sur {y}",
+      "participation": "Participation",
+      "homework": "Devoirs",
+      "average": "Moyenne",
+      "averageValue": "{letter} · {score}",
+      "provisional": "provisoire",
+      "final": "finale",
+      "weeksAverage": "moyenne des semaines",
+      "noData": "pas encore de note"
+    },
+    "tab": {
+      "label": "Vues du cours",
+      "weekly": "Suivi hebdomadaire",
+      "grades": "Notes et bulletin"
+    },
+    "legend": "Légende",
+    "week": "Semaine {n}",
+    "col": {
+      "week": "Semaine",
+      "dates": "Dates",
+      "attendance": "Présence ({days})",
+      "participation": "Participation",
+      "homework": "Devoirs",
+      "status": "Statut"
+    },
+    "finalExamMark": "+ examen final",
+    "participationShort": "Particip.",
+    "homeworkShort": "Devoirs",
+    "dayLabel": "{day} : {state}",
+    "showMoreWeeks": "Voir les semaines {from} à {to}",
+    "showLessWeeks": "Masquer les semaines {from} à {to}",
+    "error": {
+      "title": "Ce cours n’a pas pu être chargé.",
+      "text": "Vérifiez votre connexion, puis réessayez.",
+      "retry": "Réessayer"
+    }
+  },
+  "attendance": {
+    "present": "Présent",
+    "late": "Retard",
+    "absent": "Absent",
+    "upcoming": "À venir",
+    "cancelled": "Séance annulée"
+  },
+  "week": {
+    "done": "Terminée",
+    "current": "En cours",
+    "upcoming": "À venir"
+  },
+  "grades": {
+    "quiz1": "Quiz 1",
+    "quiz2": "Quiz 2",
+    "presentation": "Présentation",
+    "final": "Examen final",
+    "col": {
+      "assessment": "Évaluation",
+      "when": "Quand",
+      "score": "Note",
+      "letter": "Lettre",
+      "status": "Statut"
+    },
+    "published": "Publiée",
+    "upcoming": "À venir",
+    "provisionalAverage": "Moyenne provisoire",
+    "finalAverage": "Moyenne finale",
+    "weekShort": "Semaine {n}",
+    "when": "Semaine {n} · {date}",
+    "scoreLetter": "{score} · {letter}"
+  },
+  "reportCard": {
+    "title": "Bulletins",
+    "level": "Bulletin du {level}",
+    "locked": "Disponible en PDF après la publication de l’examen final.",
+    "ready": "Disponible en PDF.",
+    "download": "Télécharger",
+    "downloadLocked": "Télécharger le bulletin",
+    "downloadLabel": "Télécharger le bulletin du {level} (PDF)",
+    "endedOn": "Achevé le {date} · Moyenne {letter} · {score}"
   }
 }
