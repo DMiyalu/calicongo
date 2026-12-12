@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
-import { LearnerDashboardServer } from "@/components/mycali/LearnerDashboardServer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -9,17 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("mycaliTitle", { role: tm("roles.apprenant") }) };
 }
 
-export default async function LearnerPage() {
-  const tm = await getTranslations("mycali");
-  return (
-    <Suspense
-      fallback={
-        <p className="text-muted" role="status">
-          {tm("learner.loading")}
-        </p>
-      }
-    >
-      <LearnerDashboardServer />
-    </Suspense>
-  );
+/** Accueil apprenant : volontairement VIDE (contenu conçu dans un module dédié). */
+export default function LearnerPage() {
+  return <div />;
 }

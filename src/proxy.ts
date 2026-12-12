@@ -3,15 +3,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { campuses } from "@/content/campuses";
 import { programs } from "@/content/programs";
 import { routing } from "@/i18n/routing";
-import { roles } from "@/lib/roles";
 import { readSession, SESSION_COOKIE } from "@/lib/session";
+import { matchSpace, spaceRedirect } from "@/lib/space-guard";
 
 const intl = createMiddleware(routing);
 
 const locales = routing.locales.join("|");
-// Motifs construits depuis des constantes du code (locales, rôles), jamais depuis la requête.
-// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
-const protectedPath = new RegExp(`^/(${locales})/(${roles.join("|")})(/|$)`);
+// Motifs construits depuis des constantes du code (locales), jamais depuis la requête.
 /** Inscription à un cours : réservée aux comptes connectés. */
 // eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const coursePath = new RegExp(`^/(${locales})/inscription/cours/?$`);
@@ -48,27 +46,29 @@ export default function proxy(request: NextRequest) {
     }
   }
 
-  const space = pathname.match(protectedPath);
-  const course = pathname.match(coursePath);
+  // Espaces connectés : garde commune (src/lib/space-guard.ts).
+  if (matchSpace(pathname)) {
+    const target = spaceRedirect(
+      pathname,
+      readSession(request.cookies.get(SESSION_COOKIE)?.value),
+      search,
+    );
+    if (target) {
+      const [path = "", query = ""] = target.split("?");
+      const url = request.nextUrl.clone();
+      url.pathname = path;
+      url.search = query ? `?${query}` : "";
+      return NextResponse.redirect(url);
+    }
+  }
 
-  if (space || course) {
-    const session = readSession(request.cookies.get(SESSION_COOKIE)?.value);
-    // Pas de session (ou cookie modifié) : connexion pour les espaces, création de compte
-    // pour l'inscription à un cours. `next` ramène à la page demandée ensuite.
-    if (!session) {
-      const url = request.nextUrl.clone();
-      const lang = (space ?? course)?.[1] ?? routing.defaultLocale;
-      url.pathname = `/${lang}/${space ? "connexion" : "creer-un-compte"}`;
-      url.search = `?next=${encodeURIComponent(pathname + search)}`;
-      return NextResponse.redirect(url);
-    }
-    // Espace d'un autre rôle : retour à son propre espace.
-    if (space && space[2] !== session.role) {
-      const url = request.nextUrl.clone();
-      url.pathname = `/${space[1]}/${session.role}`;
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
+  // Inscription à un cours : réservée aux comptes connectés (`next` ramène au cours).
+  const course = pathname.match(coursePath);
+  if (course && !readSession(request.cookies.get(SESSION_COOKIE)?.value)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${course[1] ?? routing.defaultLocale}/creer-un-compte`;
+    url.search = `?next=${encodeURIComponent(pathname + search)}`;
+    return NextResponse.redirect(url);
   }
 
   // Slug inconnu : réécriture vers la page 404 AVANT le streaming, pour un vrai statut 404

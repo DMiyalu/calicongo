@@ -13,7 +13,8 @@
     "mycaliTitle": "myCALI – Espace {role}",
     "programsTitle": "Nos programmes – CALI",
     "courseTitle": "Inscription à un cours – CALI",
-    "courseDescription": "Inscrivez-vous en 3 étapes : programme, campus et vacation, paiement."
+    "courseDescription": "Inscrivez-vous en 3 étapes : programme, campus et vacation, paiement.",
+    "mycaliSectionTitle": "{section} – myCALI"
   },
   "common": {
     "skipToContent": "Aller au contenu",
@@ -643,5 +644,39 @@
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Vérifiez les informations saisies."
     }
+  },
+  "shell": {
+    "brand": "CALI",
+    "nav": {
+      "home": "Accueil",
+      "courses": "Mes cours",
+      "chats": "Chats",
+      "payments": "Paiements et reçus",
+      "paymentsShort": "Paiements",
+      "certificates": "Certificats",
+      "profile": "Profile",
+      "myRecord": "Mon dossier"
+    },
+    "logout": "Se déconnecter",
+    "collapse": "Réduire le menu",
+    "expand": "Agrandir le menu",
+    "space": {
+      "apprenant": "Espace apprenant",
+      "formateur": "Espace formateur",
+      "entreprise": "Espace entreprise",
+      "tuteur": "Espace tuteur"
+    },
+    "roleLabel": {
+      "formateur": "Formateur",
+      "entreprise": "Entreprise",
+      "tuteur": "Tuteur"
+    },
+    "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
+    "profileFallback": "Mon profil",
+    "publicSite": "Retour au site du CALI"
+  },
+  "learner": {
+    "noProgram": "Aucun programme",
+    "programLevel": "{program} · Level {level}"
   }
 }

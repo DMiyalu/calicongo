@@ -13,7 +13,8 @@
     "mycaliTitle": "myCALI – {role} space",
     "programsTitle": "Our programs – CALI",
     "courseTitle": "Course registration – CALI",
-    "courseDescription": "Register in 3 steps: program, campus and class time, payment."
+    "courseDescription": "Register in 3 steps: program, campus and class time, payment.",
+    "mycaliSectionTitle": "{section} – myCALI"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -639,5 +640,39 @@
       "expired": "This code has expired. Request a new one.",
       "invalid": "Please check the information entered."
     }
+  },
+  "shell": {
+    "brand": "CALI",
+    "nav": {
+      "home": "Home",
+      "courses": "My courses",
+      "chats": "Chats",
+      "payments": "Payments & receipts",
+      "paymentsShort": "Payments",
+      "certificates": "Certificates",
+      "profile": "Profile",
+      "myRecord": "My record"
+    },
+    "logout": "Sign out",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "space": {
+      "apprenant": "Learner space",
+      "formateur": "Trainer space",
+      "entreprise": "Company space",
+      "tuteur": "Tutor space"
+    },
+    "roleLabel": {
+      "formateur": "Trainer",
+      "entreprise": "Company",
+      "tuteur": "Tutor"
+    },
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+    "profileFallback": "My profile",
+    "publicSite": "Back to the CALI website"
+  },
+  "learner": {
+    "noProgram": "No program",
+    "programLevel": "{program} · Level {level}"
   }
 }
