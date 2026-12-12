@@ -14,7 +14,8 @@
     "programsTitle": "Our programs – CALI",
     "courseTitle": "Course registration – CALI",
     "courseDescription": "Register in 3 steps: program, campus and class time, payment.",
-    "mycaliSectionTitle": "{section} – myCALI"
+    "mycaliSectionTitle": "{section} – myCALI",
+    "emailConfirmTitle": "Email address confirmation"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -543,7 +544,8 @@
       "entreprise": {
         "name": "Company / guardian",
         "note": "Following my learners"
-      }
+      },
+      "soon": "Coming soon"
     },
     "channel": {
       "label": "Get my code by",
@@ -602,7 +604,9 @@
       "resent": "New code sent.",
       "login": "Sign in",
       "signup": "Verify and continue",
-      "expiry": "The code expires after 10 minutes. Never share it, not even with a CALI staff member."
+      "expiry": "The code expires after 5 minutes. Never share it, not even with a CALI staff member.",
+      "editId": "Change the ID",
+      "sentLogin": "If the account <b>{dest}</b> exists, a 6-digit code has just been sent by SMS or email to its registered contact."
     },
     "info": {
       "title": "Let’s get to know you",
@@ -635,10 +639,51 @@
       "phone": "Invalid number for this country.",
       "email": "This email address is not valid. Example: name@example.com",
       "code": "Wrong code. Check the 6 digits you received.",
-      "noAccount": "No account found. Check what you entered or create an account.",
       "unavailable": "Service temporarily unavailable. Please try again in a moment.",
       "expired": "This code has expired. Request a new one.",
-      "invalid": "Please check the information entered."
+      "invalid": "Please check the information entered.",
+      "caliId": "Invalid CALI ID. Expected format: CE27-00042.",
+      "linkExpired": "This link has expired or has already been used. Request a new one.",
+      "tooMany": "Too many attempts. Try again in {time}.",
+      "forbidden": "This account is disabled. Please contact CALI.",
+      "contactTaken": "This number or email was just used for another account. Start again with another contact.",
+      "noSpace": "This account does not have a space on the website yet. Please contact CALI."
+    },
+    "caliId": {
+      "label": "CALI ID",
+      "placeholder": "CE27-00042",
+      "hint": "Sent to you by SMS or email when you created your account.",
+      "invalid": "Expected format: CE27-00042.",
+      "forgot": "Forgot your ID?"
+    },
+    "recover": {
+      "title": "Forgot your ID",
+      "intro": "Enter your account’s phone number or email: we will send your CALI ID there.",
+      "channel": "My account uses",
+      "submit": "Get my ID",
+      "sentTitle": "Check your messages",
+      "sent": "If an account matches <b>{dest}</b>, your CALI ID has just been sent there.",
+      "back": "Back to sign in"
+    },
+    "existing": {
+      "title": "You already have an account",
+      "text": "<b>{dest}</b> is already registered. Your CALI ID is:",
+      "cta": "Sign in with this ID"
+    },
+    "done": {
+      "title": "Your account is ready",
+      "label": "Your CALI ID",
+      "note": "Write it down: you will need it every time you sign in. We also sent it to you by SMS or email.",
+      "cta": "Go to my space"
+    },
+    "emailConfirm": {
+      "title": "Confirm your email address",
+      "intro": "One click confirms the new address of your CALI account.",
+      "submit": "Confirm my address",
+      "doneTitle": "Address confirmed",
+      "done": "Your email address is confirmed.",
+      "missing": "This link is incomplete. Open the link from the email again.",
+      "toLogin": "Go to sign in"
     }
   },
   "shell": {

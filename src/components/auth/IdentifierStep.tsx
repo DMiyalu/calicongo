@@ -34,6 +34,9 @@ interface IdentifierStepProps {
   beforeSubmit?: ReactNode;
   /** Contenu sous le bouton (mentions légales). */
   afterSubmit?: ReactNode;
+  /** Libellés propres à l'écran (identifiant oublié) ; par défaut, ceux de l'envoi du code. */
+  channelLabel?: string;
+  submitLabel?: string;
   onSubmit: () => void;
 }
 
@@ -50,6 +53,8 @@ export function IdentifierStep({
   error,
   beforeSubmit,
   afterSubmit,
+  channelLabel,
+  submitLabel,
   onSubmit,
 }: IdentifierStepProps) {
   const t = useTranslations("authFlow");
@@ -89,7 +94,7 @@ export function IdentifierStep({
       >
         <div className="flex flex-col gap-2.5">
           <span id="channel-label" className={labelClass}>
-            {t("channel.label")}
+            {channelLabel ?? t("channel.label")}
           </span>
           <Tabs.List
             aria-labelledby="channel-label"
@@ -184,7 +189,7 @@ export function IdentifierStep({
       {error && <FormError>{error}</FormError>}
 
       <PrimaryButton type="submit" disabled={!canSend}>
-        {t("sendCode")}
+        {submitLabel ?? t("sendCode")}
       </PrimaryButton>
       {afterSubmit}
     </form>

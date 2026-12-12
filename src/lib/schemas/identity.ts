@@ -56,6 +56,11 @@ export function toIdentifier(v: IdentityValues): string {
   return `+${findCountry(v.country)?.dial ?? ""}${v.national}`;
 }
 
+/** Contact au format de l'API : `{ phone }` (E.164) ou `{ email }`. */
+export function toContact(v: IdentityValues): { phone: string } | { email: string } {
+  return v.channel === "email" ? { email: toIdentifier(v) } : { phone: toIdentifier(v) };
+}
+
 /** Affichage de l'identifiant saisi, ex. « +243 812345678 ». */
 export function displayIdentifier(v: IdentityValues): string {
   if (v.channel === "email") return v.email.trim();
@@ -63,3 +68,28 @@ export function displayIdentifier(v: IdentityValues): string {
 }
 
 export const otpCodeSchema = z.string().regex(/^\d{6}$/, { message: "code" });
+
+/**
+ * Identifiant CALI : `CE` + 2 chiffres + `-` + 5 ou 6 chiffres (ex. `CE27-00042`).
+ * Minuscules, espaces et tiret oublié sont tolérés à la saisie.
+ */
+export const CALI_ID_RE = /^CE\d{2}-\d{5,6}$/;
+
+/** Forme canonique de l'identifiant CALI, ou null s'il n'a pas le bon format. */
+export function normalizeCaliId(raw: string): string | null {
+  const compact = raw.toUpperCase().replace(/\s+/g, "");
+  const m = /^CE(\d{2})-?(\d{5,6})$/.exec(compact);
+  return m ? `CE${m[1]}-${m[2]}` : null;
+}
+
+export const caliIdSchema = z
+  .string()
+  .max(20, { message: "caliId" })
+  .transform((v, ctx) => {
+    const id = normalizeCaliId(v);
+    if (!id) {
+      ctx.addIssue({ code: "custom", message: "caliId" });
+      return z.NEVER;
+    }
+    return id;
+  });

@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  caliIdSchema,
   displayIdentifier,
   identityDefaults,
   identitySchema,
+  normalizeCaliId,
   otpCodeSchema,
+  toContact,
   toIdentifier,
 } from "./identity";
 
@@ -53,5 +56,33 @@ describe("otpCodeSchema", () => {
 
   it.each(["", "12345", "1234567", "12345a", " 123456"])("refuse %j", (code) => {
     expect(otpCodeSchema.safeParse(code).success).toBe(false);
+  });
+});
+
+describe("identifiant CALI", () => {
+  it.each([
+    ["CE27-00042", "CE27-00042"],
+    ["ce27-00042", "CE27-00042"],
+    [" CE 27 00042 ", "CE27-00042"],
+    ["CE2700042", "CE27-00042"],
+    ["CE27-123456", "CE27-123456"],
+  ])("normalise %j", (raw, expected) => {
+    expect(normalizeCaliId(raw)).toBe(expected);
+    expect(caliIdSchema.parse(raw)).toBe(expected);
+  });
+
+  it.each(["", "CE27-0042", "CE27-1234567", "CF27-00042", "+243812345678", "jean@cali.cd"])(
+    "refuse %j",
+    (raw) => {
+      expect(normalizeCaliId(raw)).toBeNull();
+      expect(caliIdSchema.safeParse(raw).success).toBe(false);
+    },
+  );
+});
+
+describe("toContact", () => {
+  it("téléphone en E.164 ou e-mail en minuscules", () => {
+    expect(toContact(sms)).toEqual({ phone: "+243812345678" });
+    expect(toContact(email)).toEqual({ email: "jean@cali.cd" });
   });
 });

@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { NAVIGATION } from "@/config/navigation";
 import type { SpaceRole } from "@/lib/roles";
-import { findAccount } from "@/lib/server/accounts";
+import { ApiError, authApi, type Me } from "@/lib/server/auth-api";
 import { readSession, SESSION_COOKIE, type Session } from "@/lib/session";
 import { spaceRedirect } from "@/lib/space-guard";
 
@@ -24,21 +24,39 @@ export async function requireSpace(locale: string, role: SpaceRole): Promise<Ses
 }
 
 export interface ShellUser {
-  /** Nom affiché, ou null tant qu'aucune source ne le fournit (GET /me à venir). */
+  /** Nom affiché, ou null si GET /me ne le donne pas (ou si l'API est indisponible). */
   name: string | null;
   initials: string | null;
 }
 
+/** Route qui efface le cookie du site puis renvoie à la connexion (src/app/api/session/expired). */
+export function expiredSessionPath(locale: string): string {
+  return `/api/session/expired?lang=${encodeURIComponent(locale)}`;
+}
+
 /**
- * Identité affichée dans la carte profil. En attendant GET /me, seuls les comptes de la
- * maquette (en mémoire) sont connus : sinon la carte affiche un libellé neutre.
+ * Identité affichée dans la carte profil, lue par GET /me. Si l'API a fermé la session
+ * (déconnexion partout, compte désactivé…), le cookie du site est effacé par une route
+ * dédiée : un composant serveur ne peut pas le faire, et le proxy bouclerait sinon entre
+ * /connexion et l'espace. Une panne de l'API garde la session (libellé neutre).
  */
-export function getShellUser(session: Session): ShellUser {
-  const profile = findAccount(session.sub)?.profile;
-  if (!profile) return { name: null, initials: null };
-  const name = `${profile.firstName} ${profile.lastName}`.trim();
-  const initials = [profile.firstName, profile.lastName]
-    .map((part) => part.trim().charAt(0))
+export async function getShellUser(session: Session, locale: string): Promise<ShellUser> {
+  const none = { name: null, initials: null };
+  if (!session.token) return none;
+  let me: Me;
+  try {
+    me = await authApi().me(session.token);
+  } catch (error) {
+    if (error instanceof ApiError && error.code === "UNAUTHENTICATED") {
+      redirect(expiredSessionPath(locale));
+    }
+    return none;
+  }
+  const first = (me.firstName ?? me.student?.firstName ?? "").trim();
+  const last = (me.lastName ?? me.student?.lastName ?? "").trim();
+  const name = `${first} ${last}`.trim();
+  const initials = [first, last]
+    .map((part) => part.charAt(0))
     .join("")
     .toLocaleUpperCase("fr");
   return { name: name || null, initials: initials || null };

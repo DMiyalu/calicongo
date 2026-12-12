@@ -40,7 +40,8 @@ function useWebOtp(enabled: boolean, onCode: (code: string) => void) {
 }
 
 interface OtpStepProps {
-  channel: "sms" | "email";
+  /** Canal du code ; null en connexion (SMS ou e-mail, choisi par l'API selon le compte). */
+  channel: "sms" | "email" | null;
   destination: string;
   submitLabel: string;
   /** Délai initial avant de pouvoir renvoyer le code (secondes). */
@@ -50,7 +51,7 @@ interface OtpStepProps {
   onBack: () => void;
   onVerify: (code: string) => Promise<AuthResult>;
   onResend: () => Promise<AuthResult>;
-  onVerified?: (() => void) | undefined;
+  onVerified?: ((result: AuthResult) => void) | undefined;
 }
 
 /** Saisie du code à 6 chiffres, renvoi après le compte à rebours, retour à l'identifiant. */
@@ -73,7 +74,7 @@ export function OtpStep({
   const [wait, setWait] = useState(resendIn);
   const [pending, startTransition] = useTransition();
 
-  useWebOtp(channel === "sms", setCode);
+  useWebOtp(channel !== "email", setCode);
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -86,10 +87,11 @@ export function OtpStep({
     setResult(null);
     startTransition(async () => {
       const res = await onVerify(code);
-      if (res.ok) onVerified?.();
+      if (res.ok) onVerified?.(res);
       else {
         setResult(res);
         setCode("");
+        if (res.retryAfter) setWait(res.retryAfter);
       }
     });
   };
@@ -103,7 +105,10 @@ export function OtpStep({
         setResent(true);
         setCode("");
         setWait(res.resendIn ?? resendIn);
-      } else setResult(res);
+      } else {
+        setResult(res);
+        if (res.retryAfter) setWait(res.retryAfter);
+      }
     });
   };
 
@@ -125,7 +130,7 @@ export function OtpStep({
         className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-muted transition-colors hover:text-navy"
       >
         <BackArrow />
-        {channel === "sms" ? t("editPhone") : t("editEmail")}
+        {channel === null ? t("editId") : channel === "sms" ? t("editPhone") : t("editEmail")}
       </button>
 
       <div>
@@ -136,7 +141,7 @@ export function OtpStep({
           {t("title")}
         </h1>
         <p className={introClass}>
-          {t.rich(channel === "sms" ? "sentSms" : "sentEmail", {
+          {t.rich(channel === null ? "sentLogin" : channel === "sms" ? "sentSms" : "sentEmail", {
             dest: destination,
             b: (chunks) => <b className="whitespace-nowrap text-navy">{chunks}</b>,
           })}

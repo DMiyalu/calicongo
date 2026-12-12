@@ -2,8 +2,11 @@ import { z } from "zod";
 import { communeValues } from "@/content/communes";
 import { roles } from "@/lib/roles";
 
-/** Lettres de toutes les langues, apostrophe, espace, point et tiret ; 60 caractères max. */
-const NAME_RE = /^\p{L}[\p{L}\p{M}' .-]{0,59}$/u;
+/** Longueur maximale d'un prénom, nom ou post-nom (limite de l'API). */
+export const NAME_MAX = 50;
+
+/** Lettres de toutes les langues, apostrophe, espace, point et tiret ; 50 caractères max. */
+const NAME_RE = /^\p{L}[\p{L}\p{M}' .-]{0,49}$/u;
 
 /** Nettoyage d'un nom : NFC, espaces réduits, apostrophe typographique unifiée. */
 export function normalizeName(raw: string): string {

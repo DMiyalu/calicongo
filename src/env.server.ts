@@ -18,8 +18,8 @@ export function sessionSecret(): string {
 }
 
 /**
- * URL de base de l'API CALI (ex. `https://api.calicongo.org/v1`), fournie par
- * l'équipe backend. Absente : l'authentification tourne en maquette.
+ * URL de base de l'API CALI, préfixe `/api/v1` compris (en local :
+ * `http://localhost:4000/api/v1`). Absente : l'authentification tourne en maquette.
  */
 export function apiBaseUrl(): string | undefined {
   const raw = process.env.API_URL?.trim();

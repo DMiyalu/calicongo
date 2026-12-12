@@ -9,6 +9,7 @@ import type { AuthResult } from "@/lib/actions/auth";
 import {
   birthYears,
   isValidBirthDate,
+  NAME_MAX,
   profileDefaults,
   profileSchema,
   type ProfileValues,
@@ -90,7 +91,7 @@ export function InfoStep({
           id={name}
           type="text"
           autoComplete={autoComplete}
-          maxLength={60}
+          maxLength={NAME_MAX}
           placeholder={t(`${name}Placeholder`)}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}

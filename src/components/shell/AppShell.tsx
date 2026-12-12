@@ -35,7 +35,7 @@ export async function AppShell({
   const t = await getTranslations("shell");
   const tc = await getTranslations("common");
   const side = parseSide((await cookies()).get(SIDEBAR_COOKIE)?.value);
-  const user = getShellUser(session);
+  const user = await getShellUser(session, locale);
 
   const labels: ShellData["labels"] = {};
   const badges: ShellData["badges"] = {};

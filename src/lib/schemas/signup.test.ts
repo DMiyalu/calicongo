@@ -65,8 +65,12 @@ describe("profileSchema", () => {
     expect(profileSchema.safeParse({ ...valid, commune: "autre" }).success).toBe(true);
   });
 
-  it.each(["<script>", "123", "a".repeat(61)])("refuse le prénom %j", (firstName) => {
+  it.each(["<script>", "123", "a".repeat(51)])("refuse le prénom %j", (firstName) => {
     expect(pathsOf({ ...valid, firstName })).toContain("firstName");
+  });
+
+  it("accepte un prénom de 50 caractères (limite de l'API)", () => {
+    expect(pathsOf({ ...valid, firstName: "a".repeat(50) })).toEqual([]);
   });
 
   it("exige les noms obligatoires mais pas le post-nom", () => {

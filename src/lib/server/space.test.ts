@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieValue = vi.hoisted(() => ({ current: undefined as string | undefined }));
 
@@ -15,7 +15,8 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-const { createAccount } = await import("./accounts");
+const { findAccount } = await import("./accounts");
+const { mockAuthApi } = await import("./auth-api");
 const { createSessionToken } = await import("@/lib/session");
 const { getLearnerState, getShellUser, getUnreadChats, requireSpace } = await import("./space");
 
@@ -42,22 +43,40 @@ describe("requireSpace", () => {
 });
 
 describe("données de la coque", () => {
-  it("nom et initiales depuis le compte connu, sinon null", () => {
-    createAccount("+243810000099", "apprenant", {
-      firstName: "Grâce",
-      lastName: "Mbuyi",
-      postName: null,
-      birthDate: "2000-01-01",
-      commune: "Gombe",
-    });
-    expect(getShellUser({ sub: "+243810000099", role: "apprenant" })).toEqual({
-      name: "Grâce Mbuyi",
-      initials: "GM",
-    });
-    expect(getShellUser({ sub: "inconnu", role: "apprenant" })).toEqual({
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("nom et initiales lus par GET /me (maquette)", async () => {
+    vi.stubEnv("API_URL", "");
+    const opened = await mockAuthApi.loginVerify("CE26-99001", "123456");
+    const account = findAccount("CE26-99001");
+    if (!account) throw new Error("compte attendu");
+    account.firstName = "Grâce";
+    account.lastName = "Mbuyi";
+    expect(
+      await getShellUser({ sub: "x", role: "apprenant", token: opened.session }, "fr"),
+    ).toEqual({ name: "Grâce Mbuyi", initials: "GM" });
+    expect(await getShellUser({ sub: "x", role: "apprenant" }, "fr")).toEqual({
       name: null,
       initials: null,
     });
+  });
+
+  it("session fermée par l'API : route qui efface le cookie, sans boucle", async () => {
+    vi.stubEnv("API_URL", "");
+    await expect(
+      getShellUser({ sub: "x", role: "apprenant", token: "cali_session=mock.inconnu" }, "en"),
+    ).rejects.toThrow("REDIRECT /api/session/expired?lang=en");
+  });
+
+  it("API indisponible : la session est gardée, libellé neutre", async () => {
+    vi.stubEnv("API_URL", "http://localhost:4000/api/v1");
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response(null, { status: 503 })));
+    expect(
+      await getShellUser({ sub: "x", role: "apprenant", token: "cali_session=t" }, "fr"),
+    ).toEqual({ name: null, initials: null });
   });
 
   it("apprenant sans programme et aucun message non lu tant que les modules manquent", () => {

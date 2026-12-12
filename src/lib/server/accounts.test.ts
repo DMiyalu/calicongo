@@ -1,20 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { createAccount, findAccount } from "./accounts";
-
-const profile = {
-  firstName: "Grâce",
-  lastName: "Mbuyi",
-  postName: null,
-  birthDate: "2001-05-14",
-  commune: "Gombe",
-};
+import { createAccount, findAccount, findAccountByContact } from "./accounts";
 
 describe("comptes (maquette)", () => {
-  it("crée puis retrouve un compte ; un formateur est en attente de validation", () => {
-    const account = createAccount("+243899999991", "formateur", profile);
-    expect(findAccount("+243899999991")).toBe(account);
-    expect(account.status).toBe("en_attente");
-    expect(createAccount("+243899999993", "apprenant", profile).status).toBe("actif");
+  it("crée un compte avec un identifiant CALI, retrouvé par identifiant et par contact", () => {
+    const account = createAccount("+243899999991", "Grâce", "Mbuyi");
+    expect(account.identifier).toMatch(/^CE\d{2}-\d{5}$/);
+    expect(account.phone).toBe("+243899999991");
+    expect(account.student).toMatchObject({ firstName: "Grâce", lastName: "Mbuyi" });
+    expect(findAccount(account.identifier)).toBe(account);
+    expect(findAccountByContact("+243899999991")).toBe(account);
+    expect(createAccount("x@cali.test", "A", "B").email).toBe("x@cali.test");
   });
 });

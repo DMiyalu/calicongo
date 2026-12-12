@@ -5,19 +5,21 @@ import { cookieName, cookieOptions, sign, verify } from "@/lib/server/signed";
  * Session CALI : cookie httpOnly signé (HMAC). « Rester connecté » la garde
  * 30 jours ; sinon c'est un cookie de session du navigateur (jeton de 12 h).
  * Lu par src/proxy.ts (protection des espaces) et par les composants serveur.
- * Avec l'API, `token` porte le jeton d'accès (Bearer) : il ne quitte jamais le serveur.
+ * `token` porte la paire `cali_session=…` de l'API (renvoyée dans l'en-tête Cookie) :
+ * elle ne quitte jamais le serveur. Le cookie du site a un autre nom que celui de l'API
+ * (`cali_session`), car les cookies de localhost sont partagés entre les ports.
  */
-export const SESSION_COOKIE = cookieName("cali_session");
+export const SESSION_COOKIE = cookieName("cali_web_session");
 /** Durée avec « Rester connecté sur cet appareil ». */
 export const SESSION_TTL = 60 * 60 * 24 * 30;
 /** Durée du jeton sans « Rester connecté » (le cookie disparaît à la fermeture du navigateur). */
 export const SHORT_SESSION_TTL = 60 * 60 * 12;
 
 export interface Session {
-  /** Identifiant du compte (`user.id` de l'API). */
+  /** Identifiant du compte (`id` de GET /me). */
   sub: string;
   role: Role;
-  /** Jeton d'accès de l'API (absent en maquette). */
+  /** Paire `cali_session=…` de l'API (session de la maquette sans API_URL). */
   token?: string | undefined;
 }
 

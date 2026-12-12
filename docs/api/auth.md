@@ -1,273 +1,87 @@
-# API d'authentification : contrat attendu par le site CALI
-
-Ce document décrit les endpoints que le site web (Next.js) appelle pour la **connexion** et la **création de compte**. Le site est déjà branché sur ce contrat : il suffira de lui donner l'URL de base de l'API (`API_URL`). Merci de le respecter tel quel, ou de nous prévenir avant tout écart (nom de champ, code HTTP, code d'erreur).
-
-- Version du contrat : 1.0 (12 décembre 2026)
-- Côté site : `src/lib/server/auth-api.ts` (client) et `src/lib/server/auth-api.test.ts` (tests qui vérifient chaque requête décrite ici)
-
-## 1. Vue d'ensemble
-
-Connexion et création de compte se font **sans mot de passe**, avec un code à 6 chiffres envoyé par SMS ou par e-mail.
-
-```
-Connexion                               Création de compte
----------                               ------------------
-POST /auth/otp/send  (purpose=login)    POST /auth/otp/send  (purpose=signup, role)
-POST /auth/otp/verify                   POST /auth/otp/verify
-  → status "authenticated"                → status "signup_required" (nouveau compte)
-                                          → status "authenticated"   (compte déjà existant)
-                                        POST /auth/register  (Bearer signupToken)
-                                          → status "authenticated"
-
-Déconnexion : POST /auth/logout  (Bearer accessToken)
-```
-
-| #   | Méthode et chemin        | Rôle                                            |
-| --- | ------------------------ | ----------------------------------------------- |
-| 1   | `POST /auth/otp/send`    | Générer et envoyer un code                      |
-| 2   | `POST /auth/otp/verify`  | Vérifier le code, ouvrir la session ou autoriser l'inscription |
-| 3   | `POST /auth/register`    | Créer le compte avec les informations personnelles |
-| 4   | `POST /auth/logout`      | Révoquer le jeton d'accès                       |
-
-## 2. Conventions
-
-- **URL de base** : fournie par vous, par exemple `https://api.calicongo.org/v1`. Les chemins ci-dessous s'y ajoutent (`https://api.calicongo.org/v1/auth/otp/send`).
-- **HTTPS obligatoire** en production.
-- **Appels de serveur à serveur** : c'est le serveur Next.js qui appelle l'API, jamais le navigateur. Pas besoin de CORS. Les jetons ne sont jamais exposés au navigateur (le site les garde dans des cookies `httpOnly` signés).
-- **JSON** en entrée et en sortie (`Content-Type: application/json`), noms de champs en **camelCase**.
-- **Durées** en secondes (entiers).
-- **Langue** : l'en-tête `Accept-Language: fr` ou `en` accompagne l'envoi du code. Merci de l'utiliser pour la langue du SMS ou de l'e-mail.
-- **Délai** : le site abandonne un appel après **10 secondes**.
-- **Erreurs** : tout code 4xx renvoie ce corps (le champ `message` est facultatif, pour vos journaux ; le site ne l'affiche pas) :
-
-  ```json
-  { "error": "invalid_code", "message": "Texte libre pour le débogage" }
-  ```
-
-  Les valeurs possibles de `error` sont listées pour chaque endpoint. Toute autre réponse (5xx, code inconnu, corps illisible, délai dépassé) est affichée comme « Service momentanément indisponible. Réessayez dans un instant. ».
-
-## 3. Formats des données
-
-| Donnée        | Format                                                                                              | Exemple            |
-| ------------- | --------------------------------------------------------------------------------------------------- | ------------------ |
-| `channel`     | `"sms"` ou `"email"`                                                                                | `"sms"`            |
-| `destination` | Téléphone au format **E.164** (`+` indicatif + numéro, chiffres seulement), ou e-mail **en minuscules**, sans espaces | `"+243812345678"`, `"jean@cali.cd"` |
-| `purpose`     | `"login"` (connexion) ou `"signup"` (création de compte)                                            | `"login"`          |
-| `role`        | `"apprenant"`, `"formateur"` ou `"entreprise"`                                                      | `"apprenant"`      |
-| `status`      | `"actif"`, ou `"en_attente"` pour un formateur pas encore validé par le CALI                        | `"actif"`          |
-| `code`        | Exactement 6 chiffres (chaîne, garder les zéros en tête)                                            | `"042917"`         |
-| `birthDate`   | `AAAA-MM-JJ`, date réelle, entre 1940 et l'année en cours moins 4                                   | `"2001-05-14"`     |
-
-**Indicatifs acceptés par le site** : +243 (RDC), +242, +244, +260, +250, +257, +256, +27, +32, +33, +44, +1. Le site vérifie déjà la longueur du numéro pour chaque pays.
-
-**Communes** (`commune`) : une des valeurs suivantes, ou `"autre"` si la personne habite ailleurs.
-
-- Kinshasa : Bandalungwa, Barumbu, Bumbu, Gombe, Kalamu, Kasa-Vubu, Kimbanseke, Kinshasa, Kintambo, Kisenso, Lemba, Limete, Lingwala, Makala, Maluku, Masina, Matete, Mont-Ngafula, Ndjili, Ngaba, Ngaliema, Ngiri-Ngiri, Nsele, Selembao
-- Lubumbashi : Annexe, Kamalondo, Kampemba, Katuba, Kenya, Lubumbashi, Rwashi
-
-**Objet `user`** (renvoyé quand une session s'ouvre) :
-
-```json
-{ "id": "usr_8f3a2c", "role": "apprenant", "status": "actif" }
-```
-
-`id` est l'identifiant stable du compte. Le site s'en sert comme identifiant de session et choisit l'espace à ouvrir d'après `role`.
-
-## 4. Endpoints
-
-### 4.1 `POST /auth/otp/send` : envoyer un code
-
-Génère un code à 6 chiffres et l'envoie par SMS ou par e-mail.
-
-**Requête**
-
-```http
-POST /auth/otp/send
-Content-Type: application/json
-Accept-Language: fr
-```
-
-```json
-{
-  "purpose": "signup",
-  "channel": "sms",
-  "destination": "+243812345678",
-  "role": "formateur"
-}
-```
-
-| Champ         | Obligatoire              | Description                         |
-| ------------- | ------------------------ | ----------------------------------- |
-| `purpose`     | oui                      | `login` ou `signup`                 |
-| `channel`     | oui                      | `sms` ou `email`                    |
-| `destination` | oui                      | Voir les formats (section 3)        |
-| `role`        | oui si `purpose=signup`  | Profil choisi. Absent pour `login`. |
-
-**Réponse `200`**
-
-```json
-{ "requestId": "req_5b1e9d", "expiresIn": 600, "resendIn": 45 }
-```
-
-| Champ       | Description                                                                 |
-| ----------- | --------------------------------------------------------------------------- |
-| `requestId` | Identifiant opaque de la demande, à renvoyer avec le code (≤ 200 caractères) |
-| `expiresIn` | Durée de validité du code (attendu : 600, soit 10 minutes)                  |
-| `resendIn`  | Secondes avant que le site propose « Renvoyer le code » (attendu : 45)       |
-
-Le bouton « Renvoyer le code » rappelle simplement cet endpoint avec le même corps. Un nouvel appel remplace le code précédent.
-
-**Erreurs**
-
-| HTTP | `error`               | Quand                                                       | Message affiché                                                  |
-| ---- | --------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------- |
-| 404  | `account_not_found`   | `purpose=login` et aucun compte pour cette destination      | « Aucun compte trouvé. Vérifiez la saisie ou créez un compte. »  |
-| 422  | `invalid_destination` | Numéro ou e-mail refusé (format, numéro inexistant…)        | « Numéro invalide pour ce pays. » ou message e-mail invalide     |
-| 422  | `validation_error`    | Autre champ manquant ou invalide (`role` absent en signup…) | « Vérifiez les informations saisies. »                           |
-
-Pour `purpose=signup` avec une destination qui a déjà un compte : **envoyer le code normalement** (pas d'erreur). La vérification ouvrira alors la session de ce compte (voir 4.2).
-
-### 4.2 `POST /auth/otp/verify` : vérifier le code
-
-**Requête**
-
-```json
-{ "requestId": "req_5b1e9d", "code": "042917", "remember": true }
-```
-
-| Champ       | Description                                                                                        |
-| ----------- | -------------------------------------------------------------------------------------------------- |
-| `requestId` | Valeur reçue de `/auth/otp/send`                                                                   |
-| `code`      | 6 chiffres saisis                                                                                  |
-| `remember`  | Case « Rester connecté sur cet appareil ». `true` : jeton longue durée (30 jours conseillé). `false` : courte durée (12 h conseillé). Toujours `true` à la création de compte. |
-
-**Réponse `200`, session ouverte** (connexion, ou création avec un compte qui existe déjà) :
-
-```json
-{
-  "status": "authenticated",
-  "accessToken": "eyJhbGciOi…",
-  "expiresIn": 2592000,
-  "user": { "id": "usr_8f3a2c", "role": "apprenant", "status": "actif" }
-}
-```
-
-**Réponse `200`, inscription à terminer** (`purpose=signup`, pas encore de compte) :
-
-```json
-{ "status": "signup_required", "signupToken": "sgn_71c0…", "expiresIn": 900 }
-```
-
-`signupToken` autorise uniquement l'appel à `/auth/register` pour cette destination et ce rôle. Durée conseillée : 15 minutes.
-
-**Erreurs**
-
-| HTTP | `error`        | Quand                                                                  | Message affiché                                              |
-| ---- | -------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 400  | `invalid_code` | Code faux (il reste des essais)                                        | « Code incorrect. Vérifiez les 6 chiffres reçus. »           |
-| 410  | `code_expired` | Code expiré, déjà utilisé, trop d'essais, ou `requestId` inconnu       | « Ce code a expiré. Demandez-en un nouveau. »                |
-
-### 4.3 `POST /auth/register` : créer le compte
-
-**Requête**
-
-```http
-POST /auth/register
-Authorization: Bearer sgn_71c0…
-Content-Type: application/json
-```
-
-```json
-{
-  "firstName": "Grâce",
-  "lastName": "Mbuyi",
-  "postName": null,
-  "birthDate": "2001-05-14",
-  "commune": "Gombe"
-}
-```
-
-| Champ       | Obligatoire | Description                                                                                      |
-| ----------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `firstName` | oui         | Prénom, 1 à 60 caractères : lettres de toutes les langues, espaces, apostrophe `'`, point, tiret. Déjà nettoyé par le site (Unicode NFC, espaces réduits). |
-| `lastName`  | oui         | Nom, mêmes règles                                                                                |
-| `postName`  | non         | Post-nom, mêmes règles, ou `null`                                                                |
-| `birthDate` | oui         | Voir section 3                                                                                   |
-| `commune`   | oui         | Voir la liste en section 3                                                                       |
-
-Le téléphone ou l'e-mail et le rôle viennent du `signupToken`, pas du corps.
-
-**Réponse `201`** : même forme que la session ouverte de 4.2.
-
-```json
-{
-  "status": "authenticated",
-  "accessToken": "eyJhbGciOi…",
-  "expiresIn": 2592000,
-  "user": { "id": "usr_9d41b7", "role": "formateur", "status": "en_attente" }
-}
-```
-
-Un compte **formateur** est créé avec `status: "en_attente"` jusqu'à sa validation par le CALI. Les autres profils sont `actif`.
-
-**Erreurs**
-
-| HTTP | `error`                | Quand                                  | Message affiché                                  |
-| ---- | ---------------------- | -------------------------------------- | ------------------------------------------------ |
-| 401  | `signup_token_invalid` | Jeton absent, faux, expiré ou déjà utilisé | « Ce code a expiré. Demandez-en un nouveau. »  |
-| 422  | `validation_error`     | Champ invalide                         | « Vérifiez les informations saisies. »           |
-
-Si un compte a été créé entre-temps pour la même destination, merci de renvoyer la session de ce compte (`201`) plutôt qu'une erreur.
-
-### 4.4 `POST /auth/logout` : se déconnecter
-
-```http
-POST /auth/logout
-Authorization: Bearer eyJhbGciOi…
-```
-
-Pas de corps. **Réponse `204`**, sans corps. Le jeton est révoqué. Le site supprime son cookie quelle que soit la réponse.
-
-## 5. Jeton d'accès
-
-- `accessToken` est envoyé en `Authorization: Bearer …` sur les futurs endpoints (Espace Étudiant, etc.).
-- JWT ou jeton opaque, au choix. **Taille maximale : 2 000 caractères** (il est stocké dans un cookie).
-- Le site garde la session au plus `expiresIn` secondes, et au plus 30 jours (« Rester connecté ») ou 12 heures (sinon). Pas de jeton de rafraîchissement pour l'instant : à l'expiration, la personne se reconnecte avec un code.
-
-## 6. Règles attendues côté API
-
-- Code à 6 chiffres tiré au hasard (générateur cryptographique), **stocké haché**, valable **10 minutes**, **usage unique**, **5 essais au maximum** puis `code_expired`.
-- Un nouvel envoi pour la même destination invalide le code précédent.
-- Le site n'impose **aucune limite de tentatives** et n'affiche pas de message de limite. Chaque SMS est facturé : si vous ajoutez une protection contre les envois en boucle, répondez `429` ; le site affichera alors le message générique d'indisponibilité.
-- Normaliser les destinations reçues comme le site les envoie (E.164 et e-mail en minuscules), pour qu'un même compte ne soit jamais créé deux fois.
-
-## 7. Branchement côté site
-
-1. Ajouter `API_URL` aux variables d'environnement du serveur (fichier `.env.local` en local, réglages de l'hébergeur en production) :
-
-   ```
-   API_URL=https://api.calicongo.org/v1
-   ```
-
-2. Redémarrer le serveur. Sans `API_URL`, le site reste en **maquette** : aucun code envoyé, tout code de 6 chiffres accepté, un numéro sans compte entre comme apprenant.
-
-## 8. Recette rapide (curl)
-
-```bash
-API=https://api.calicongo.org/v1
-
-curl -s -X POST $API/auth/otp/send -H 'Content-Type: application/json' -H 'Accept-Language: fr' \
-  -d '{"purpose":"login","channel":"sms","destination":"+243812345678"}'
-# → 200 {"requestId":"…","expiresIn":600,"resendIn":45}  ou  404 {"error":"account_not_found"}
-
-curl -s -X POST $API/auth/otp/verify -H 'Content-Type: application/json' \
-  -d '{"requestId":"…","code":"123456","remember":true}'
-# → 200 {"status":"authenticated",…}  ou  400 {"error":"invalid_code"}
-
-curl -s -X POST $API/auth/logout -H 'Authorization: Bearer …' -o /dev/null -w '%{http_code}\n'
-# → 204
-```
-
-## 9. Hors de ce contrat
-
-L'endpoint qui renvoie le profil et les données de l'Espace Étudiant (par exemple `GET /me`) sera défini avec le module suivant.
+# API d'authentification : ce que le site utilise
+
+Le contrat de référence est celui de l'API. En cas de doute, l'ordre de priorité est le suivant :
+
+1. le Swagger (`http://localhost:4000/api/docs`, JSON sur `/api/docs-json`) ;
+2. le document de l'équipe backend « Brancher le site CALI (Next.js) sur l'API », état au 12 décembre 2026 ;
+3. ce fichier, qui résume l'usage du site et ses écarts volontaires.
+
+L'ancien contrat proposé par le front (`/auth/otp/send`, `/auth/otp/verify`, `/auth/register`) est abandonné.
+
+## Où est le code
+
+| Fichier | Rôle |
+|---|---|
+| `src/lib/server/auth-api.ts` | Client HTTP (`httpAuthApi`) et maquette (`mockAuthApi`) sur la même interface |
+| `src/lib/actions/auth.ts` | Server actions : parcours de connexion et de création de compte |
+| `src/lib/session.ts` | Cookie signé du site `cali_web_session` (`__Host-` en production) |
+| `src/lib/server/space.ts` | `getShellUser` lit `GET /me` |
+| `src/app/api/session/expired/route.ts` | Efface le cookie du site quand l'API a fermé la session |
+
+`API_URL` contient le préfixe complet : `http://localhost:4000/api/v1` en local. Quand `API_URL` est absent, la maquette prend le relais. Elle ne vérifie que le format, et tout code de 6 chiffres passe.
+
+## Règles
+
+- L'API est appelée **par le serveur Next.js uniquement**, jamais depuis le navigateur.
+- La session de l'API est la paire `cali_session=…` (ou `__Host-cali_session=…`) de son `Set-Cookie`.
+  - Elle est rangée dans le champ `token` du cookie signé du site, puis renvoyée dans l'en-tête `Cookie`.
+  - Elle ne va jamais au navigateur.
+  - Le cookie du site porte un autre nom (`cali_web_session`), car les cookies de `localhost` sont partagés entre les ports.
+- Les erreurs sont au format RFC 9457 (`application/problem+json`). Le site décide **sur le champ `code`** seulement, jamais sur `detail`. Un code inconnu ou une réponse 5xx donne `unavailable`.
+- Les corps sont stricts : aucune clé en trop. Un champ facultatif vide n'est pas envoyé (`null` et `""` sont refusés).
+
+## Routes appelées
+
+| Parcours | Route | Corps |
+|---|---|---|
+| Inscription, envoi du code | `POST /auth/signup/code` | `{ phone }` ou `{ email }` |
+| Inscription, vérification | `POST /auth/signup/verify` | contact + `{ code }` |
+| Inscription, création | `POST /auth/signup/complete` | `{ signupToken, firstName, lastName }` |
+| Inscription, fiche | `PATCH /me/students/{id}` | `birthDate`, `postName?`, `city?`, `commune?` |
+| Connexion, envoi du code | `POST /auth/login/code` | `{ identifier }` |
+| Connexion, vérification | `POST /auth/login/code/verify` | `{ identifier, code }` |
+| Rôle et identité | `GET /me` | aucun |
+| Identifiant oublié | `POST /auth/identifier/recover` | `{ phone }` ou `{ email }` |
+| Lien de confirmation d'e-mail | `POST /auth/email/verify` | `{ token }` |
+| Déconnexion | `POST /auth/logout` | aucun |
+
+Réponses de `signup/verify` :
+
+- `verified` : le `signupToken` est gardé 15 minutes dans un cookie signé.
+- `existing` : le site affiche l'identifiant CALI et un lien vers la connexion. **Aucune session n'est ouverte.**
+
+## Correspondance des erreurs
+
+| `code` de l'API | Erreur du site |
+|---|---|
+| `VALIDATION_FAILED` | `phone` ou `email` à l'envoi d'un code vers un contact, sinon `invalid` |
+| `OTP_INVALID` | `code` |
+| `OTP_EXPIRED`, `TOKEN_INVALID` | `expired` (`linkExpired` pour les liens reçus par e-mail) |
+| `UNAUTHENTICATED` | retour à la connexion via `/api/session/expired` |
+| `FORBIDDEN` | `forbidden` |
+| `CONTACT_TAKEN` | `contactTaken` |
+| `RATE_LIMITED` | `tooMany`, avec le délai `retryAfter` |
+| `INTERNAL`, inconnu, réseau | `unavailable` (la session est gardée) |
+
+## Espace ouvert après connexion
+
+Le rôle de l'espace est lu dans `GET /me`, champ `roles` :
+
+| Rôle | Espace |
+|---|---|
+| `STUDENT` avec une fiche (`student` non nul) | `apprenant` |
+| `TEACHER` | `formateur` |
+| `COMPANY` | `entreprise` |
+| Parent (`STUDENT` sans fiche) ou personnel | Aucun espace : erreur `noSpace`, puis `POST /auth/logout` |
+
+## Écarts volontaires
+
+- **Pas de mot de passe.** La règle métier reste « code uniquement » (docs/login/PROMPT.md). Les routes suivantes existent mais ne sont pas branchées : `login/password`, `password/forgot`, `password/reset` et `PUT /me/password`.
+- **Formateur et Entreprise / tuteur** ne peuvent pas encore créer leur compte. Leurs cartes sont visibles mais désactivées (« Bientôt disponible »). Seul « Apprenant » s'inscrit, en `accountType` par défaut (`student`).
+
+## Questions ouvertes pour le backend
+
+1. **Limites par adresse IP.** Tous les appels viennent du serveur Next.js : les visiteurs partagent les mêmes limites (5 connexions par minute, 20 codes par heure pour tout le site). Il faut définir comment transmettre l'adresse du visiteur. Le site n'ajoute pas `X-Forwarded-For` de son propre chef.
+2. **Formateur et entreprise.** Comment ces comptes sont-ils créés ? Faut-il un statut « en attente » ?
+3. **Comptes parents.** Faut-il un espace « tuteur » sur le site ?
+4. **Adresse de production** de l'API, avec le chemin `/api/v1`.
