@@ -6,12 +6,14 @@
     "campusTitle": "Campus CALI {name} – Apprendre l’anglais à {city}",
     "campusDescription": "Programmes, vacations, sessions 2027 et accès du campus CALI de {name}, {city}.",
     "programTitle": "{name} – CALI",
-    "registrationTitle": "Inscription – CALI",
-    "registrationDescription": "Inscrivez-vous en 4 étapes : programme, campus et vacation, coordonnées, paiement.",
+    "registrationTitle": "Créer un compte – CALI",
+    "registrationDescription": "Créez votre compte myCALI en 2 étapes : profil et vérification par code, puis informations personnelles.",
     "loginTitle": "Se connecter à myCALI – CALI",
     "loginDescription": "Apprenants, formateurs, entreprises et tuteurs : accédez à votre espace myCALI.",
     "mycaliTitle": "myCALI – Espace {role}",
-    "programsTitle": "Nos programmes – CALI"
+    "programsTitle": "Nos programmes – CALI",
+    "courseTitle": "Inscription à un cours – CALI",
+    "courseDescription": "Inscrivez-vous en 3 étapes : programme, campus et vacation, paiement."
   },
   "common": {
     "skipToContent": "Aller au contenu",
@@ -329,9 +331,9 @@
     "help": "Besoin d’aide ?",
     "helpLink": "WhatsApp +243 [NUMÉRO]",
     "title": "Inscription",
-    "saved": "Vos réponses sont enregistrées à chaque étape, même si la connexion coupe.",
+    "saved": "Vos choix sont enregistrés à chaque étape, même si la connexion coupe.",
     "stepsLabel": "Étapes",
-    "steps": ["Programme", "Campus et vacation", "Coordonnées", "Paiement"],
+    "steps": ["Programme", "Campus et vacation", "Paiement"],
     "stepStatus": "Étape {current} sur {total}",
     "back": "← Retour",
     "continue": "Continuer",
@@ -369,23 +371,6 @@
       "left": "{count, plural, one {# place restante} other {# places restantes}}",
       "full": "Complet"
     },
-    "step3": {
-      "title": "Vos coordonnées",
-      "intro": "Votre numéro de téléphone sera votre identifiant. Pas de mot de passe à retenir.",
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "phone": "Téléphone",
-      "email": "E-mail",
-      "optional": "facultatif",
-      "emailPlaceholder": "vous@exemple.com",
-      "phonePlaceholder": "81 234 5678",
-      "sendCode": "Recevoir le code par SMS",
-      "codeSent": "Code reçu par SMS au +243 {phone}",
-      "codeDigit": "Chiffre {index} du code",
-      "codeHelp": "Pas reçu ?",
-      "resend": "Renvoyer par WhatsApp",
-      "resendIn": "nouveau code dans 0:42"
-    },
     "step4": {
       "title": "Paiement",
       "intro": "Choisissez comment payer. Vous recevrez un reçu par SMS.",
@@ -419,12 +404,13 @@
       "mobileHelp": "Vous recevrez une demande de confirmation sur votre téléphone. Saisissez votre code PIN Mobile Money pour valider.",
       "cardHelp": "Vous serez redirigé vers la page de paiement sécurisée de notre prestataire [À CONFIRMER].",
       "shareHelp": "Nous créons un lien de paiement valable 48 h. Envoyez-le par WhatsApp ou SMS à la personne qui paie. Votre place est réservée pendant ce délai.",
-      "deskHelp": "Présentez la référence <b>{reference}</b> au guichet du CALI sous 72 h. Votre place est réservée pendant ce délai."
+      "deskHelp": "Présentez la référence <b>{reference}</b> au guichet du CALI sous 72 h. Votre place est réservée pendant ce délai.",
+      "phonePlaceholder": "81 234 5678"
     },
     "done": {
-      "title": "Bienvenue au CALI, {firstName} !",
+      "title": "Inscription confirmée !",
       "text": "Paiement reçu. Votre reçu et votre référence <b>{reference}</b> ont été envoyés par SMS. Votre classe commence le [DATE].",
-      "space": "Ouvrir mon espace apprenant",
+      "space": "Ouvrir mon espace",
       "receipt": "Télécharger le reçu (PDF)"
     },
     "summary": {
@@ -443,18 +429,72 @@
     "errors": {
       "required": "Ce champ est obligatoire.",
       "phone": "Entrez un numéro à 9 chiffres, sans le 0 initial (ex. 81 234 5678).",
-      "email": "Adresse e-mail invalide.",
-      "code": "Entrez les 6 chiffres reçus par SMS.",
       "slotFull": "Cette vacation est complète."
     }
   },
-  "login": {
-    "welcome": "Content de vous revoir.",
-    "welcomeText": "Apprenants, formateurs, entreprises et tuteurs : retrouvez classes, horaires, présences, notes et attestations au même endroit.",
-    "founded": "Congo American Language Institute · fondé en 1962 par l’ambassade des États-Unis à Kinshasa",
-    "title": "Se connecter",
-    "intro": "Accédez à votre espace myCALI.",
+  "auth": {
+    "channelLabel": "Recevoir le code par",
+    "sms": "SMS",
+    "email": "E-mail",
+    "phoneLabel": "Numéro de téléphone",
+    "countryLabel": "Indicatif du pays",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "vous@exemple.com",
+    "smsHelp": "Nous vous envoyons un code à 6 chiffres par SMS.",
+    "emailHelp": "Nous vous envoyons un code à 6 chiffres par e-mail.",
+    "sendCode": "Recevoir mon code",
+    "codeSentTo": "{channel, select, sms {Code envoyé par SMS au} other {Code envoyé par e-mail à}}",
+    "change": "Modifier",
+    "codeLabel": "Code à 6 chiffres",
+    "codeDigit": "Chiffre {index} du code",
+    "codeExpiry": "Le code est valable 5 minutes.",
+    "resend": "Renvoyer le code",
+    "resendIn": "Renvoyer le code dans {seconds} s",
+    "resent": "Nouveau code envoyé.",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "name": "Utilisez seulement des lettres, des espaces, des apostrophes ou des tirets.",
+      "birthDate": "Date de naissance invalide (vous devez avoir entre 5 et 100 ans).",
+      "phone": "Numéro invalide pour ce pays. Exemple : {example}",
+      "email": "Adresse e-mail invalide.",
+      "code": "Code incorrect. Vérifiez les 6 chiffres reçus.",
+      "expired": "Ce code a expiré ou a été essayé trop de fois. Demandez-en un nouveau.",
+      "rateLimited": "Trop de tentatives. Réessayez dans {seconds} s.",
+      "invalid": "Vérifiez les informations saisies."
+    }
+  },
+  "signup": {
+    "title": "Créer un compte",
+    "intro": "Deux étapes, sans mot de passe : un code suffit pour vous connecter.",
+    "stepsLabel": "Étapes",
+    "steps": ["Profil et vérification", "Informations personnelles"],
+    "stepStatus": "Étape {current} sur {total}",
     "iAm": "Je suis",
+    "step1": {
+      "title": "Votre profil",
+      "intro": "Choisissez votre profil, puis vérifiez votre numéro ou votre e-mail.",
+      "verify": "Vérifier le code"
+    },
+    "step2": {
+      "title": "Vos informations",
+      "intro": "Elles figureront sur vos attestations : vérifiez l’orthographe.",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "postName": "Post-nom",
+      "optional": "facultatif",
+      "birthDate": "Date de naissance",
+      "day": "Jour",
+      "month": "Mois",
+      "year": "Année",
+      "residence": "Résidence",
+      "city": "Ville",
+      "commune": "Commune",
+      "choose": "Choisir…",
+      "chooseCityFirst": "Choisissez d’abord la ville",
+      "submit": "Créer mon compte"
+    },
+    "hasAccount": "Déjà un compte ?",
+    "signIn": "Se connecter",
     "roles": {
       "apprenant": {
         "name": "Apprenant",
@@ -468,27 +508,18 @@
         "name": "Entreprise / tuteur",
         "note": "Suivi des apprenants"
       }
-    },
-    "methodLabel": "Méthode de connexion",
-    "otp": "Code par SMS",
-    "password": "Mot de passe",
-    "identifier": "Numéro de téléphone ou e-mail",
-    "identifierPlaceholder": "+243 81 234 5678",
-    "passwordLabel": "Mot de passe",
-    "forgot": "Mot de passe oublié ?",
-    "otpHelp": "Nous vous envoyons un code à 6 chiffres par SMS. Pas de réseau SMS ? Choisissez WhatsApp à l’étape suivante.",
-    "codeLabel": "Code reçu par SMS",
-    "remember": "Rester connecté sur cet appareil",
-    "sendCode": "Recevoir mon code",
-    "submit": "Se connecter",
-    "notRegistered": "Ce numéro n’est pas encore inscrit. Vérifiez-le ou <link>créez votre compte</link>.",
-    "newHere": "Pas encore élève au CALI ?",
-    "testLink": "Tester mon niveau",
-    "errors": {
-      "identifier": "Entrez un numéro de téléphone (+243…) ou une adresse e-mail.",
-      "password": "Le mot de passe doit contenir au moins 6 caractères.",
-      "code": "Entrez les 6 chiffres reçus par SMS."
     }
+  },
+  "login": {
+    "welcome": "Content de vous revoir.",
+    "welcomeText": "Apprenants, formateurs, entreprises et tuteurs : retrouvez classes, horaires, présences, notes et attestations au même endroit.",
+    "founded": "Congo American Language Institute · fondé en 1962 par l’ambassade des États-Unis à Kinshasa",
+    "title": "Se connecter",
+    "intro": "Recevez un code par SMS ou par e-mail pour accéder à votre espace myCALI.",
+    "submit": "Se connecter",
+    "codeNote": "Si un compte myCALI correspond, le code vient de lui être envoyé.",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte"
   },
   "mycali": {
     "navLabel": "Espace myCALI",

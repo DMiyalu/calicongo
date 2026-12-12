@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import type { Role } from "@/lib/session";
+import type { Role } from "@/lib/roles";
 
 export async function ComingSoon({ role }: { role: Role }) {
   const t = await getTranslations("mycali");

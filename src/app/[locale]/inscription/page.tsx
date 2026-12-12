@@ -3,7 +3,7 @@ import { locale as rootLocale } from "next/root-params";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { FlowHeader } from "@/components/FlowHeader";
-import { RegistrationWizard } from "@/components/inscription/RegistrationWizard";
+import { SignupWizard } from "@/components/inscription/SignupWizard";
 import { site } from "@/content/site";
 import { isLocale, routing } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
@@ -19,7 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function RegistrationPage() {
+/** Création de compte myCALI en 2 étapes. */
+export default async function SignupPage() {
   const messages = await getMessages();
   const t = await getTranslations("registration");
   return (
@@ -41,9 +42,9 @@ export default async function RegistrationPage() {
       />
       <main id="contenu">
         <NextIntlClientProvider
-          messages={{ common: messages.common, registration: messages.registration }}
+          messages={{ common: messages.common, auth: messages.auth, signup: messages.signup }}
         >
-          <RegistrationWizard />
+          <SignupWizard />
         </NextIntlClientProvider>
       </main>
     </div>

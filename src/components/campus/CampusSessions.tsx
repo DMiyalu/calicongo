@@ -70,7 +70,10 @@ export function CampusSessions({
             price: (chunks) => <b className="text-gold-light">{chunks}</b>,
           })}
         </span>
-        <ArrowLink href={`/inscription?programme=levelTest&campus=${campusSlug}`} variant="light">
+        <ArrowLink
+          href={`/inscription/cours?programme=levelTest&campus=${campusSlug}`}
+          variant="light"
+        >
           {t("testCta")}
         </ArrowLink>
       </div>

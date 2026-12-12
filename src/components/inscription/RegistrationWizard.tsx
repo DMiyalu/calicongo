@@ -6,10 +6,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Controller, useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { ChoiceCard, ChoiceGroup, ChoicePill } from "@/components/forms/ChoiceGroup";
-import { Field, inputClass, PhonePrefix } from "@/components/forms/Field";
-import { OtpInput } from "@/components/forms/OtpInput";
+import { Field, PhonePrefix } from "@/components/forms/Field";
 import { CheckIcon } from "@/components/icons";
-import { Input } from "@/components/ui/input";
 import { campuses } from "@/content/campuses";
 import {
   demoReference,
@@ -27,7 +25,9 @@ import {
 } from "@/lib/schemas/registration";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "cali-inscription";
+const STORAGE_KEY = "cali-inscription-cours";
+/** Seuls les choix sont gardés dans le navigateur, jamais le numéro de paiement. */
+const STORED_KEYS = ["program", "campus", "slot", "method"] as const;
 const TOTAL = registrationSteps.length;
 
 type Form = UseFormReturn<RegistrationValues>;
@@ -47,9 +47,9 @@ function PrefillFromQuery({ form }: { form: Form }) {
 }
 
 /**
- * Inscription en 4 étapes (programme, campus et vacation, coordonnées,
- * paiement). Les réponses sont gardées dans le navigateur à chaque étape.
- * Le paiement et l'envoi du SMS sont FACTICES pour l'instant.
+ * Inscription à un cours en 3 étapes (programme, campus et vacation,
+ * paiement), réservée aux comptes connectés (src/proxy.ts). Les choix sont
+ * gardés dans le navigateur à chaque étape. Le paiement est FACTICE.
  */
 export function RegistrationWizard() {
   const t = useTranslations("registration");
@@ -65,7 +65,7 @@ export function RegistrationWizard() {
     mode: "onSubmit",
     reValidateMode: "onChange",
   });
-  const { control, register, formState, trigger, reset, getValues } = form;
+  const { control, register, formState, trigger, reset } = form;
   const values = useWatch({ control });
 
   // Reprise d'une inscription commencée (connexion coupée, onglet fermé…).
@@ -76,7 +76,13 @@ export function RegistrationWizard() {
         values: Partial<RegistrationValues>;
       } | null;
       if (!saved) return;
-      reset({ ...registrationDefaults, ...saved.values, code: "" });
+      const kept = Object.fromEntries(
+        STORED_KEYS.filter((k) => typeof saved.values[k] === "string").map((k) => [
+          k,
+          saved.values[k],
+        ]),
+      );
+      reset({ ...registrationDefaults, ...kept });
       // Synchronisation depuis un stockage externe au montage : usage légitime d'un effet.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStep(Math.min(Math.max(1, saved.step), TOTAL));
@@ -87,9 +93,8 @@ export function RegistrationWizard() {
 
   useEffect(() => {
     if (step > TOTAL) return;
-    const rest = { ...values };
-    delete rest.code; // le code SMS n'est jamais conservé
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ step, values: rest }));
+    const kept = Object.fromEntries(STORED_KEYS.map((k) => [k, values[k]]));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ step, values: kept }));
   }, [values, step]);
 
   const goTo = (next: number) => {
@@ -148,7 +153,7 @@ export function RegistrationWizard() {
           <>
             <h1 className="mb-1.5 text-3xl font-bold text-navy md:text-[32px]">{t("title")}</h1>
             <p className="mb-6 text-muted">{t("saved")}</p>
-            <ol aria-label={t("stepsLabel")} className="mb-7 grid grid-cols-4 gap-2">
+            <ol aria-label={t("stepsLabel")} className="mb-7 grid grid-cols-3 gap-2">
               {(t.raw("steps") as string[]).map((label, i) => (
                 <li
                   key={label}
@@ -302,96 +307,6 @@ export function RegistrationWizard() {
           )}
 
           {step === 3 && (
-            <StepShell title={t("step3.title")} intro={t("step3.intro")} headingRef={headingRef}>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-                <Field id="firstName" label={t("step3.firstName")} error={err("firstName")}>
-                  <Input
-                    id="firstName"
-                    autoComplete="given-name"
-                    aria-invalid={!!err("firstName")}
-                    aria-describedby={err("firstName") ? "firstName-error" : undefined}
-                    className={inputClass}
-                    {...register("firstName")}
-                  />
-                </Field>
-                <Field id="lastName" label={t("step3.lastName")} error={err("lastName")}>
-                  <Input
-                    id="lastName"
-                    autoComplete="family-name"
-                    aria-invalid={!!err("lastName")}
-                    aria-describedby={err("lastName") ? "lastName-error" : undefined}
-                    className={inputClass}
-                    {...register("lastName")}
-                  />
-                </Field>
-                <Field id="phone" label={t("step3.phone")} error={err("phone")}>
-                  <PhonePrefix>
-                    <input
-                      id="phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel-national"
-                      placeholder={t("step3.phonePlaceholder")}
-                      aria-invalid={!!err("phone")}
-                      aria-describedby={err("phone") ? "phone-error" : undefined}
-                      className="min-w-0 flex-1 px-3.5 py-[13px] text-base outline-none placeholder:text-dim"
-                      {...register("phone")}
-                    />
-                  </PhonePrefix>
-                </Field>
-                <Field
-                  id="email"
-                  label={t("step3.email")}
-                  hint={t("step3.optional")}
-                  error={err("email")}
-                >
-                  <Input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder={t("step3.emailPlaceholder")}
-                    aria-invalid={!!err("email")}
-                    aria-describedby={err("email") ? "email-error" : undefined}
-                    className={inputClass}
-                    {...register("email")}
-                  />
-                </Field>
-              </div>
-              <div className="mt-6 rounded-xl border border-dashed border-stone p-[18px]">
-                <label htmlFor="code" className="mb-3 block font-semibold">
-                  {t("step3.codeSent", { phone: values.phone || "…" })}
-                </label>
-                <Controller
-                  control={control}
-                  name="code"
-                  render={({ field }) => (
-                    <OtpInput
-                      idPrefix="code"
-                      value={field.value}
-                      onChange={field.onChange}
-                      invalid={!!err("code")}
-                      describedBy={err("code") ? "code-error" : undefined}
-                      digitLabel={(index) => t("step3.codeDigit", { index })}
-                    />
-                  )}
-                />
-                {err("code") && (
-                  <p id="code-error" className="mt-2 text-sm font-medium text-danger">
-                    {err("code")}
-                  </p>
-                )}
-                <p className="mt-3 text-sm text-muted">
-                  {t("step3.codeHelp")}{" "}
-                  <a href="#" className="font-semibold text-navy underline underline-offset-2">
-                    {t("step3.resend")}
-                  </a>{" "}
-                  · {t("step3.resendIn")}
-                </p>
-              </div>
-            </StepShell>
-          )}
-
-          {step === 4 && (
             <StepShell title={t("step4.title")} intro={t("step4.intro")} headingRef={headingRef}>
               <Controller
                 control={control}
@@ -427,7 +342,7 @@ export function RegistrationWizard() {
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel-national"
-                      placeholder={t("step3.phonePlaceholder")}
+                      placeholder={t("step4.phonePlaceholder")}
                       aria-invalid={!!err("payerPhone")}
                       aria-describedby={err("payerPhone") ? "payerPhone-error" : "payerPhone-help"}
                       className="min-w-0 flex-1 px-3.5 py-[13px] text-base outline-none placeholder:text-dim"
@@ -460,14 +375,14 @@ export function RegistrationWizard() {
                 tabIndex={-1}
                 className="mt-4 mb-2 text-3xl font-bold text-navy outline-none"
               >
-                {t("done.title", { firstName: getValues("firstName") })}
+                {t("done.title")}
               </h1>
               <p className="mx-auto mb-6 max-w-[460px] leading-[1.6] text-muted">
                 {t.rich("done.text", { reference: demoReference, b: (c) => <b>{c}</b> })}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link
-                  href="/connexion"
+                  href="/apprenant"
                   className="rounded-lg bg-navy px-[22px] py-3.5 font-semibold text-white hover:bg-glory"
                 >
                   {t("done.space")}

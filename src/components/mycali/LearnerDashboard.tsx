@@ -76,7 +76,10 @@ export function LearnerDashboard() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-sand px-5 py-4">
         <span>{tm.rich("learner.reenrol", { b: (c) => <b>{c}</b> })}</span>
-        <Link href="/inscription" className={cn(smallButton, "bg-navy text-white hover:bg-glory")}>
+        <Link
+          href="/inscription/cours"
+          className={cn(smallButton, "bg-navy text-white hover:bg-glory")}
+        >
           {tm("learner.reenrolCta")}
         </Link>
       </div>

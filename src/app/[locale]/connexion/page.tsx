@@ -57,21 +57,14 @@ export default async function LoginPage() {
       </section>
 
       <main id="contenu" className="flex flex-[999_1_480px] items-center justify-center px-6 py-12">
-        <div className="w-full max-w-[420px]">
+        <div className="w-full max-w-[400px]">
           <h1 className="mb-1.5 text-3xl font-bold text-navy">{t("title")}</h1>
-          <p className="mb-5 text-muted">{t("intro")}</p>
-          <NextIntlClientProvider messages={{ common: messages.common, login: messages.login }}>
+          <p className="mb-7 text-muted">{t("intro")}</p>
+          <NextIntlClientProvider
+            messages={{ common: messages.common, auth: messages.auth, login: messages.login }}
+          >
             <LoginForm />
           </NextIntlClientProvider>
-          <p className="mt-7 text-center text-small">
-            {t("newHere")}{" "}
-            <Link
-              href="/inscription?programme=levelTest"
-              className="font-semibold text-navy underline-offset-2 hover:text-bronze hover:underline"
-            >
-              {t("testLink")}
-            </Link>
-          </p>
         </div>
       </main>
     </div>

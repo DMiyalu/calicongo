@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { cookies } from "next/headers";
 import { fetchLearnerDashboard, queryKeys } from "@/lib/mock-api";
-import { decodeSession, SESSION_COOKIE } from "@/lib/session";
+import { readSession, SESSION_COOKIE } from "@/lib/session";
 import { LearnerDashboard } from "./LearnerDashboard";
 
 /**
@@ -12,7 +12,7 @@ import { LearnerDashboard } from "./LearnerDashboard";
  * Avec la vraie API : utiliser la session ci-dessous pour l'appel authentifié.
  */
 export async function LearnerDashboardServer() {
-  const session = decodeSession((await cookies()).get(SESSION_COOKIE)?.value);
+  const session = readSession((await cookies()).get(SESSION_COOKIE)?.value);
   void session; // la maquette ne dépend pas encore de l'identifiant
 
   const queryClient = new QueryClient();
