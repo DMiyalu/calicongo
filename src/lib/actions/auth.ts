@@ -19,6 +19,7 @@ import {
   createChallenge,
   deliverCode,
   OTP_TTL_MS,
+  RESEND_DELAY,
   type Challenge,
   type Purpose,
 } from "@/lib/server/otp";
@@ -44,6 +45,8 @@ export interface AuthResult {
   ok?: true;
   error?: AuthError;
   retryAfter?: number;
+  /** Secondes avant de pouvoir redemander un code (après un envoi réussi). */
+  resendIn?: number;
 }
 
 const MINUTE = 60_000;
@@ -62,20 +65,34 @@ async function clientIp(): Promise<string> {
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
-async function openSession(lang: Locale, sub: string, role: Role, next: unknown): Promise<never> {
+async function openSession(
+  lang: Locale,
+  sub: string,
+  role: Role,
+  next: unknown,
+  remember = true,
+): Promise<never> {
   const jar = await cookies();
   jar.set(OTP_COOKIE, "", cookieOptions(0));
   jar.set(SIGNUP_COOKIE, "", cookieOptions(0));
   // Nouveau jeton à chaque connexion : pas de fixation de session.
-  jar.set(SESSION_COOKIE, createSessionToken({ sub, role }), sessionCookieOptions);
+  jar.set(
+    SESSION_COOKIE,
+    createSessionToken({ sub, role }, remember),
+    sessionCookieOptions(remember),
+  );
   return redirect({ href: safeNext(lang, role, next), locale: lang });
 }
 
-/** Étape 1 (connexion et inscription) : envoi d'un code au téléphone ou à l'e-mail. */
+/**
+ * Étape 1 (connexion et création de compte) : envoi d'un code au téléphone
+ * ou à l'e-mail. `remember` (connexion) : « Rester connecté sur cet appareil ».
+ */
 export async function requestCode(
   purpose: Purpose,
   identity: IdentityValues,
   role?: Role,
+  remember = true,
 ): Promise<AuthResult> {
   const p = purposeSchema.safeParse(purpose);
   const id = identitySchema.safeParse(identity);
@@ -85,8 +102,9 @@ export async function requestCode(
   const identifier = toIdentifier(id.data);
   const ip = await clientIp();
   const limit = hitAll([
-    [`send:${identifier}`, { max: 1, windowMs: MINUTE }],
-    [`send-hour:${identifier}`, { max: 5, windowMs: HOUR }],
+    [`send-gap:${identifier}`, { max: 1, windowMs: RESEND_DELAY * 1000 }],
+    [`send:${identifier}`, { max: 3, windowMs: 10 * MINUTE }],
+    // Plus large par IP : beaucoup d'utilisateurs partagent une IP (opérateurs mobiles, cybercafés).
     [`send-ip:${ip}`, { max: 20, windowMs: HOUR }],
   ]);
   if (!limit.ok) return { error: "rateLimited", retryAfter: limit.retryAfter };
@@ -99,7 +117,7 @@ export async function requestCode(
   });
   (await cookies()).set(
     OTP_COOKIE,
-    sign({ cid: challengeId }, OTP_TTL_MS / 1000),
+    sign({ cid: challengeId, remember: remember === true }, OTP_TTL_MS / 1000),
     cookieOptions(OTP_TTL_MS / 1000),
   );
 
@@ -107,11 +125,12 @@ export async function requestCode(
   if (p.data === "signup" || accountForLogin(identifier)) {
     await deliverCode(id.data.channel, identifier, code);
   }
-  return { ok: true };
+  return { ok: true, resendIn: RESEND_DELAY };
 }
 
 type Checked =
-  { challenge: Challenge; error?: undefined } | (AuthResult & { challenge?: undefined });
+  | { challenge: Challenge; remember: boolean; error?: undefined }
+  | (AuthResult & { challenge?: undefined });
 
 async function checkCode(purpose: Purpose, code: unknown): Promise<Checked> {
   const parsed = otpCodeSchema.safeParse(code);
@@ -121,7 +140,8 @@ async function checkCode(purpose: Purpose, code: unknown): Promise<Checked> {
   if (!limit.ok) return { error: "rateLimited" as const, retryAfter: limit.retryAfter };
 
   const jar = await cookies();
-  const cid = verify(jar.get(OTP_COOKIE)?.value)?.cid;
+  const ticket = verify(jar.get(OTP_COOKIE)?.value);
+  const cid = ticket?.cid;
   if (typeof cid !== "string") return { error: "expired" as const };
 
   const result = checkChallenge(cid, purpose, parsed.data);
@@ -129,7 +149,7 @@ async function checkCode(purpose: Purpose, code: unknown): Promise<Checked> {
     if (result.reason === "expired") jar.set(OTP_COOKIE, "", cookieOptions(0));
     return { error: result.reason };
   }
-  return { challenge: result.challenge };
+  return { challenge: result.challenge, remember: ticket?.remember === true };
 }
 
 /** Connexion, étape 2 : vérification du code puis ouverture de la session. */
@@ -143,7 +163,7 @@ export async function verifyLoginCode(
   if (!checked.challenge) return checked;
   const account = accountForLogin(checked.challenge.identifier);
   if (!account) return { error: "code" };
-  return openSession(lang, account.identifier, account.role, next);
+  return openSession(lang, account.identifier, account.role, next, checked.remember);
 }
 
 /**

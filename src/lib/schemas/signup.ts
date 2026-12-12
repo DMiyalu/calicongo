@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { cityIds, communesOf } from "@/content/places";
+import { communeValues } from "@/content/communes";
 import { roles } from "@/lib/roles";
 
-/** Lettres de toutes les langues, apostrophe, espace, point et tiret ; 50 caractères max. */
-const NAME_RE = /^\p{L}[\p{L}\p{M}' .-]{0,49}$/u;
+/** Lettres de toutes les langues, apostrophe, espace, point et tiret ; 60 caractères max. */
+const NAME_RE = /^\p{L}[\p{L}\p{M}' .-]{0,59}$/u;
 
 /** Nettoyage d'un nom : NFC, espaces réduits, apostrophe typographique unifiée. */
 export function normalizeName(raw: string): string {
@@ -13,7 +13,7 @@ export function normalizeName(raw: string): string {
 const personName = (optional = false) =>
   z
     .string()
-    .max(100, { message: "name" })
+    .max(120, { message: "name" })
     .superRefine((v, ctx) => {
       const name = normalizeName(v);
       if (!name) {
@@ -23,29 +23,32 @@ const personName = (optional = false) =>
       if (!NAME_RE.test(name)) ctx.addIssue({ code: "custom", message: "name" });
     });
 
-export const MIN_AGE = 5;
-export const MAX_AGE = 100;
+/** Années proposées : de l'année courante moins 4 jusqu'à 1940. */
+export const FIRST_BIRTH_YEAR = 1940;
+export const YOUNGEST_OFFSET = 4;
 
-/** Date réelle (pas de 31 février) et âge entre MIN_AGE et MAX_AGE ans. */
+export function birthYears(now = new Date()): number[] {
+  const last = now.getUTCFullYear() - YOUNGEST_OFFSET;
+  return Array.from({ length: last - FIRST_BIRTH_YEAR + 1 }, (_, i) => last - i);
+}
+
+/** Date réelle (pas de 31 février) dans la plage d'années proposée. */
 export function isValidBirthDate(day: number, month: number, year: number, now = new Date()) {
+  if (year < FIRST_BIRTH_YEAR || year > now.getUTCFullYear() - YOUNGEST_OFFSET) return false;
   const date = new Date(Date.UTC(year, month - 1, day));
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    return false;
-  }
-  let age = now.getUTCFullYear() - year;
-  const beforeBirthday =
-    now.getUTCMonth() < month - 1 || (now.getUTCMonth() === month - 1 && now.getUTCDate() < day);
-  if (beforeBirthday) age -= 1;
-  return age >= MIN_AGE && age <= MAX_AGE;
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
+/** Date au format AAAA-MM-JJ. */
+export function toBirthDate(day: string, month: string, year: string): string {
+  return `${year.padStart(4, "0")}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 }
 
 const datePart = z.string().regex(/^\d{0,4}$/, { message: "birthDate" });
 
-/** Étape 2 de l'inscription. Messages d'erreur = clés de `auth.errors`. */
+/** Étape 2 de la création de compte. Messages d'erreur = clés de `authFlow.errors`. */
 export const profileSchema = z
   .strictObject({
     firstName: personName(),
@@ -54,20 +57,17 @@ export const profileSchema = z
     birthDay: datePart,
     birthMonth: datePart,
     birthYear: datePart,
-    city: z.union([z.literal(""), z.enum(cityIds)]),
     commune: z.string().max(40),
   })
   .superRefine((v, ctx) => {
     const parts = ["birthDay", "birthMonth", "birthYear"] as const;
     const missing = parts.filter((p) => !v[p]);
     if (missing.length) {
-      ctx.addIssue({ code: "custom", path: [missing[0] ?? "birthDay"], message: "birthDate" });
+      ctx.addIssue({ code: "custom", path: [missing[0] ?? "birthDay"], message: "required" });
     } else if (!isValidBirthDate(Number(v.birthDay), Number(v.birthMonth), Number(v.birthYear))) {
       ctx.addIssue({ code: "custom", path: ["birthDay"], message: "birthDate" });
     }
-    if (!v.city) {
-      ctx.addIssue({ code: "custom", path: ["city"], message: "required" });
-    } else if (!communesOf(v.city).includes(v.commune)) {
+    if (!communeValues.includes(v.commune)) {
       ctx.addIssue({ code: "custom", path: ["commune"], message: "required" });
     }
   });
@@ -81,7 +81,6 @@ export const profileDefaults: ProfileValues = {
   birthDay: "",
   birthMonth: "",
   birthYear: "",
-  city: "",
   commune: "",
 };
 

@@ -1,6 +1,14 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkChallenge, createChallenge, OTP_MAX_ATTEMPTS, OTP_TTL_MS } from "./otp";
+import {
+  checkChallenge,
+  consoleOtpSender,
+  createChallenge,
+  deliverCode,
+  OTP_MAX_ATTEMPTS,
+  OTP_TTL_MS,
+  setOtpSender,
+} from "./otp";
 
 const input = { purpose: "login", channel: "sms", identifier: "+243812345678" } as const;
 const wrong = (code: string) => (code === "000000" ? "111111" : "000000");
@@ -47,5 +55,26 @@ describe("OTP", () => {
 
   it("refuse un défi inconnu", () => {
     expect(checkChallenge("inconnu", "login", "123456")).toEqual({ ok: false, reason: "expired" });
+  });
+});
+
+describe("OtpSender", () => {
+  afterEach(() => setOtpSender(consoleOtpSender));
+
+  it("délègue l'envoi au prestataire branché", async () => {
+    const send = vi.fn(() => Promise.resolve());
+    setOtpSender({ send });
+    await deliverCode("email", "jean@cali.cd", "123456");
+    expect(send).toHaveBeenCalledWith("email", "jean@cali.cd", "123456");
+  });
+
+  it("l'envoi factice affiche le code dans la console hors production", async () => {
+    const info = vi.spyOn(console, "info").mockImplementation(() => undefined);
+    await consoleOtpSender.send("sms", "+243812345678", "654321");
+    expect(info).toHaveBeenCalledWith(expect.stringContaining("654321"));
+  });
+
+  it("le code est valable 10 minutes", () => {
+    expect(OTP_TTL_MS).toBe(10 * 60 * 1000);
   });
 });

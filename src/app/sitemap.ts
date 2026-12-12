@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/programmes",
     ...programs.map((p) => `/programmes/${p.slug}`),
     ...campuses.map((c) => `/campus/${c.slug}`),
-    "/inscription",
+    "/creer-un-compte",
     "/connexion",
   ];
   return paths.flatMap((path) =>

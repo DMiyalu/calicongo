@@ -46,6 +46,12 @@
   --color-sky-ink: #1e3a6b;
   --color-select: #f5f7fb;
 
+  /* --- Connexion et création de compte --- */
+  --color-field: #d5d8e0; /* bordure des champs (1,5px) */
+  --color-placeholder: #8a90a0;
+  --color-radio: #b8bdc8; /* pastille radio vide */
+  --color-disabled: #c9cdd6; /* fond du bouton désactivé */
+
   /* --- États --- */
   --color-success: #1f7a45;
   --color-success-soft: #e3f2e8;
@@ -54,6 +60,7 @@
   --color-danger-ink: #8a2d20;
   --color-online: #3ccb7f;
   --color-whatsapp: #1a7a43; /* contraste AA avec le texte blanc */
+  --color-error: #b42318; /* erreurs des champs (connexion, création de compte) */
 
   /* --- Typographie --- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -104,6 +111,10 @@
   --shadow-zola-btn: 0 10px 26px rgb(0 0 0 / 0.3);
   --shadow-zola-btn-hover: 0 16px 34px rgb(0 0 0 / 0.35);
   --shadow-bubble: 0 1px 2px rgb(13 19 45 / 0.06);
+  --shadow-focus: 0 0 0 4px rgb(10 49 97 / 0.12); /* halo des champs au focus */
+  --shadow-segment: 0 1px 3px rgb(13 19 45 / 0.14);
+  --shadow-menu: 0 18px 40px rgb(13 19 45 / 0.16);
+  --shadow-flag: 0 0 0 1px rgb(13 19 45 / 0.12);
 
   /* --- Rayons --- */
   --radius-card: 1.5rem; /* 24px */
@@ -117,6 +128,7 @@
 
   --animate-rise: rise 1s ease both;
   --animate-rise-late: rise 1s 0.2s ease both;
+  --animate-rise-step: rise-step 0.7s ease both;
   --animate-marquee: marquee 60s linear infinite;
   --animate-pulse-gold: pulse-gold 2.4s infinite;
   /* Ligne dorée qui se dessine de gauche à droite (même tempo que .u-grow) */
@@ -135,6 +147,16 @@
     from {
       opacity: 0;
       transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rise-step {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -312,6 +334,23 @@
     rgb(0 0 0 / 0.12) 30%,
     rgb(0 0 0 / 0.18) 60%,
     color-mix(in srgb, var(--color-navy) 96%, transparent) 100%
+  );
+}
+@utility veil-auth {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.6) 0%,
+    rgb(0 0 0 / 0.1) 32%,
+    color-mix(in srgb, var(--color-navy) 55%, transparent) 62%,
+    color-mix(in srgb, var(--color-navy) 97%, transparent) 100%
+  );
+}
+@utility veil-auth-mobile {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.6) 0%,
+    rgb(0 0 0 / 0.1) 40%,
+    color-mix(in srgb, var(--color-navy) 95%, transparent) 100%
   );
 }
 @utility veil-campus-hero {

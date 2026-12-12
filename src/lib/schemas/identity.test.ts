@@ -19,12 +19,15 @@ describe("identitySchema", () => {
     expect(identitySchema.safeParse(email).success).toBe(true);
   });
 
-  it.each(["", "12", "81234567a", "8123456789012345"])("refuse le numéro %j", (national) => {
-    expect(identitySchema.safeParse({ ...sms, national }).success).toBe(false);
-  });
+  it.each(["", "12", "81234567a", "8123456789", "+243812345678"])(
+    "refuse le numéro %j",
+    (national) => {
+      expect(identitySchema.safeParse({ ...sms, national }).success).toBe(false);
+    },
+  );
 
-  it("refuse un e-mail invalide", () => {
-    expect(identitySchema.safeParse({ ...email, email: "pas-un-email@" }).success).toBe(false);
+  it.each(["pas-un-email@", "a@b", "a b@cali.cd", "jean@cali.c"])("refuse l'e-mail %j", (value) => {
+    expect(identitySchema.safeParse({ ...email, email: value }).success).toBe(false);
   });
 
   it("refuse un champ inattendu (objet strict)", () => {
@@ -39,7 +42,7 @@ describe("toIdentifier / displayIdentifier", () => {
   });
 
   it("formate pour l'affichage", () => {
-    expect(displayIdentifier(sms)).toBe("+243 812 345 678");
+    expect(displayIdentifier(sms)).toBe("+243 812345678");
   });
 });
 

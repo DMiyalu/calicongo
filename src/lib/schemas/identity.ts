@@ -9,7 +9,12 @@ import {
 export const channels = ["sms", "email"] as const;
 export type Channel = (typeof channels)[number];
 
-const emailSchema = z.email();
+/** Regex de la spec, appliquée à la valeur sans les espaces autour. */
+export const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+export function isValidEmail(raw: string): boolean {
+  return EMAIL_RE.test(raw.trim());
+}
 
 export function normalizeEmail(raw: string): string {
   return raw.trim().toLowerCase();
@@ -31,7 +36,7 @@ export const identitySchema = z.strictObject(identityFields).superRefine((v, ctx
   if (v.channel === "sms" && !isValidNationalNumber(v.country, v.national)) {
     ctx.addIssue({ code: "custom", path: ["national"], message: "phone" });
   }
-  if (v.channel === "email" && !emailSchema.safeParse(normalizeEmail(v.email)).success) {
+  if (v.channel === "email" && !isValidEmail(v.email)) {
     ctx.addIssue({ code: "custom", path: ["email"], message: "email" });
   }
 });
@@ -51,11 +56,10 @@ export function toIdentifier(v: IdentityValues): string {
   return `+${findCountry(v.country)?.dial ?? ""}${v.national}`;
 }
 
-/** Affichage de l'identifiant saisi, ex. « +243 812 345 678 ». */
+/** Affichage de l'identifiant saisi, ex. « +243 812345678 ». */
 export function displayIdentifier(v: IdentityValues): string {
-  if (v.channel === "email") return normalizeEmail(v.email);
-  const groups = v.national.match(/.{1,3}/g)?.join(" ") ?? "";
-  return `+${findCountry(v.country)?.dial ?? ""} ${groups}`;
+  if (v.channel === "email") return v.email.trim();
+  return `+${findCountry(v.country)?.dial ?? ""} ${v.national}`;
 }
 
 export const otpCodeSchema = z.string().regex(/^\d{6}$/, { message: "code" });

@@ -7,9 +7,9 @@
     "campusDescription": "Programmes, vacations, sessions 2027 et accès du campus CALI de {name}, {city}.",
     "programTitle": "{name} – CALI",
     "registrationTitle": "Créer un compte – CALI",
-    "registrationDescription": "Créez votre compte myCALI en 2 étapes : profil et vérification par code, puis informations personnelles.",
-    "loginTitle": "Se connecter à myCALI – CALI",
-    "loginDescription": "Apprenants, formateurs, entreprises et tuteurs : accédez à votre espace myCALI.",
+    "registrationDescription": "Créez votre compte CALI en 2 étapes : profil et vérification par code, puis informations personnelles.",
+    "loginTitle": "Se connecter – CALI",
+    "loginDescription": "Apprenants, formateurs, entreprises et tuteurs : connectez-vous avec un code reçu par SMS ou par e-mail.",
     "mycaliTitle": "myCALI – Espace {role}",
     "programsTitle": "Nos programmes – CALI",
     "courseTitle": "Inscription à un cours – CALI",
@@ -432,95 +432,6 @@
       "slotFull": "Cette vacation est complète."
     }
   },
-  "auth": {
-    "channelLabel": "Recevoir le code par",
-    "sms": "SMS",
-    "email": "E-mail",
-    "phoneLabel": "Numéro de téléphone",
-    "countryLabel": "Indicatif du pays",
-    "emailLabel": "Adresse e-mail",
-    "emailPlaceholder": "vous@exemple.com",
-    "smsHelp": "Nous vous envoyons un code à 6 chiffres par SMS.",
-    "emailHelp": "Nous vous envoyons un code à 6 chiffres par e-mail.",
-    "sendCode": "Recevoir mon code",
-    "codeSentTo": "{channel, select, sms {Code envoyé par SMS au} other {Code envoyé par e-mail à}}",
-    "change": "Modifier",
-    "codeLabel": "Code à 6 chiffres",
-    "codeDigit": "Chiffre {index} du code",
-    "codeExpiry": "Le code est valable 5 minutes.",
-    "resend": "Renvoyer le code",
-    "resendIn": "Renvoyer le code dans {seconds} s",
-    "resent": "Nouveau code envoyé.",
-    "errors": {
-      "required": "Ce champ est obligatoire.",
-      "name": "Utilisez seulement des lettres, des espaces, des apostrophes ou des tirets.",
-      "birthDate": "Date de naissance invalide (vous devez avoir entre 5 et 100 ans).",
-      "phone": "Numéro invalide pour ce pays. Exemple : {example}",
-      "email": "Adresse e-mail invalide.",
-      "code": "Code incorrect. Vérifiez les 6 chiffres reçus.",
-      "expired": "Ce code a expiré ou a été essayé trop de fois. Demandez-en un nouveau.",
-      "rateLimited": "Trop de tentatives. Réessayez dans {seconds} s.",
-      "invalid": "Vérifiez les informations saisies."
-    }
-  },
-  "signup": {
-    "title": "Créer un compte",
-    "intro": "Deux étapes, sans mot de passe : un code suffit pour vous connecter.",
-    "stepsLabel": "Étapes",
-    "steps": ["Profil et vérification", "Informations personnelles"],
-    "stepStatus": "Étape {current} sur {total}",
-    "iAm": "Je suis",
-    "step1": {
-      "title": "Votre profil",
-      "intro": "Choisissez votre profil, puis vérifiez votre numéro ou votre e-mail.",
-      "verify": "Vérifier le code"
-    },
-    "step2": {
-      "title": "Vos informations",
-      "intro": "Elles figureront sur vos attestations : vérifiez l’orthographe.",
-      "firstName": "Prénom",
-      "lastName": "Nom",
-      "postName": "Post-nom",
-      "optional": "facultatif",
-      "birthDate": "Date de naissance",
-      "day": "Jour",
-      "month": "Mois",
-      "year": "Année",
-      "residence": "Résidence",
-      "city": "Ville",
-      "commune": "Commune",
-      "choose": "Choisir…",
-      "chooseCityFirst": "Choisissez d’abord la ville",
-      "submit": "Créer mon compte"
-    },
-    "hasAccount": "Déjà un compte ?",
-    "signIn": "Se connecter",
-    "roles": {
-      "apprenant": {
-        "name": "Apprenant",
-        "note": "Cours, horaires, progrès"
-      },
-      "formateur": {
-        "name": "Formateur",
-        "note": "Classes et présences"
-      },
-      "entreprise": {
-        "name": "Entreprise / tuteur",
-        "note": "Suivi des apprenants"
-      }
-    }
-  },
-  "login": {
-    "welcome": "Content de vous revoir.",
-    "welcomeText": "Apprenants, formateurs, entreprises et tuteurs : retrouvez classes, horaires, présences, notes et attestations au même endroit.",
-    "founded": "Congo American Language Institute · fondé en 1962 par l’ambassade des États-Unis à Kinshasa",
-    "title": "Se connecter",
-    "intro": "Recevez un code par SMS ou par e-mail pour accéder à votre espace myCALI.",
-    "submit": "Se connecter",
-    "codeNote": "Si un compte myCALI correspond, le code vient de lui être envoyé.",
-    "noAccount": "Pas encore de compte ?",
-    "createAccount": "Créer un compte"
-  },
   "mycali": {
     "navLabel": "Espace myCALI",
     "signOut": "Se déconnecter",
@@ -599,5 +510,137 @@
     "title": "Page introuvable",
     "text": "Cette page n’existe pas ou a été déplacée.",
     "home": "Retour à l’accueil"
+  },
+  "authFlow": {
+    "aside": {
+      "imageAlt": "Des apprenants du CALI discutent ensemble",
+      "loginTitle": "Welcome back",
+      "signupTitle": "Let’s begin",
+      "loginText": "Retrouvez vos cours, vos horaires et votre progression, du premier jour au certificat.",
+      "signupText": "Un seul compte pour vous inscrire, payer en ligne et suivre votre progression dans nos cinq campus.",
+      "embassyAlt": "Fondé en 1962 par l’ambassade des États-Unis",
+      "etsAlt": "Centre de tests officiel ETS TOEFL et GRE"
+    },
+    "backToSite": "Retour au site",
+    "copyright": "© 2026 CALI · Un programme d’Accel Academies of Congo asbl",
+    "copyrightShort": "© 2026 CALI · Accel Academies of Congo asbl",
+    "loginTitle": "Connectez-vous",
+    "signupTitle": "Créez votre compte",
+    "signupIntro": "Choisissez votre profil, puis vérifiez votre numéro ou votre e-mail avec un code.",
+    "steps": {
+      "label": "Étapes de la création de compte",
+      "one": "1 · Profil et vérification",
+      "two": "2 · Informations personnelles",
+      "status": "Étape {current} sur 2"
+    },
+    "profiles": {
+      "legend": "Je suis",
+      "apprenant": {
+        "name": "Apprenant",
+        "note": "Mes cours, mes horaires, ma progression"
+      },
+      "formateur": {
+        "name": "Formateur",
+        "note": "Mes classes, présences et notes"
+      },
+      "entreprise": {
+        "name": "Entreprise / tuteur",
+        "note": "Le suivi de mes apprenants"
+      }
+    },
+    "channel": {
+      "label": "Recevoir mon code par",
+      "sms": "SMS",
+      "email": "E-mail"
+    },
+    "phone": {
+      "label": "Numéro de téléphone",
+      "national": "Suite du numéro, chiffres uniquement",
+      "hint": "Chiffres uniquement, sans le 0 du début.",
+      "incomplete": "Numéro incomplet : {count} chiffres attendus après {dial}.",
+      "range": "{min} à {max}"
+    },
+    "country": {
+      "button": "Indicatif du pays : {name} {dial}",
+      "list": "Choisir un pays"
+    },
+    "countries": {
+      "CD": "RD Congo",
+      "CG": "Congo-Brazzaville",
+      "AO": "Angola",
+      "ZM": "Zambie",
+      "RW": "Rwanda",
+      "BI": "Burundi",
+      "UG": "Ouganda",
+      "ZA": "Afrique du Sud",
+      "BE": "Belgique",
+      "FR": "France",
+      "GB": "Royaume-Uni",
+      "US": "États-Unis / Canada"
+    },
+    "email": {
+      "label": "Adresse e-mail",
+      "placeholder": "vous@exemple.com",
+      "invalid": "Cette adresse e-mail n’est pas valide. Exemple : nom@exemple.com"
+    },
+    "remember": "Rester connecté sur cet appareil",
+    "sendCode": "Recevoir mon code",
+    "terms": "En continuant, vous acceptez les <terms>conditions d’utilisation</terms> et la <privacy>politique de confidentialité</privacy> du CALI.",
+    "switch": {
+      "toSignup": "Pas encore de compte ?",
+      "toSignupCta": "Créer un compte",
+      "toLogin": "Vous avez déjà un compte ?",
+      "toLoginCta": "Se connecter"
+    },
+    "otp": {
+      "editPhone": "Modifier le numéro",
+      "editEmail": "Modifier l’e-mail",
+      "title": "Saisissez votre code",
+      "sentSms": "Nous avons envoyé un code à 6 chiffres par SMS au <b>{dest}</b>.",
+      "sentEmail": "Nous avons envoyé un code à 6 chiffres à <b>{dest}</b>.",
+      "label": "Code de vérification à 6 chiffres",
+      "noCode": "Vous n’avez rien reçu ?",
+      "resendIn": "Renvoyer le code dans {time}",
+      "resend": "Renvoyer le code",
+      "resent": "Nouveau code envoyé.",
+      "login": "Se connecter",
+      "signup": "Vérifier et continuer",
+      "expiry": "Le code expire au bout de 10 minutes. Ne le communiquez à personne, même à un membre du CALI."
+    },
+    "info": {
+      "title": "Faisons connaissance",
+      "intro": "<b>{dest}</b> est vérifié. Ces informations figureront sur vos attestations et votre certificat.",
+      "firstName": "Prénom",
+      "firstNamePlaceholder": "Ex. Grâce",
+      "lastName": "Nom",
+      "lastNamePlaceholder": "Ex. Mbuyi",
+      "postName": "Post-nom",
+      "postNamePlaceholder": "Ex. Kabedi",
+      "optional": "· facultatif",
+      "birthDate": "Date de naissance",
+      "day": "Jour",
+      "month": "Mois",
+      "year": "Année",
+      "commune": "Commune de résidence",
+      "communePlaceholder": "Choisir une commune",
+      "groups": {
+        "kinshasa": "Kinshasa",
+        "lubumbashi": "Lubumbashi",
+        "elsewhere": "Ailleurs"
+      },
+      "otherCity": "Autre ville",
+      "submit": "Créer mon compte"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "name": "Utilisez seulement des lettres, des espaces, des apostrophes ou des tirets.",
+      "birthDate": "Cette date n’existe pas. Vérifiez le jour et le mois.",
+      "phone": "Numéro invalide pour ce pays.",
+      "email": "Cette adresse e-mail n’est pas valide. Exemple : nom@exemple.com",
+      "code": "Code incorrect. Vérifiez les 6 chiffres reçus.",
+      "expired": "Ce code a expiré ou a été essayé trop de fois. Demandez-en un nouveau.",
+      "rateLimited": "Trop de tentatives. Réessayez dans {seconds} s.",
+      "invalid": "Vérifiez les informations saisies."
+    }
   }
 }

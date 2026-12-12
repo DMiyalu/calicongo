@@ -7,9 +7,9 @@
     "campusDescription": "Programs, class times, 2027 sessions and directions for the CALI {name} campus, {city}.",
     "programTitle": "{name} – CALI",
     "registrationTitle": "Create an account – CALI",
-    "registrationDescription": "Create your myCALI account in 2 steps: profile and code verification, then personal details.",
-    "loginTitle": "Sign in to myCALI – CALI",
-    "loginDescription": "Learners, teachers, companies and guardians: access your myCALI space.",
+    "registrationDescription": "Create your CALI account in 2 steps: profile and code verification, then personal details.",
+    "loginTitle": "Sign in – CALI",
+    "loginDescription": "Learners, teachers, companies and guardians: sign in with a code sent by SMS or email.",
     "mycaliTitle": "myCALI – {role} space",
     "programsTitle": "Our programs – CALI",
     "courseTitle": "Course registration – CALI",
@@ -428,95 +428,6 @@
       "slotFull": "This class time is full."
     }
   },
-  "auth": {
-    "channelLabel": "Get the code by",
-    "sms": "SMS",
-    "email": "Email",
-    "phoneLabel": "Phone number",
-    "countryLabel": "Country code",
-    "emailLabel": "Email address",
-    "emailPlaceholder": "you@example.com",
-    "smsHelp": "We will send you a 6-digit code by SMS.",
-    "emailHelp": "We will send you a 6-digit code by email.",
-    "sendCode": "Get my code",
-    "codeSentTo": "{channel, select, sms {Code sent by SMS to} other {Code sent by email to}}",
-    "change": "Change",
-    "codeLabel": "6-digit code",
-    "codeDigit": "Code digit {index}",
-    "codeExpiry": "The code is valid for 5 minutes.",
-    "resend": "Resend the code",
-    "resendIn": "Resend the code in {seconds} s",
-    "resent": "New code sent.",
-    "errors": {
-      "required": "This field is required.",
-      "name": "Use only letters, spaces, apostrophes or hyphens.",
-      "birthDate": "Invalid date of birth (you must be between 5 and 100 years old).",
-      "phone": "Invalid number for this country. Example: {example}",
-      "email": "Invalid email address.",
-      "code": "Wrong code. Check the 6 digits you received.",
-      "expired": "This code has expired or was tried too many times. Ask for a new one.",
-      "rateLimited": "Too many attempts. Try again in {seconds} s.",
-      "invalid": "Check the information you entered."
-    }
-  },
-  "signup": {
-    "title": "Create an account",
-    "intro": "Two steps, no password: a code is all you need to sign in.",
-    "stepsLabel": "Steps",
-    "steps": ["Profile and verification", "Personal details"],
-    "stepStatus": "Step {current} of {total}",
-    "iAm": "I am a",
-    "step1": {
-      "title": "Your profile",
-      "intro": "Choose your profile, then verify your number or email.",
-      "verify": "Verify the code"
-    },
-    "step2": {
-      "title": "Your details",
-      "intro": "They will appear on your certificates: check the spelling.",
-      "firstName": "First name",
-      "lastName": "Last name",
-      "postName": "Post-name",
-      "optional": "optional",
-      "birthDate": "Date of birth",
-      "day": "Day",
-      "month": "Month",
-      "year": "Year",
-      "residence": "Residence",
-      "city": "City",
-      "commune": "Commune",
-      "choose": "Choose…",
-      "chooseCityFirst": "Choose the city first",
-      "submit": "Create my account"
-    },
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "roles": {
-      "apprenant": {
-        "name": "Learner",
-        "note": "Classes, schedule, progress"
-      },
-      "formateur": {
-        "name": "Teacher",
-        "note": "Classes and attendance"
-      },
-      "entreprise": {
-        "name": "Company / guardian",
-        "note": "Learner follow-up"
-      }
-    }
-  },
-  "login": {
-    "welcome": "Good to see you again.",
-    "welcomeText": "Learners, teachers, companies and guardians: find classes, schedules, attendance, grades and certificates in one place.",
-    "founded": "Congo American Language Institute · founded in 1962 by the U.S. Embassy in Kinshasa",
-    "title": "Sign in",
-    "intro": "Get a code by SMS or email to access your myCALI space.",
-    "submit": "Sign in",
-    "codeNote": "If a myCALI account matches, the code has just been sent to it.",
-    "noAccount": "No account yet?",
-    "createAccount": "Create an account"
-  },
   "mycali": {
     "navLabel": "myCALI space",
     "signOut": "Sign out",
@@ -595,5 +506,137 @@
     "title": "Page not found",
     "text": "This page does not exist or has moved.",
     "home": "Back to home"
+  },
+  "authFlow": {
+    "aside": {
+      "imageAlt": "CALI learners talking together",
+      "loginTitle": "Welcome back",
+      "signupTitle": "Let’s begin",
+      "loginText": "Find your classes, your schedule and your progress, from day one to your certificate.",
+      "signupText": "One account to enrol, pay online and follow your progress across our five campuses.",
+      "embassyAlt": "Founded in 1962 by the US Embassy",
+      "etsAlt": "Official ETS TOEFL and GRE test centre"
+    },
+    "backToSite": "Back to the site",
+    "copyright": "© 2026 CALI · A programme of Accel Academies of Congo asbl",
+    "copyrightShort": "© 2026 CALI · Accel Academies of Congo asbl",
+    "loginTitle": "Sign in",
+    "signupTitle": "Create your account",
+    "signupIntro": "Choose your profile, then verify your number or email with a code.",
+    "steps": {
+      "label": "Account creation steps",
+      "one": "1 · Profile and verification",
+      "two": "2 · Personal details",
+      "status": "Step {current} of 2"
+    },
+    "profiles": {
+      "legend": "I am",
+      "apprenant": {
+        "name": "Learner",
+        "note": "My classes, my schedule, my progress"
+      },
+      "formateur": {
+        "name": "Teacher",
+        "note": "My classes, attendance and grades"
+      },
+      "entreprise": {
+        "name": "Company / guardian",
+        "note": "Following my learners"
+      }
+    },
+    "channel": {
+      "label": "Get my code by",
+      "sms": "SMS",
+      "email": "Email"
+    },
+    "phone": {
+      "label": "Phone number",
+      "national": "Rest of the number, digits only",
+      "hint": "Digits only, without the leading 0.",
+      "incomplete": "Incomplete number: {count} digits expected after {dial}.",
+      "range": "{min} to {max}"
+    },
+    "country": {
+      "button": "Country code: {name} {dial}",
+      "list": "Choose a country"
+    },
+    "countries": {
+      "CD": "DR Congo",
+      "CG": "Congo-Brazzaville",
+      "AO": "Angola",
+      "ZM": "Zambia",
+      "RW": "Rwanda",
+      "BI": "Burundi",
+      "UG": "Uganda",
+      "ZA": "South Africa",
+      "BE": "Belgium",
+      "FR": "France",
+      "GB": "United Kingdom",
+      "US": "United States / Canada"
+    },
+    "email": {
+      "label": "Email address",
+      "placeholder": "you@example.com",
+      "invalid": "This email address is not valid. Example: name@example.com"
+    },
+    "remember": "Stay signed in on this device",
+    "sendCode": "Get my code",
+    "terms": "By continuing, you accept CALI’s <terms>terms of use</terms> and <privacy>privacy policy</privacy>.",
+    "switch": {
+      "toSignup": "No account yet?",
+      "toSignupCta": "Create an account",
+      "toLogin": "Already have an account?",
+      "toLoginCta": "Sign in"
+    },
+    "otp": {
+      "editPhone": "Change the number",
+      "editEmail": "Change the email",
+      "title": "Enter your code",
+      "sentSms": "We sent a 6-digit code by SMS to <b>{dest}</b>.",
+      "sentEmail": "We sent a 6-digit code to <b>{dest}</b>.",
+      "label": "6-digit verification code",
+      "noCode": "Didn’t get anything?",
+      "resendIn": "Resend the code in {time}",
+      "resend": "Resend the code",
+      "resent": "New code sent.",
+      "login": "Sign in",
+      "signup": "Verify and continue",
+      "expiry": "The code expires after 10 minutes. Never share it, not even with a CALI staff member."
+    },
+    "info": {
+      "title": "Let’s get to know you",
+      "intro": "<b>{dest}</b> is verified. These details will appear on your attestations and your certificate.",
+      "firstName": "First name",
+      "firstNamePlaceholder": "E.g. Grâce",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "E.g. Mbuyi",
+      "postName": "Post-name",
+      "postNamePlaceholder": "E.g. Kabedi",
+      "optional": "· optional",
+      "birthDate": "Date of birth",
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "commune": "Commune of residence",
+      "communePlaceholder": "Choose a commune",
+      "groups": {
+        "kinshasa": "Kinshasa",
+        "lubumbashi": "Lubumbashi",
+        "elsewhere": "Elsewhere"
+      },
+      "otherCity": "Another city",
+      "submit": "Create my account"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "name": "Use only letters, spaces, apostrophes or hyphens.",
+      "birthDate": "This date does not exist. Check the day and month.",
+      "phone": "Invalid number for this country.",
+      "email": "This email address is not valid. Example: name@example.com",
+      "code": "Wrong code. Check the 6 digits you received.",
+      "expired": "This code has expired or was tried too many times. Request a new one.",
+      "rateLimited": "Too many attempts. Try again in {seconds} s.",
+      "invalid": "Please check the information entered."
+    }
   }
 }

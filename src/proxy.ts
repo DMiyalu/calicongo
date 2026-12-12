@@ -15,6 +15,12 @@ const protectedPath = new RegExp(`^/(${locales})/(${roles.join("|")})(/|$)`);
 /** Inscription à un cours : réservée aux comptes connectés. */
 // eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const coursePath = new RegExp(`^/(${locales})/inscription/cours/?$`);
+/** Connexion et création de compte : un compte déjà connecté va directement à son espace. */
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
+const authPath = new RegExp(`^/(${locales})/(connexion|creer-un-compte)/?$`);
+/** Ancienne URL de création de compte (avant le module 01). */
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
+const legacySignupPath = new RegExp(`^/(${locales})/inscription/?$`);
 // eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const slugPath = new RegExp(`^/(${locales})/(campus|programmes)/([^/]+)/?$`);
 const knownSlugs = {
@@ -24,6 +30,24 @@ const knownSlugs = {
 
 export default function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const legacy = pathname.match(legacySignupPath);
+  if (legacy) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${legacy[1]}/creer-un-compte`;
+    return NextResponse.redirect(url, 308);
+  }
+
+  const auth = pathname.match(authPath);
+  if (auth) {
+    const session = readSession(request.cookies.get(SESSION_COOKIE)?.value);
+    if (session) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${auth[1]}/${session.role}`;
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
   const space = pathname.match(protectedPath);
   const course = pathname.match(coursePath);
 
@@ -34,7 +58,7 @@ export default function proxy(request: NextRequest) {
     if (!session) {
       const url = request.nextUrl.clone();
       const lang = (space ?? course)?.[1] ?? routing.defaultLocale;
-      url.pathname = `/${lang}/${space ? "connexion" : "inscription"}`;
+      url.pathname = `/${lang}/${space ? "connexion" : "creer-un-compte"}`;
       url.search = `?next=${encodeURIComponent(pathname + search)}`;
       return NextResponse.redirect(url);
     }

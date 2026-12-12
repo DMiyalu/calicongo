@@ -6,9 +6,17 @@ import type { ProfileValues } from "@/lib/schemas/signup";
  * Comptes FACTICES en mémoire (perdus au redémarrage du serveur).
  * À remplacer par l'API des comptes.
  */
+/**
+ * Un formateur doit être validé par le CALI avant d'accéder à son espace
+ * (`en_attente`). Le blocage reste à confirmer avec le client : pour l'instant
+ * le statut est seulement enregistré.
+ */
+export type AccountStatus = "actif" | "en_attente";
+
 export interface Account {
   identifier: string;
   role: Role;
+  status: AccountStatus;
   profile: ProfileValues;
   createdAt: number;
 }
@@ -34,7 +42,8 @@ export function accountForLogin(
 }
 
 export function createAccount(identifier: string, role: Role, profile: ProfileValues): Account {
-  const account = { identifier, role, profile, createdAt: Date.now() };
+  const status: AccountStatus = role === "formateur" ? "en_attente" : "actif";
+  const account = { identifier, role, status, profile, createdAt: Date.now() };
   accounts.set(identifier, account);
   return account;
 }

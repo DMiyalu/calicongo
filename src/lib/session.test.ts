@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSessionToken, readSession } from "./session";
+import { createSessionToken, readSession, sessionCookieOptions } from "./session";
 
 describe("session signée (HMAC)", () => {
   const session = { sub: "+243810000001", role: "apprenant" } as const;
@@ -20,9 +20,19 @@ describe("session signée (HMAC)", () => {
   it("rejette un jeton expiré", () => {
     vi.useFakeTimers();
     const token = createSessionToken(session);
-    vi.advanceTimersByTime(8 * 24 * 3600 * 1000);
+    vi.advanceTimersByTime(31 * 24 * 3600 * 1000);
     expect(readSession(token)).toBeNull();
     vi.useRealTimers();
+  });
+
+  it("sans « Rester connecté », jeton court et cookie de session du navigateur", () => {
+    vi.useFakeTimers();
+    const token = createSessionToken(session, false);
+    vi.advanceTimersByTime(13 * 3600 * 1000);
+    expect(readSession(token)).toBeNull();
+    vi.useRealTimers();
+    expect(sessionCookieOptions(false)).not.toHaveProperty("maxAge");
+    expect(sessionCookieOptions(true)).toMatchObject({ maxAge: 30 * 24 * 3600, httpOnly: true });
   });
 
   it.each([undefined, "", "abc", "abc.def", "a.b.c"])("rejette %j", (token) => {

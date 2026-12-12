@@ -5,10 +5,12 @@ import type { Channel } from "@/lib/schemas/identity";
 
 /**
  * Codes à usage unique (FACTICE côté envoi, réel côté vérification) :
- * 6 chiffres tirés au hasard, stockés hachés, valables 5 minutes, 5 essais.
+ * 6 chiffres tirés au hasard, stockés hachés, valables 10 minutes, 5 essais.
  */
-export const OTP_TTL_MS = 5 * 60 * 1000;
+export const OTP_TTL_MS = 10 * 60 * 1000;
 export const OTP_MAX_ATTEMPTS = 5;
+/** Délai minimal (secondes) entre deux envois de code à la même destination. */
+export const RESEND_DELAY = 45;
 
 export type Purpose = "login" | "signup";
 
@@ -78,13 +80,35 @@ export function checkChallenge(id: string, purpose: Purpose, code: string): Chec
 }
 
 /**
- * Envoi FACTICE. À remplacer par le prestataire SMS / e-mail.
- * En développement seulement, le code est écrit dans la console du serveur.
+ * Envoi du code au prestataire SMS ou e-mail (à confirmer avec le client).
+ * Le code en clair ne quitte jamais le serveur.
  */
+export interface OtpSender {
+  send(channel: Channel, to: string, code: string): Promise<void>;
+}
+
+/**
+ * Envoi FACTICE : en développement seulement, le code est écrit dans la
+ * console du serveur. En production, rien n'est envoyé tant qu'aucun
+ * prestataire n'est branché.
+ */
+export const consoleOtpSender: OtpSender = {
+  send(channel, to, code) {
+    if (!isProduction) {
+      // eslint-disable-next-line no-console -- développement uniquement : pas de prestataire en local
+      console.info(`[CALI OTP] ${channel} → ${to} : ${code}`);
+    }
+    return Promise.resolve();
+  },
+};
+
+let sender: OtpSender = consoleOtpSender;
+
+/** Branche un autre prestataire (tests, ou vrai fournisseur plus tard). */
+export function setOtpSender(next: OtpSender) {
+  sender = next;
+}
+
 export function deliverCode(channel: Channel, to: string, code: string): Promise<void> {
-  if (!isProduction) {
-    // eslint-disable-next-line no-console -- développement uniquement : pas de fournisseur SMS en local
-    console.info(`[CALI OTP] ${channel} → ${to} : ${code}`);
-  }
-  return Promise.resolve();
+  return sender.send(channel, to, code);
 }

@@ -8,6 +8,8 @@ describe("comptes (factices)", () => {
     const account = createAccount("+243899999991", "formateur", profileDefaults);
     expect(findAccount("+243899999991")).toBe(account);
     expect(accountForLogin("+243899999991")).toMatchObject({ role: "formateur" });
+    expect(account.status).toBe("en_attente");
+    expect(createAccount("+243899999993", "apprenant", profileDefaults).status).toBe("actif");
   });
 
   it("hors production, un inconnu entre comme apprenant de démonstration", () => {
