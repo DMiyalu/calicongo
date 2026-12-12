@@ -27,16 +27,16 @@ export default async function LoginPage() {
   return (
     <div className="flex min-h-svh flex-wrap bg-cream text-ink-soft">
       <section className="flex flex-[1_1_420px] flex-col justify-between gap-10 bg-navy p-8 text-white md:p-12">
-        <Link href="/" className="self-start rounded-lg bg-white px-3.5 py-2.5">
+        <Link href="/" className="flex self-start" aria-label={tc("logoHomeAlt")}>
           <Image
-            src="/images/brand/logo-cali-horizontal.png"
-            alt={tc("logoHomeAlt")}
+            src="/images/brand/logo-cali-blanc.png"
+            alt={tc("logoAlt")}
             width={552}
             height={66}
             preload
             loading="eager"
-            sizes="270px"
-            className="h-8 w-auto"
+            sizes="300px"
+            className="h-7 w-auto md:h-9"
           />
         </Link>
         <div className="max-w-[460px]">
@@ -57,21 +57,14 @@ export default async function LoginPage() {
       </section>
 
       <main id="contenu" className="flex flex-[999_1_480px] items-center justify-center px-6 py-12">
-        <div className="w-full max-w-[420px]">
+        <div className="w-full max-w-[400px]">
           <h1 className="mb-1.5 text-3xl font-bold text-navy">{t("title")}</h1>
-          <p className="mb-5 text-muted">{t("intro")}</p>
-          <NextIntlClientProvider messages={{ common: messages.common, login: messages.login }}>
+          <p className="mb-7 text-muted">{t("intro")}</p>
+          <NextIntlClientProvider
+            messages={{ common: messages.common, auth: messages.auth, login: messages.login }}
+          >
             <LoginForm />
           </NextIntlClientProvider>
-          <p className="mt-7 text-center text-small">
-            {t("newHere")}{" "}
-            <Link
-              href="/inscription?programme=levelTest"
-              className="font-semibold text-navy underline-offset-2 hover:text-bronze hover:underline"
-            >
-              {t("testLink")}
-            </Link>
-          </p>
         </div>
       </main>
     </div>

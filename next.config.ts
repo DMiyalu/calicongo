@@ -4,6 +4,13 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /**
+ * CSP BLOQUANTE limitée aux directives sans effet sur le rendu (cadres, formulaires,
+ * plugins). La politique complète est d'abord observée en mode rapport ci-dessous.
+ */
+const enforcedPolicy =
+  "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+
+/**
  * CSP en mode RAPPORT : le site est prérendu (Cache Components), une CSP à nonce
  * imposerait le rendu dynamique. On observe d'abord les violations, puis on
  * passera l'en-tête en `Content-Security-Policy` (bloquant).
@@ -33,6 +40,7 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Content-Security-Policy", value: enforcedPolicy },
   { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
 ];
 

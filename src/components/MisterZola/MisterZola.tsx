@@ -15,7 +15,7 @@ import { SmartLink } from "../SmartLink";
 
 const actionHref: Record<ZolaActionId, string> = {
   whatsapp: site.whatsapp.href,
-  register: "/inscription?programme=levelTest",
+  register: "/inscription/cours?programme=levelTest",
   campuses: "/#campus",
   programs: "/#programmes",
 };

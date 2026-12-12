@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { campuses } from "@/content/campuses";
 import { programs } from "@/content/programs";
 import { routing } from "@/i18n/routing";
-import { decodeSession, roles, SESSION_COOKIE } from "@/lib/session";
+import { roles } from "@/lib/roles";
+import { readSession, SESSION_COOKIE } from "@/lib/session";
 
 const intl = createMiddleware(routing);
 
@@ -11,6 +12,9 @@ const locales = routing.locales.join("|");
 // Motifs construits depuis des constantes du code (locales, rôles), jamais depuis la requête.
 // eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const protectedPath = new RegExp(`^/(${locales})/(${roles.join("|")})(/|$)`);
+/** Inscription à un cours : réservée aux comptes connectés. */
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
+const coursePath = new RegExp(`^/(${locales})/inscription/cours/?$`);
 // eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const slugPath = new RegExp(`^/(${locales})/(campus|programmes)/([^/]+)/?$`);
 const knownSlugs = {
@@ -20,14 +24,25 @@ const knownSlugs = {
 
 export default function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const match = pathname.match(protectedPath);
+  const space = pathname.match(protectedPath);
+  const course = pathname.match(coursePath);
 
-  if (match) {
-    const session = decodeSession(request.cookies.get(SESSION_COOKIE)?.value);
+  if (space || course) {
+    const session = readSession(request.cookies.get(SESSION_COOKIE)?.value);
+    // Pas de session (ou cookie modifié) : connexion pour les espaces, création de compte
+    // pour l'inscription à un cours. `next` ramène à la page demandée ensuite.
     if (!session) {
       const url = request.nextUrl.clone();
-      url.pathname = `/${match[1]}/connexion`;
+      const lang = (space ?? course)?.[1] ?? routing.defaultLocale;
+      url.pathname = `/${lang}/${space ? "connexion" : "inscription"}`;
       url.search = `?next=${encodeURIComponent(pathname + search)}`;
+      return NextResponse.redirect(url);
+    }
+    // Espace d'un autre rôle : retour à son propre espace.
+    if (space && space[2] !== session.role) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${space[1]}/${session.role}`;
+      url.search = "";
       return NextResponse.redirect(url);
     }
   }

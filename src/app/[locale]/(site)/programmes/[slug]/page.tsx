@@ -195,11 +195,11 @@ async function ProgramContent({
               </dl>
               <div className="mt-2 flex flex-col gap-4">
                 {program.registration && (
-                  <ArrowLink href={`/inscription?programme=${program.registration}`}>
+                  <ArrowLink href={`/inscription/cours?programme=${program.registration}`}>
                     {tp("register")}
                   </ArrowLink>
                 )}
-                <ArrowLink href="/inscription?programme=levelTest">{tp("test")}</ArrowLink>
+                <ArrowLink href="/inscription/cours?programme=levelTest">{tp("test")}</ArrowLink>
               </div>
             </aside>
           </div>

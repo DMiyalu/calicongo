@@ -48,7 +48,7 @@ export async function LevelTestBlock() {
               </li>
             ))}
           </ol>
-          <ArrowLink href="/inscription?programme=levelTest" variant="light">
+          <ArrowLink href="/inscription/cours?programme=levelTest" variant="light">
             {t("cta")}
           </ArrowLink>
         </div>

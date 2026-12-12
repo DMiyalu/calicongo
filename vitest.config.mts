@@ -12,7 +12,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "lcov"],
-      include: ["src/lib/**/*.ts", "src/env.ts", "src/app/api/**/*.ts"],
+      include: ["src/lib/**/*.ts", "src/env.ts", "src/env.server.ts", "src/app/api/**/*.ts"],
       exclude: ["src/**/*.test.ts", "src/lib/mock-api.ts", "src/lib/actions/**"],
       // Seuils bloquants (pre-push + CI) : à relever au fil des lots.
       thresholds: { lines: 75, functions: 70, branches: 70, statements: 75 },

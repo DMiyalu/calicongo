@@ -1,27 +1,31 @@
-import { describe, expect, it } from "vitest";
-import { decodeSession, encodeSession } from "./session";
+import { describe, expect, it, vi } from "vitest";
+import { createSessionToken, readSession } from "./session";
 
-describe("session (factice)", () => {
-  it("relit une session encodée", () => {
-    const session = { role: "apprenant", identifier: "0810000001" } as const;
-    expect(decodeSession(encodeSession(session))).toEqual(session);
+describe("session signée (HMAC)", () => {
+  const session = { sub: "+243810000001", role: "apprenant" } as const;
+
+  it("relit un jeton valide", () => {
+    expect(readSession(createSessionToken(session))).toEqual(session);
   });
 
-  it.each([
-    undefined,
-    "",
-    "pas-du-json",
-    encodeURIComponent(JSON.stringify({ role: "admin", identifier: "x" })),
-    encodeURIComponent(JSON.stringify({ role: "apprenant" })),
-    encodeURIComponent(JSON.stringify({ role: "apprenant", identifier: 42 })),
-  ])("rejette un cookie invalide (%j)", (value) => {
-    expect(decodeSession(value)).toBeNull();
-  });
-
-  it("ne conserve que les champs attendus", () => {
-    const forged = encodeURIComponent(
-      JSON.stringify({ role: "formateur", identifier: "a@b.cd", isAdmin: true }),
+  it("rejette un jeton modifié côté navigateur", () => {
+    const [data = "", sig = ""] = createSessionToken(session).split(".");
+    const body = JSON.parse(Buffer.from(data, "base64url").toString()) as Record<string, unknown>;
+    const forged = Buffer.from(JSON.stringify({ ...body, role: "formateur" })).toString(
+      "base64url",
     );
-    expect(decodeSession(forged)).toEqual({ role: "formateur", identifier: "a@b.cd" });
+    expect(readSession(`${forged}.${sig}`)).toBeNull();
+  });
+
+  it("rejette un jeton expiré", () => {
+    vi.useFakeTimers();
+    const token = createSessionToken(session);
+    vi.advanceTimersByTime(8 * 24 * 3600 * 1000);
+    expect(readSession(token)).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it.each([undefined, "", "abc", "abc.def", "a.b.c"])("rejette %j", (token) => {
+    expect(readSession(token)).toBeNull();
   });
 });

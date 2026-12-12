@@ -94,7 +94,7 @@ const eslintConfig = defineConfig([
 
   {
     name: "cali/config-files",
-    files: ["*.config.{js,mjs,ts,mts}", "src/env.ts"],
+    files: ["*.config.{js,mjs,ts,mts}", "src/env.ts", "src/env.server.ts"],
     rules: { "no-restricted-properties": "off" },
   },
 

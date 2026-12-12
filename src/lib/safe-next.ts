@@ -1,13 +1,22 @@
+import type { Locale } from "@/i18n/routing";
+import type { Role } from "@/lib/roles";
+
+const MAX_LENGTH = 512;
+
 /**
- * Chemin de retour après connexion, limité à l'espace du rôle choisi.
- * Toute autre valeur (URL absolue, //hôte, autre espace, autre locale)
- * renvoie l'accueil de l'espace : pas de redirection ouverte possible.
+ * Page de retour après connexion : seulement l'espace du rôle ou l'inscription
+ * au cours, jamais une URL externe (anti redirection ouverte).
  * Retourne un chemin SANS préfixe de locale (ajouté par next-intl).
  */
-export function safeNextPath(next: string, locale: string, role: string): string {
+export function safeNext(lang: Locale, role: Role, next: unknown): string {
   const fallback = `/${role}`;
-  const base = `/${locale}/${role}`;
-  const inSpace = next === base || next.startsWith(`${base}/`) || next.startsWith(`${base}?`);
-  if (!inSpace || /[\\\s]/.test(next) || next.includes("//")) return fallback;
-  return next.slice(locale.length + 1);
+  if (typeof next !== "string" || next.length > MAX_LENGTH) return fallback;
+  if (!next.startsWith(`/${lang}/`) || next.includes("//") || /[\\\s]/.test(next)) {
+    return fallback;
+  }
+  const path = next.slice(lang.length + 1);
+  const allowed = [`/${role}`, "/inscription/cours"].some(
+    (base) => path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}?`),
+  );
+  return allowed ? path : fallback;
 }

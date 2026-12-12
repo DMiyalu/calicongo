@@ -199,7 +199,7 @@ async function CampusContent({ params }: Pick<PageProps<"/[locale]/campus/[slug]
               </div>
               <div className="mt-1.5 flex flex-wrap gap-3">
                 <Link
-                  href={`/inscription?campus=${campus.slug}`}
+                  href={`/inscription/cours?campus=${campus.slug}`}
                   className={cn(buttonBase, "bg-navy text-white hover:bg-glory")}
                 >
                   {t("register", { name })}
