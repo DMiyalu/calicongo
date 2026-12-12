@@ -4,3 +4,5 @@ pnpm-lock.yaml
 public
 coverage
 next-env.d.ts
+# Specs et maquettes fournies telles quelles (non formatées)
+docs
