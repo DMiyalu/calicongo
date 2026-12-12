@@ -8,9 +8,6 @@ export function useAuthError() {
   const t = useTranslations("authFlow.errors");
   return (result: AuthResult | null | undefined) => {
     if (!result?.error) return null;
-    if (result.error === "rateLimited") {
-      return t("rateLimited", { seconds: result.retryAfter ?? 45 });
-    }
     return t(result.error);
   };
 }

@@ -135,6 +135,17 @@ describe("bouton « Recevoir mon code »", () => {
     expect(sendButton()).toBeEnabled();
   });
 
+  it("affiche l'erreur de format renvoyée par le serveur, sans bloquer les essais suivants", async () => {
+    actions.requestCode.mockResolvedValueOnce({ error: "phone" });
+    renderFlow("login");
+    fireEvent.change(phoneInput(), { target: { value: "812345678" } });
+    await clickAndSettle(sendButton());
+    expect(screen.getByText("Numéro invalide pour ce pays.")).toBeInTheDocument();
+    actions.requestCode.mockResolvedValueOnce({ ok: true, resendIn: 45 });
+    await clickAndSettle(sendButton());
+    expect(screen.getByLabelText("Code de vérification à 6 chiffres")).toBeInTheDocument();
+  });
+
   it("la connexion ne demande pas de profil et propose « Rester connecté »", () => {
     renderFlow("login");
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();

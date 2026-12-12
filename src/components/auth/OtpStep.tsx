@@ -103,10 +103,7 @@ export function OtpStep({
         setResent(true);
         setCode("");
         setWait(res.resendIn ?? resendIn);
-      } else {
-        setResult(res);
-        if (res.retryAfter) setWait(res.retryAfter);
-      }
+      } else setResult(res);
     });
   };
 

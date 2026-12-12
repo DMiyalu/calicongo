@@ -135,31 +135,28 @@ Pas de mot de passe : on se connecte et on s'inscrit **toujours avec un code à 
 | Élément                                                                    | Où                                                  | État                                     |
 | -------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
 | Validation des saisies (client **et** serveur, mêmes schémas Zod)          | `src/lib/schemas/identity.ts`, `signup.ts`          | Réel                                     |
-| Codes : aléatoires, hachés, 5 min, usage unique, 5 essais                  | `src/lib/server/otp.ts`                             | Réel                                     |
-| Limites : 1 envoi/min et 5/h par identifiant, 20/h par IP, essais limités  | `src/lib/server/rate-limit.ts`                      | Réel, en mémoire                         |
+| Codes : format seulement (6 chiffres), aucun code envoyé ni vérifié        | `src/lib/actions/auth.ts`                           | **Maquette** (en attente de l'API)       |
 | Session : cookie httpOnly signé HMAC, 7 jours, `__Host-` en production     | `src/lib/session.ts`, `src/lib/server/signed.ts`    | Réel                                     |
 | Retour après connexion limité à l'espace du rôle ou à `/inscription/cours` | `src/lib/safe-next.ts`                              | Réel                                     |
-| Envoi du SMS / de l'e-mail                                                 | `deliverCode` dans `src/lib/server/otp.ts`          | **Factice**                              |
 | Comptes                                                                    | `src/lib/server/accounts.ts`                        | **Factice**, en mémoire                  |
 | Données de l'espace apprenant                                              | `src/lib/mock-api.ts` (TanStack Query)              | **Factice**                              |
 | Paiement                                                                   | `src/components/inscription/RegistrationWizard.tsx` | **Factice** (référence de démonstration) |
 
-La connexion répond de la même façon que le compte existe ou non (pas d'énumération des comptes). Les server actions (`src/lib/actions/auth.ts`) n'acceptent que POST et vérifient l'origine (CSRF).
+Aucune limite de tentatives : l'API fera ses propres contrôles. Les server actions (`src/lib/actions/auth.ts`) n'acceptent que POST et vérifient l'origine (CSRF).
 
 ### Tester en local
 
-1. `pnpm dev`, puis ouvrir `/fr/connexion` ou `/fr/inscription`.
-2. Saisir un numéro valide (ex. `81 234 5678` avec +243) ou un e-mail.
-3. Le code s'affiche **dans le terminal du serveur** : `[CALI OTP] sms → +243812345678 : 123456`. Il n'est jamais envoyé au navigateur.
+1. Créer `.env.local` avec `SESSION_SECRET=` suivi de `openssl rand -hex 32` (obligatoire pour `pnpm start`, facultatif pour `pnpm dev`).
+2. `pnpm dev` (ou `pnpm build && pnpm start`), puis ouvrir `/fr/connexion` ou `/fr/creer-un-compte`.
+3. Saisir un numéro valide (ex. `81 234 5678` avec +243) ou un e-mail, puis **n'importe quel code de 6 chiffres**.
 
-En développement, un identifiant sans compte peut se connecter et entre comme apprenant de démonstration ; en production, il ne reçoit aucun code. Les comptes, codes et compteurs sont perdus au redémarrage du serveur.
+Un identifiant sans compte entre comme apprenant de démonstration. Les comptes sont perdus au redémarrage du serveur.
 
 ### Avant la production
 
 - Définir `SESSION_SECRET` (sinon toute connexion échoue).
-- Brancher le prestataire SMS / e-mail dans `deliverCode`.
-- Remplacer `accounts.ts` et `mock-api.ts` par l'API, et passer les limites et les codes sur un stockage partagé (Redis…) dès qu'il y a plus d'une instance.
-- La limite par IP lit `X-Forwarded-For` : ne la faire confiance que derrière le proxy de l'hébergeur.
+- Brancher l'API aux endroits marqués « À brancher » dans `src/lib/actions/auth.ts` (envoi et vérification du code) et `src/lib/server/accounts.ts` (« aucun compte avec ce numéro »).
+- Remplacer `accounts.ts` et `mock-api.ts` par l'API.
 
 L'inscription à un cours garde les **choix** (programme, campus, vacation, moyen de paiement) dans `localStorage` à chaque étape, jamais le numéro de paiement. La création de compte ne garde rien dans le navigateur.
 

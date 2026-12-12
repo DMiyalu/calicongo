@@ -1,4 +1,3 @@
-import { isProduction } from "@/env";
 import type { Role } from "@/lib/roles";
 import type { ProfileValues } from "@/lib/schemas/signup";
 
@@ -29,16 +28,12 @@ export function findAccount(identifier: string): Account | undefined {
 }
 
 /**
- * Compte utilisé à la connexion. En développement, un identifiant inconnu
- * entre comme apprenant de démonstration ; en production, il n'existe pas.
+ * Compte utilisé à la connexion. MODE MAQUETTE : un identifiant inconnu entre
+ * comme apprenant de démonstration. À brancher : l'API répondra « aucun compte
+ * avec ce numéro » et l'interface proposera de créer un compte.
  */
-export function accountForLogin(
-  identifier: string,
-): Pick<Account, "identifier" | "role"> | undefined {
-  const account = findAccount(identifier);
-  if (account) return account;
-  if (!isProduction) return { identifier, role: "apprenant" };
-  return undefined;
+export function accountForLogin(identifier: string): Pick<Account, "identifier" | "role"> {
+  return findAccount(identifier) ?? { identifier, role: "apprenant" };
 }
 
 export function createAccount(identifier: string, role: Role, profile: ProfileValues): Account {

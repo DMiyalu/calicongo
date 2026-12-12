@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { isLocale, routing, type Locale } from "@/i18n/routing";
@@ -14,55 +14,40 @@ import {
 } from "@/lib/schemas/identity";
 import { normalizeName, profileSchema, type ProfileValues } from "@/lib/schemas/signup";
 import { accountForLogin, createAccount, findAccount } from "@/lib/server/accounts";
-import {
-  checkChallenge,
-  createChallenge,
-  deliverCode,
-  OTP_TTL_MS,
-  RESEND_DELAY,
-  type Challenge,
-  type Purpose,
-} from "@/lib/server/otp";
-import { hitAll } from "@/lib/server/rate-limit";
+import { OTP_TTL_MS, RESEND_DELAY, type Purpose } from "@/lib/server/otp";
 import { cookieName, cookieOptions, sign, verify } from "@/lib/server/signed";
 import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/session";
 
 /**
  * Authentification par code à usage unique (SMS ou e-mail), sans mot de passe.
- * Mesures (OWASP ASVS V2, V3, V5) : validation serveur de chaque entrée,
- * codes hachés à usage unique et à durée courte, limitation de débit,
- * réponses identiques que le compte existe ou non, cookies httpOnly signés,
- * nouvelle session à chaque connexion, redirection limitée à une liste blanche.
- * Les server actions n'acceptent que POST et vérifient Origin = Host (CSRF).
+ *
+ * MODE MAQUETTE (tant que l'API n'est pas branchée) : seul le FORMAT est
+ * vérifié (numéro, e-mail, code à 6 chiffres). Aucun code n'est envoyé et
+ * n'importe quel code de 6 chiffres est accepté. Pas de limite de tentatives :
+ * l'API fera ses propres contrôles.
+ *
+ * Mesures conservées : validation serveur de chaque entrée, cookies httpOnly
+ * signés, nouvelle session à chaque connexion, redirection limitée à une liste
+ * blanche. Les server actions n'acceptent que POST et vérifient Origin = Host (CSRF).
  */
 
 const OTP_COOKIE = cookieName("cali_otp");
 const SIGNUP_COOKIE = cookieName("cali_signup");
 const SIGNUP_TTL = 15 * 60;
 
-export type AuthError = "invalid" | "rateLimited" | "code" | "expired";
+export type AuthError = "invalid" | "phone" | "email" | "code" | "expired";
 export interface AuthResult {
   ok?: true;
   error?: AuthError;
-  retryAfter?: number;
   /** Secondes avant de pouvoir redemander un code (après un envoi réussi). */
   resendIn?: number;
 }
-
-const MINUTE = 60_000;
-const HOUR = 60 * MINUTE;
 
 const purposeSchema = z.enum(["login", "signup"]);
 const roleSchema = z.enum(roles);
 
 function langOf(locale: unknown): Locale {
   return typeof locale === "string" && isLocale(locale) ? locale : routing.defaultLocale;
-}
-
-async function clientIp(): Promise<string> {
-  const h = await headers();
-  // Derrière un proxy de confiance uniquement (hébergeur) : sinon l'en-tête est falsifiable.
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
 async function openSession(
@@ -85,8 +70,9 @@ async function openSession(
 }
 
 /**
- * Étape 1 (connexion et création de compte) : envoi d'un code au téléphone
- * ou à l'e-mail. `remember` (connexion) : « Rester connecté sur cet appareil ».
+ * Étape 1 (connexion et création de compte) : demande d'un code pour le
+ * téléphone ou l'e-mail. `remember` (connexion) : « Rester connecté sur cet appareil ».
+ * Le ticket signé (10 min) garde l'identifiant pour l'étape du code.
  */
 export async function requestCode(
   purpose: Purpose,
@@ -95,61 +81,57 @@ export async function requestCode(
   remember = true,
 ): Promise<AuthResult> {
   const p = purposeSchema.safeParse(purpose);
-  const id = identitySchema.safeParse(identity);
   const r = roleSchema.safeParse(role);
-  if (!p.success || !id.success || (p.data === "signup" && !r.success)) return { error: "invalid" };
+  if (!p.success || (p.data === "signup" && !r.success)) return { error: "invalid" };
+  const id = identitySchema.safeParse(identity);
+  if (!id.success) {
+    const field = id.error.issues[0]?.path[0];
+    if (field === "national") return { error: "phone" };
+    if (field === "email") return { error: "email" };
+    return { error: "invalid" };
+  }
 
-  const identifier = toIdentifier(id.data);
-  const ip = await clientIp();
-  const limit = hitAll([
-    [`send-gap:${identifier}`, { max: 1, windowMs: RESEND_DELAY * 1000 }],
-    [`send:${identifier}`, { max: 3, windowMs: 10 * MINUTE }],
-    // Plus large par IP : beaucoup d'utilisateurs partagent une IP (opérateurs mobiles, cybercafés).
-    [`send-ip:${ip}`, { max: 20, windowMs: HOUR }],
-  ]);
-  if (!limit.ok) return { error: "rateLimited", retryAfter: limit.retryAfter };
-
-  const { id: challengeId, code } = createChallenge({
-    purpose: p.data,
-    channel: id.data.channel,
-    identifier,
-    role: p.data === "signup" ? r.data : undefined,
-  });
+  // À brancher : demande d'envoi du code à l'API (SMS ou e-mail).
   (await cookies()).set(
     OTP_COOKIE,
-    sign({ cid: challengeId, remember: remember === true }, OTP_TTL_MS / 1000),
+    sign(
+      {
+        sub: toIdentifier(id.data),
+        purpose: p.data,
+        role: p.data === "signup" ? r.data : undefined,
+        remember: remember === true,
+      },
+      OTP_TTL_MS / 1000,
+    ),
     cookieOptions(OTP_TTL_MS / 1000),
   );
-
-  // Connexion : même réponse que le compte existe ou non (pas d'énumération des comptes).
-  if (p.data === "signup" || accountForLogin(identifier)) {
-    await deliverCode(id.data.channel, identifier, code);
-  }
   return { ok: true, resendIn: RESEND_DELAY };
 }
 
-type Checked =
-  | { challenge: Challenge; remember: boolean; error?: undefined }
-  | (AuthResult & { challenge?: undefined });
+interface Ticket {
+  identifier: string;
+  role?: Role | undefined;
+  remember: boolean;
+}
+
+type Checked = { ticket: Ticket; error?: undefined } | (AuthResult & { ticket?: undefined });
 
 async function checkCode(purpose: Purpose, code: unknown): Promise<Checked> {
-  const parsed = otpCodeSchema.safeParse(code);
-  if (!parsed.success) return { error: "code" as const };
+  if (!otpCodeSchema.safeParse(code).success) return { error: "code" };
 
-  const limit = hitAll([[`verify-ip:${await clientIp()}`, { max: 30, windowMs: 10 * MINUTE }]]);
-  if (!limit.ok) return { error: "rateLimited" as const, retryAfter: limit.retryAfter };
+  const body = verify((await cookies()).get(OTP_COOKIE)?.value);
+  if (!body || body.purpose !== purpose || typeof body.sub !== "string")
+    return { error: "expired" };
+  const role = roleSchema.safeParse(body.role);
 
-  const jar = await cookies();
-  const ticket = verify(jar.get(OTP_COOKIE)?.value);
-  const cid = ticket?.cid;
-  if (typeof cid !== "string") return { error: "expired" as const };
-
-  const result = checkChallenge(cid, purpose, parsed.data);
-  if (!result.ok) {
-    if (result.reason === "expired") jar.set(OTP_COOKIE, "", cookieOptions(0));
-    return { error: result.reason };
-  }
-  return { challenge: result.challenge, remember: ticket?.remember === true };
+  // À brancher : vérification du code par l'API. En maquette, tout code de 6 chiffres passe.
+  return {
+    ticket: {
+      identifier: body.sub,
+      role: role.success ? role.data : undefined,
+      remember: body.remember === true,
+    },
+  };
 }
 
 /** Connexion, étape 2 : vérification du code puis ouverture de la session. */
@@ -160,10 +142,9 @@ export async function verifyLoginCode(
 ): Promise<AuthResult> {
   const lang = langOf(locale);
   const checked = await checkCode("login", code);
-  if (!checked.challenge) return checked;
-  const account = accountForLogin(checked.challenge.identifier);
-  if (!account) return { error: "code" };
-  return openSession(lang, account.identifier, account.role, next, checked.remember);
+  if (!checked.ticket) return checked;
+  const account = accountForLogin(checked.ticket.identifier);
+  return openSession(lang, account.identifier, account.role, next, checked.ticket.remember);
 }
 
 /**
@@ -177,8 +158,8 @@ export async function verifySignupCode(
 ): Promise<AuthResult> {
   const lang = langOf(locale);
   const checked = await checkCode("signup", code);
-  if (!checked.challenge) return checked;
-  const { identifier, role } = checked.challenge;
+  if (!checked.ticket) return checked;
+  const { identifier, role } = checked.ticket;
   const existing = findAccount(identifier);
   if (existing) return openSession(lang, existing.identifier, existing.role, next);
   if (!role) return { error: "invalid" };

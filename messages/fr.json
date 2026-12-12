@@ -638,8 +638,7 @@
       "phone": "Numéro invalide pour ce pays.",
       "email": "Cette adresse e-mail n’est pas valide. Exemple : nom@exemple.com",
       "code": "Code incorrect. Vérifiez les 6 chiffres reçus.",
-      "expired": "Ce code a expiré ou a été essayé trop de fois. Demandez-en un nouveau.",
-      "rateLimited": "Trop de tentatives. Réessayez dans {seconds} s.",
+      "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Vérifiez les informations saisies."
     }
   }

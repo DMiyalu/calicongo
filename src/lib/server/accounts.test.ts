@@ -12,7 +12,7 @@ describe("comptes (factices)", () => {
     expect(createAccount("+243899999993", "apprenant", profileDefaults).status).toBe("actif");
   });
 
-  it("hors production, un inconnu entre comme apprenant de démonstration", () => {
+  it("un inconnu entre comme apprenant de démonstration", () => {
     expect(accountForLogin("+243899999992")).toEqual({
       identifier: "+243899999992",
       role: "apprenant",
