@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CALI – Créer un compte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+.hd{font-family:'Plus Jakarta Sans',sans-serif}
+a{color:#0A3161}a:hover{color:#0D132D}
+input,select,button{font:inherit}
+button{cursor:pointer}
+.ul{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1.5px;padding-bottom:3px;transition:background-size .5s cubic-bezier(.2,.7,.2,1), color .3s ease}
+.ul:hover{background-size:100% 1.5px}
+.fld{height:54px;width:100%;box-sizing:border-box;border:1.5px solid #D5D8E0;border-radius:12px;padding:0 16px;font-size:16px;color:#0D132D;background:#FFFFFF;transition:border-color .2s ease, box-shadow .2s ease}
+.fld::placeholder{color:#8A90A0}
+.fld:focus{outline:none;border-color:#0A3161;box-shadow:0 0 0 4px rgba(10,49,97,.12)}
+.fld.err{border-color:#B42318}
+select.fld{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.sel{position:relative;display:block;min-width:0}
+.sel .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:#5A6170;display:flex}
+.ccbtn{display:flex;align-items:center;gap:10px;width:auto;padding:0 16px;cursor:pointer;font-weight:600}
+.ccopt{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;text-align:left;font-size:15px;color:#0D132D;cursor:pointer;transition:background .2s ease}
+.ccopt:hover{background:#F3F4F7 !important}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;border:0;border-radius:999px;background:#0D132D;color:#FFFFFF !important;font-weight:700;font-size:16px;text-decoration:none;transition:background .3s ease}
+.btn:hover{background:#0A3161}
+.btn svg{transition:transform .35s ease}.btn:hover svg{transform:translateX(3px)}
+.btn[disabled]{background:#C9CDD6;cursor:not-allowed}.btn[disabled]:hover svg{transform:none}
+.tab{background:none;border:0;padding:0 0 12px;font-weight:700;font-size:17px;transition:color .25s ease}
+.tab:hover{color:#0D132D !important}
+.seg{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;border:0;font-weight:600;font-size:15px;transition:background .25s ease, color .25s ease}
+.pf{transition:border-color .25s ease, background .25s ease}
+.pf:hover{border-color:#0A3161 !important}
+.otpin{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text}
+.rise{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(178,151,94,.6)}70%{box-shadow:0 0 0 10px rgba(178,151,94,0)}100%{box-shadow:0 0 0 0 rgba(178,151,94,0)}}
+.pulse{animation:pulse 2.4s infinite}
+@media (max-width: 900px){.aside{min-height:300px !important}.big{font-size:60px !important}.aside-in{padding:28px 24px !important}.main-in{padding:28px 20px 40px !important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0D132D; min-height: 100vh; display: flex; flex-wrap: wrap; background: #FFFFFF">
+
+<!-- Panneau photo (charte de la landing) -->
+<aside class="aside" style="flex: 1 1 560px; position: relative; min-height: 1000px; overflow: hidden; background: #0D132D">
+<img src="/_blob/fcd188bb4b6decb523c543eb64f4d3a1" alt="Des apprenants du CALI discutent ensemble" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%">
+<span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.1) 32%, rgba(13,19,45,.55) 62%, rgba(13,19,45,.97) 100%)"></span>
+<div class="aside-in" style="position: relative; height: 100%; box-sizing: border-box; padding: 40px 56px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<a href="Main.dc.html" style="align-self: flex-start; display: flex"><img src="/_blob/4179183d3bd747e1346440bca6cd395a" alt="CALI – retour à l'accueil" style="height: 36px; width: auto"></a>
+<div>
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<h2 class="hd big" style="margin: 0 0 18px; color: #FFFFFF; font-weight: 800; font-size: 104px; line-height: .98; letter-spacing: -0.045em">Welcome back<span style="color: #B2975E">.</span></h2>
+<p style="margin: 0; max-width: 480px; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.85)">Retrouvez vos cours, vos horaires et votre progression, du premier jour au certificat.</p>
+</sc-if>
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<h2 class="hd big" style="margin: 0 0 18px; color: #FFFFFF; font-weight: 800; font-size: 104px; line-height: .98; letter-spacing: -0.045em">Let’s begin<span style="color: #B2975E">.</span></h2>
+<p style="margin: 0; max-width: 480px; font-size: 19px; line-height: 1.55; color: rgba(255,255,255,.85)">Un seul compte pour vous inscrire, payer en ligne et suivre votre progression dans nos cinq campus.</p>
+</sc-if>
+<div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<img src="/_blob/8812a2497f637509f68541dba4a2f5a8" alt="Fondé en 1962 par l’ambassade des États-Unis" style="height: 28px; width: auto; opacity: .8">
+<img src="/_blob/4f1361845dc283ec7a7e28a1ad92fb3f" alt="Centre de tests officiel ETS TOEFL et GRE" style="height: 34px; width: auto; opacity: .8">
+</div>
+</div>
+</div>
+</aside>
+
+<!-- Formulaire -->
+<main style="flex: 1.25 1 560px; min-width: 0; display: flex; flex-direction: column; background: #FFFFFF">
+<div class="main-in" style="flex: 1; box-sizing: border-box; padding: 32px 56px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px">
+<a href="Main.dc.html" class="ul" style="display: inline-flex; gap: 8px; align-items: center; font-weight: 600; color: #3D4559"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>Retour au site</a>
+<span style="color: #5A6170"><b style="color: #0D132D">FR</b> <span style="opacity: .5">/</span> EN</span>
+</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 460px">
+
+<!-- ÉTAPE : identifiant -->
+<sc-if value="{{ isId }}" hint-placeholder-val="{{ true }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 22px">
+<div>
+<h1 class="hd" style="margin: 0 0 8px; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; color: #0D132D">{{ idTitle }}</h1>
+<sc-if value="{{ idText }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4559">{{ idText }}</p></sc-if>
+</div>
+<!-- Étapes de l'inscription -->
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<ol aria-label="Étapes de l'inscription" style="list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st1.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st1.color }}">1 · Profil et vérification</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st2.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st2.color }}">2 · Informations personnelles</span></li>
+</ol>
+</sc-if>
+
+
+
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 14px; color: #0D132D">Je suis</legend>
+<button type="button" class="pf" onClick="{{ p0.pick }}" aria-pressed="{{ p0.on }}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1.5px solid {{ p0.border }}; background: {{ p0.bg }}; color: #0D132D">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{ p0.icBg }}; color: {{ p0.icFg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path></svg></span>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">Apprenant</b><span style="font-size: 13px; color: #5A6170">Mes cours, mes horaires, ma progression</span></span>
+<span style="flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: {{ p0.ring }}"></span>
+</button>
+<button type="button" class="pf" onClick="{{ p1.pick }}" aria-pressed="{{ p1.on }}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1.5px solid {{ p1.border }}; background: {{ p1.bg }}; color: #0D132D">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{ p1.icBg }}; color: {{ p1.icFg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">Formateur</b><span style="font-size: 13px; color: #5A6170">Mes classes, présences et notes</span></span>
+<span style="flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: {{ p1.ring }}"></span>
+</button>
+<button type="button" class="pf" onClick="{{ p2.pick }}" aria-pressed="{{ p2.on }}" style="display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1.5px solid {{ p2.border }}; background: {{ p2.bg }}; color: #0D132D">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{ p2.icBg }}; color: {{ p2.icFg }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><path d="M9 7h1M14 7h1M9 11h1M14 11h1M10 21v-4h4v4"></path></svg></span>
+<span style="flex: 1; min-width: 0"><b style="display: block; font-size: 15px">Entreprise / tuteur</b><span style="font-size: 13px; color: #5A6170">Le suivi de mes apprenants</span></span>
+<span style="flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box; border: {{ p2.ring }}"></span>
+</button>
+</fieldset>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span id="canal" style="font-weight: 600; font-size: 14px; color: #0D132D">Recevoir mon code par</span>
+<div role="tablist" aria-labelledby="canal" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F3F4F7">
+<button type="button" role="tab" class="seg" aria-selected="{{ isSms }}" onClick="{{ pickSms }}" style="background: {{ cSms.bg }}; color: {{ cSms.fg }}; box-shadow: {{ cSms.sh }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>SMS</button>
+<button type="button" role="tab" class="seg" aria-selected="{{ isEmail }}" onClick="{{ pickEmail }}" style="background: {{ cEmail.bg }}; color: {{ cEmail.fg }}; box-shadow: {{ cEmail.sh }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 6.5 12 13l8.5-6.5"></path></svg>E-mail</button>
+</div>
+</div>
+
+<sc-if value="{{ isSms }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span id="tel" style="font-weight: 600; font-size: 14px; color: #0D132D">Numéro de téléphone</span>
+<div role="group" aria-labelledby="tel" style="display: flex; gap: 8px">
+<div style="position: relative; flex: none">
+<button type="button" class="fld ccbtn" aria-haspopup="listbox" aria-expanded="{{ ccOpen }}" aria-label="{{ ccLabel }}" onClick="{{ toggleCc }}">
+<img src="{{ cur.flag }}" alt="" style="width: 26px; height: 19.5px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(13,19,45,.12)">
+<span style="font-size: 16px">{{ cur.dial }}</span>
+<span style="display: flex; margin-left: 6px; color: #5A6170"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg></span>
+</button>
+<sc-if value="{{ ccOpen }}" hint-placeholder-val="{{ false }}">
+<ul role="listbox" aria-label="Choisir un pays" style="position: absolute; top: 62px; left: 0; z-index: 10; width: 290px; max-height: 320px; overflow-y: auto; box-sizing: border-box; margin: 0; padding: 6px; list-style: none; background: #FFFFFF; border: 1px solid #E4E6EC; border-radius: 14px; box-shadow: 0 18px 40px rgba(13,19,45,.16)">
+<sc-for list="{{ countries }}" as="c" hint-placeholder-count="12"><li><button type="button" role="option" class="ccopt" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="background: {{ c.bg }}"><img src="{{ c.flag }}" alt="" style="width: 24px; height: 18px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(13,19,45,.12)"><span style="flex: 1; font-weight: {{ c.weight }}">{{ c.name }}</span><span style="color: #5A6170; font-weight: 600">{{ c.dial }}</span></button></li></sc-for>
+</ul>
+</sc-if>
+</div>
+<input class="fld {{ phoneCls }}" type="tel" inputMode="numeric" pattern="[0-9]*" autoComplete="tel-national" aria-label="Suite du numéro, chiffres uniquement" placeholder="{{ phonePh }}" maxLength="{{ phoneMax }}" value="{{ phone }}" onChange="{{ setPhone }}" onBlur="{{ touch }}" style="flex: 1; min-width: 0; font-weight: 500; letter-spacing: .04em">
+</div>
+<span style="font-size: 13px; color: {{ phoneHintColor }}">{{ phoneHint }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEmail }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 14px; color: #0D132D">Adresse e-mail
+<input class="fld {{ emailCls }}" type="email" inputMode="email" autoComplete="email" placeholder="vous@exemple.com" value="{{ email }}" onChange="{{ setEmail }}" onBlur="{{ touch }}" style="font-weight: 500"></label>
+<sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="margin-top: -14px; font-size: 13px; color: #B42318">Cette adresse e-mail n'est pas valide. Exemple : nom@exemple.com</span></sc-if>
+</sc-if>
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; gap: 10px; align-items: center; font-size: 15px; color: #3D4559"><input type="checkbox" defaultChecked="{{ true }}" style="width: 20px; height: 20px; margin: 0; accent-color: #0D132D">Rester connecté sur cet appareil</label>
+</sc-if>
+
+<button type="button" class="btn" disabled="{{ sendOff }}" onClick="{{ send }}">Recevoir mon code<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button>
+
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<p style="margin: -6px 0 0; font-size: 13px; line-height: 1.55; color: #5A6170">En continuant, vous acceptez les <a href="#" class="ul" style="font-weight: 600">conditions d'utilisation</a> et la <a href="#" class="ul" style="font-weight: 600">politique de confidentialité</a> du CALI.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ÉTAPE : code OTP -->
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 22px">
+<button type="button" onClick="{{ back }}" style="align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; background: none; border: 0; padding: 0; font-weight: 600; font-size: 14px; color: #5A6170"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>Modifier {{ destKind }}</button>
+<div>
+<h1 class="hd" style="margin: 0 0 8px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; color: #0D132D">Saisissez votre code</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4559">Nous avons envoyé un code à 6 chiffres {{ destPrep }} <b style="color: #0D132D; white-space: nowrap">{{ dest }}</b>.</p>
+</div>
+<!-- Étapes de l'inscription -->
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<ol aria-label="Étapes de l'inscription" style="list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st1.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st1.color }}">1 · Profil et vérification</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st2.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st2.color }}">2 · Informations personnelles</span></li>
+</ol>
+</sc-if>
+
+
+<div style="position: relative">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ boxes }}" as="b" hint-placeholder-count="6"><span class="hd" style="height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: #0D132D; background: {{ b.bg }}; border: 1.5px solid {{ b.border }}; box-shadow: {{ b.sh }}">{{ b.d }}</span></sc-for>
+</div>
+<input class="otpin" type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="one-time-code" maxLength="6" aria-label="Code de vérification à 6 chiffres" value="{{ otp }}" onChange="{{ setOtp }}" onFocus="{{ otpOn }}" onBlur="{{ otpOff }}">
+</div>
+<p style="margin: -6px 0 0; font-size: 14px; color: #5A6170">Vous n'avez rien reçu ? <span style="color: #8A90A0">Renvoyer le code dans 0:45</span></p>
+
+<sc-if value="{{ verifyOff }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn" disabled="{{ true }}">{{ verifyLabel }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button>
+</sc-if>
+<sc-if value="{{ verifyLink }}" hint-placeholder-val="{{ false }}">
+<a class="btn" href="EspaceApprenant.dc.html">Se connecter<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+<sc-if value="{{ verifyNext }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn" onClick="{{ toInfo }}">Vérifier et continuer<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button>
+</sc-if>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #5A6170">Le code expire au bout de 10 minutes. Ne le communiquez à personne, même à un membre du CALI.</p>
+</div>
+</sc-if>
+
+<!-- ÉTAPE 2 de l'inscription : informations personnelles -->
+<sc-if value="{{ isInfo }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 class="hd" style="margin: 0 0 8px; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; color: #0D132D">Faisons connaissance</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D4559">{{ dest }} est vérifié. Ces informations figureront sur vos attestations et votre certificat.</p>
+</div>
+<!-- Étapes de l'inscription -->
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<ol aria-label="Étapes de l'inscription" style="list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st1.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st1.color }}">1 · Profil et vérification</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: {{ st2.bar }}"></span><span style="font-size: 13px; font-weight: 600; color: {{ st2.color }}">2 · Informations personnelles</span></li>
+</ol>
+</sc-if>
+
+
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 14px; color: #0D132D">Prénom<input class="fld" type="text" autoComplete="given-name" placeholder="Ex. Grâce" value="{{ first }}" onChange="{{ setFirst }}"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 14px; color: #0D132D">Nom<input class="fld" type="text" autoComplete="family-name" placeholder="Ex. Mbuyi" value="{{ last }}" onChange="{{ setLast }}"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 14px; color: #0D132D"><span>Post-nom <span style="font-weight: 400; color: #5A6170">· facultatif</span></span><input class="fld" type="text" placeholder="Ex. Kabedi" value="{{ post }}" onChange="{{ setPost }}"></label>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #0D132D">Date de naissance</legend>
+<div style="display: grid; grid-template-columns: 0.8fr 1.4fr 1fr; gap: 8px">
+<span class="sel"><select class="fld" aria-label="Jour" value="{{ day }}" onChange="{{ setDay }}"><option value="">Jour</option><sc-for list="{{ days }}" as="d" hint-placeholder-count="31"><option value="{{ d }}">{{ d }}</option></sc-for></select><span class="chev"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg></span></span>
+<span class="sel"><select class="fld" aria-label="Mois" value="{{ month }}" onChange="{{ setMonth }}"><option value="">Mois</option><sc-for list="{{ months }}" as="m" hint-placeholder-count="12"><option value="{{ m.v }}">{{ m.n }}</option></sc-for></select><span class="chev"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg></span></span>
+<span class="sel"><select class="fld" aria-label="Année" value="{{ year }}" onChange="{{ setYear }}"><option value="">Année</option><sc-for list="{{ years }}" as="y" hint-placeholder-count="20"><option value="{{ y }}">{{ y }}</option></sc-for></select><span class="chev"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg></span></span>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 14px; color: #0D132D">Commune de résidence
+<span class="sel"><select class="fld" value="{{ commune }}" onChange="{{ setCommune }}">
+<option value="">Choisir une commune</option>
+<optgroup label="Kinshasa"><sc-for list="{{ kin }}" as="k" hint-placeholder-count="24"><option value="{{ k }}">{{ k }}</option></sc-for></optgroup>
+<optgroup label="Lubumbashi"><sc-for list="{{ lub }}" as="k" hint-placeholder-count="7"><option value="{{ k }}">{{ k }}</option></sc-for></optgroup>
+<optgroup label="Ailleurs"><option value="autre">Autre ville</option></optgroup>
+</select><span class="chev"><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"></path></svg></span></span></label>
+<sc-if value="{{ infoOff }}" hint-placeholder-val="{{ true }}">
+<button type="button" class="btn" disabled="{{ true }}">Créer mon compte<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button>
+</sc-if>
+<sc-if value="{{ infoOk }}" hint-placeholder-val="{{ false }}">
+<a class="btn" href="EspaceApprenant.dc.html">Créer mon compte<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- Bas de formulaire -->
+<sc-if value="{{ showSwitch }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #E4E6EC; font-size: 15px; color: #3D4559">{{ switchText }} <button type="button" class="ul" onClick="{{ switchMode }}" style="background-color: transparent; border: 0; padding: 0 0 3px; font-weight: 700; color: #0A3161">{{ switchCta }}</button></p>
+</sc-if>
+
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: #5A6170">
+<span>© 2026 CALI · Un programme d'Accel Academies of Congo asbl</span>
+
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["login","signup"],"default":"signup"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: this.props.startMode || 'signup', step: 'id', channel: 'sms', country: 0, phone: '', email: '', touched: false, otp: '', otpFocus: false, profile: -1, first: '', last: '', post: '', day: '', month: '', year: '', commune: '' }; }
+  renderVals() {
+    const s = this.state;
+    const C = [['RD Congo','+243',9,9,'812345678','/_blob/98d0ec296870d94b841198b2e1ac429c'],['Congo-Brazzaville','+242',9,9,'061234567','/_blob/3affe3e61e17af542851c520637aa543'],['Angola','+244',9,9,'923123456','/_blob/52e5978c6ef9dc2e469ea0c63a9a45fc'],['Zambie','+260',9,9,'955123456','/_blob/7c372ae1fd2b9248a1356d378a75f41c'],['Rwanda','+250',9,9,'781234567','/_blob/9dab28e6907b6dfd5ab9dc3c1d6475d8'],['Burundi','+257',8,8,'79123456','/_blob/6eaba60012076418da25138a28d75af5'],['Ouganda','+256',9,9,'712345678','/_blob/fa64cbe7e0ac2b0895c2ca782c664cd3'],['Afrique du Sud','+27',9,9,'821234567','/_blob/cbf55372809d1d242c1749ae6e98738d'],['Belgique','+32',8,9,'470123456','/_blob/76cbd8f3bc2bc5d73691942543d49a64'],['France','+33',9,9,'612345678','/_blob/d3f010f2a9409fb7cc88739d37ffbf74'],['Royaume-Uni','+44',10,10,'7400123456','/_blob/65377108ee3e553eb1bf1d5bb5ecee6e'],['États-Unis / Canada','+1',10,10,'2025550123','/_blob/db04c592763cddd5cd92fc1a7a785f76']];
+    const c = C[s.country];
+    const login = s.mode === 'login';
+    const sms = s.channel === 'sms';
+    const phoneOk = s.phone.length >= c[2] && s.phone.length <= c[3];
+    const emailOk = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(s.email.trim());
+    const idOk = sms ? phoneOk : emailOk;
+    const canSend = idOk && (login || s.profile >= 0);
+    const otpOk = /^\d{6}$/.test(s.otp);
+    const infoOk = !!(s.first.trim() && s.last.trim() && s.day && s.month && s.year && s.commune);
+    const set = (k, f) => (e) => this.setState({ [k]: f ? f(e.target.value) : e.target.value });
+    const digits = (v) => v.replace(/\D/g, '');
+    const tab = (on) => ({ color: on ? '#0D132D' : '#5A6170', bar: on ? '#B2975E' : 'transparent' });
+    const seg = (on) => ({ bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0D132D' : '#5A6170', sh: on ? '0 1px 3px rgba(13,19,45,.14)' : 'none' });
+    const prof = (i) => { const on = s.profile === i; return { on, pick: () => this.setState({ profile: i }), border: on ? '#0D132D' : '#D5D8E0', bg: on ? '#F3F4F7' : '#FFFFFF', icBg: on ? '#0D132D' : '#F3F4F7', icFg: on ? '#D9C59A' : '#3D4559', ring: on ? '6px solid #0D132D' : '1.5px solid #B8BDC8' }; };
+    const reset = { step: 'id', otp: '', touched: false };
+    const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    const showPhoneErr = s.touched && s.phone.length > 0 && !phoneOk;
+    const dest = sms ? c[1] + ' ' + s.phone : s.email.trim();
+    return {
+      isLogin: login, isSignup: !login,
+      tLogin: tab(login), tSignup: tab(!login),
+      goLogin: () => this.setState({ mode: 'login', ...reset }),
+      goSignup: () => this.setState({ mode: 'signup', ...reset }),
+      st1: { bar: '#B2975E', color: '#0D132D' },
+      st2: { bar: s.step === 'info' ? '#B2975E' : '#E4E6EC', color: s.step === 'info' ? '#0D132D' : '#5A6170' },
+      isId: s.step === 'id', isOtp: s.step === 'otp', isInfo: s.step === 'info',
+      idTitle: login ? 'Connectez-vous' : 'Créez votre compte',
+      idText: login ? '' : 'Choisissez votre profil, puis vérifiez votre numéro ou votre e-mail avec un code.',
+      p0: prof(0), p1: prof(1), p2: prof(2),
+      isSms: sms, isEmail: !sms, cSms: seg(sms), cEmail: seg(!sms),
+      pickSms: () => this.setState({ channel: 'sms', touched: false }),
+      pickEmail: () => this.setState({ channel: 'email', touched: false }),
+      countries: C.map((x, i) => ({ name: x[0], dial: x[1], flag: x[5], on: i === s.country, bg: i === s.country ? '#F3F4F7' : 'transparent', weight: i === s.country ? '700' : '500', pick: () => this.setState({ country: i, phone: '', ccOpen: false }) })),
+      cur: { dial: c[1], flag: c[5] },
+      ccOpen: !!s.ccOpen, ccLabel: 'Indicatif du pays : ' + c[0] + ' ' + c[1],
+      toggleCc: () => this.setState({ ccOpen: !s.ccOpen }),
+      phone: s.phone, phonePh: c[4], phoneMax: String(c[3]),
+      setPhone: set('phone', digits),
+      phoneCls: showPhoneErr ? 'err' : '',
+      phoneHint: showPhoneErr ? 'Numéro incomplet : ' + (c[2] === c[3] ? c[2] : c[2] + ' à ' + c[3]) + ' chiffres attendus après ' + c[1] + '.' : 'Chiffres uniquement, sans le 0 du début.',
+      phoneHintColor: showPhoneErr ? '#B42318' : '#5A6170',
+      email: s.email, setEmail: set('email'),
+      emailErr: s.touched && s.email.length > 0 && !emailOk,
+      emailCls: s.touched && s.email.length > 0 && !emailOk ? 'err' : '',
+      touch: () => this.setState({ touched: true }),
+      sendOff: !canSend,
+      send: () => { if (canSend) this.setState({ step: 'otp', otp: '' }); },
+      back: () => this.setState({ step: 'id', otp: '' }),
+      destKind: sms ? 'le numéro' : 'l’e-mail',
+      destPrep: sms ? 'par SMS au' : 'à',
+      dest,
+      otp: s.otp,
+      setOtp: set('otp', (v) => digits(v).slice(0, 6)),
+      otpOn: () => this.setState({ otpFocus: true }), otpOff: () => this.setState({ otpFocus: false }),
+      boxes: [0,1,2,3,4,5].map((i) => { const d = s.otp[i] || ''; const cur = s.otpFocus && i === Math.min(s.otp.length, 5); return { d, bg: d ? '#F3F4F7' : '#FFFFFF', border: cur ? '#0A3161' : (d ? '#0D132D' : '#D5D8E0'), sh: cur ? '0 0 0 4px rgba(10,49,97,.12)' : 'none' }; }),
+      verifyOff: !otpOk, verifyLink: otpOk && login, verifyNext: otpOk && !login,
+      verifyLabel: login ? 'Se connecter' : 'Vérifier et continuer',
+      toInfo: () => this.setState({ step: 'info' }),
+      first: s.first, last: s.last, post: s.post,
+      setFirst: set('first'), setLast: set('last'), setPost: set('post'),
+      day: s.day, month: s.month, year: s.year, commune: s.commune,
+      setDay: set('day'), setMonth: set('month'), setYear: set('year'), setCommune: set('commune'),
+      days: Array.from({ length: 31 }, (_, i) => String(i + 1)),
+      months: months.map((n, i) => ({ v: String(i + 1), n })),
+      years: Array.from({ length: 81 }, (_, i) => String(2022 - i)),
+      kin: ['Bandalungwa','Barumbu','Bumbu','Gombe','Kalamu','Kasa-Vubu','Kimbanseke','Kinshasa','Kintambo','Kisenso','Lemba','Limete','Lingwala','Makala','Maluku','Masina','Matete','Mont-Ngafula','Ndjili','Ngaba','Ngaliema','Ngiri-Ngiri','Nsele','Selembao'],
+      lub: ['Annexe','Kamalondo','Kampemba','Katuba','Kenya','Lubumbashi','Rwashi'],
+      infoOff: !infoOk, infoOk,
+      showSwitch: s.step === 'id',
+      switchText: login ? 'Pas encore de compte ?' : 'Vous avez déjà un compte ?',
+      switchCta: login ? 'Créer un compte' : 'Se connecter',
+      switchMode: () => this.setState({ mode: login ? 'signup' : 'login', ...reset })
+    };
+  }
+}
+</script>
+</body>
+</html>
