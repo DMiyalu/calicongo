@@ -5,7 +5,7 @@ import { cookieName, cookieOptions, sign, verify } from "@/lib/server/signed";
  * Session CALI : cookie httpOnly signé (HMAC). « Rester connecté » la garde
  * 30 jours ; sinon c'est un cookie de session du navigateur (jeton de 12 h).
  * Lu par src/proxy.ts (protection des espaces) et par les composants serveur.
- * Avec la vraie API : remplacer par le jeton émis par le serveur d'authentification.
+ * Avec l'API, `token` porte le jeton d'accès (Bearer) : il ne quitte jamais le serveur.
  */
 export const SESSION_COOKIE = cookieName("cali_session");
 /** Durée avec « Rester connecté sur cet appareil ». */
@@ -14,24 +14,43 @@ export const SESSION_TTL = 60 * 60 * 24 * 30;
 export const SHORT_SESSION_TTL = 60 * 60 * 12;
 
 export interface Session {
-  /** Identifiant canonique (+243… ou e-mail). */
+  /** Identifiant du compte (`user.id` de l'API). */
   sub: string;
   role: Role;
+  /** Jeton d'accès de l'API (absent en maquette). */
+  token?: string | undefined;
 }
 
-export function createSessionToken(session: Session, remember = true): string {
-  return sign({ sub: session.sub, role: session.role }, remember ? SESSION_TTL : SHORT_SESSION_TTL);
+/** Durée du jeton de session : celle de l'API si elle est plus courte. */
+export function sessionTtl(remember: boolean, apiExpiresIn?: number): number {
+  const max = remember ? SESSION_TTL : SHORT_SESSION_TTL;
+  return apiExpiresIn && apiExpiresIn > 0 ? Math.min(max, apiExpiresIn) : max;
+}
+
+export function createSessionToken(
+  session: Session,
+  remember = true,
+  apiExpiresIn?: number,
+): string {
+  return sign(
+    { sub: session.sub, role: session.role, ...(session.token ? { token: session.token } : {}) },
+    sessionTtl(remember, apiExpiresIn),
+  );
 }
 
 export function readSession(token: string | undefined): Session | null {
   const body = verify(token);
   if (!body || typeof body.sub !== "string" || !roles.includes(body.role as Role)) return null;
-  return { sub: body.sub, role: body.role as Role };
+  return {
+    sub: body.sub,
+    role: body.role as Role,
+    token: typeof body.token === "string" ? body.token : undefined,
+  };
 }
 
 /** Options du cookie : persistant (30 jours) ou limité à la session du navigateur. */
-export function sessionCookieOptions(remember = true) {
-  const options = cookieOptions(SESSION_TTL);
+export function sessionCookieOptions(remember = true, apiExpiresIn?: number) {
+  const options = cookieOptions(sessionTtl(true, apiExpiresIn));
   if (remember) return options;
   const { maxAge: _maxAge, ...browserSession } = options;
   return browserSession;

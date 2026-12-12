@@ -16,3 +16,22 @@ export function sessionSecret(): string {
   }
   return DEV_SESSION_SECRET;
 }
+
+/**
+ * URL de base de l'API CALI (ex. `https://api.calicongo.org/v1`), fournie par
+ * l'équipe backend. Absente : l'authentification tourne en maquette.
+ */
+export function apiBaseUrl(): string | undefined {
+  const raw = process.env.API_URL?.trim();
+  if (!raw) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`API_URL invalide : ${raw}`);
+  }
+  if (isProduction && url.protocol !== "https:" && url.hostname !== "localhost") {
+    throw new Error("API_URL doit être en https en production.");
+  }
+  return raw;
+}

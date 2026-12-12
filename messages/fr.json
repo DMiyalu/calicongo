@@ -638,6 +638,8 @@
       "phone": "Numéro invalide pour ce pays.",
       "email": "Cette adresse e-mail n’est pas valide. Exemple : nom@exemple.com",
       "code": "Code incorrect. Vérifiez les 6 chiffres reçus.",
+      "noAccount": "Aucun compte trouvé. Vérifiez la saisie ou créez un compte.",
+      "unavailable": "Service momentanément indisponible. Réessayez dans un instant.",
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
       "invalid": "Vérifiez les informations saisies."
     }

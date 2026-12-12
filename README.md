@@ -51,6 +51,7 @@ Les contrôles sont exécutés par des hooks Git, puis **rejoués en CI** (`.git
 | --------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`      | `https://calicongo.org` | URL absolue : canonical, sitemap, Open Graph, JSON-LD                                                |
 | `NEXT_PUBLIC_ZOLA_PROVIDER` | `scripted`              | `api` pour que Mister Zola interroge `/api/zola`                                                     |
+| `API_URL` (serveur)         | absente (maquette)      | URL de base de l'API CALI. Contrat d'authentification : [docs/api/auth.md](docs/api/auth.md)         |
 | `SESSION_SECRET` (serveur)  | clé de dev fixe         | Clé HMAC des cookies signés, ≥ 32 caractères. **Obligatoire en production** (`openssl rand -hex 32`) |
 
 Aucune clé secrète n'est lue côté client. Pour brancher un vrai modèle sur Mister Zola, ajouter la clé côté serveur et compléter `src/app/api/zola/route.ts`.
@@ -132,17 +133,17 @@ Pas de mot de passe : on se connecte et on s'inscrit **toujours avec un code à 
 
 ### Ce qui est réel, ce qui est factice
 
-| Élément                                                                    | Où                                                  | État                                     |
-| -------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
-| Validation des saisies (client **et** serveur, mêmes schémas Zod)          | `src/lib/schemas/identity.ts`, `signup.ts`          | Réel                                     |
-| Codes : format seulement (6 chiffres), aucun code envoyé ni vérifié        | `src/lib/actions/auth.ts`                           | **Maquette** (en attente de l'API)       |
-| Session : cookie httpOnly signé HMAC, 7 jours, `__Host-` en production     | `src/lib/session.ts`, `src/lib/server/signed.ts`    | Réel                                     |
-| Retour après connexion limité à l'espace du rôle ou à `/inscription/cours` | `src/lib/safe-next.ts`                              | Réel                                     |
-| Comptes                                                                    | `src/lib/server/accounts.ts`                        | **Factice**, en mémoire                  |
-| Données de l'espace apprenant                                              | `src/lib/mock-api.ts` (TanStack Query)              | **Factice**                              |
-| Paiement                                                                   | `src/components/inscription/RegistrationWizard.tsx` | **Factice** (référence de démonstration) |
+| Élément                                                                        | Où                                                  | État                                     |
+| ------------------------------------------------------------------------------ | --------------------------------------------------- | ---------------------------------------- |
+| Validation des saisies (client **et** serveur, mêmes schémas Zod)              | `src/lib/schemas/identity.ts`, `signup.ts`          | Réel                                     |
+| Envoi et vérification du code, création du compte (contrat `docs/api/auth.md`) | `src/lib/server/auth-api.ts`                        | Réel si `API_URL`, sinon **maquette**    |
+| Session : cookie httpOnly signé HMAC, 7 jours, `__Host-` en production         | `src/lib/session.ts`, `src/lib/server/signed.ts`    | Réel                                     |
+| Retour après connexion limité à l'espace du rôle ou à `/inscription/cours`     | `src/lib/safe-next.ts`                              | Réel                                     |
+| Comptes de la maquette                                                         | `src/lib/server/accounts.ts`                        | **Factice**, en mémoire                  |
+| Données de l'espace apprenant                                                  | `src/lib/mock-api.ts` (TanStack Query)              | **Factice**                              |
+| Paiement                                                                       | `src/components/inscription/RegistrationWizard.tsx` | **Factice** (référence de démonstration) |
 
-Aucune limite de tentatives : l'API fera ses propres contrôles. Les server actions (`src/lib/actions/auth.ts`) n'acceptent que POST et vérifient l'origine (CSRF).
+Aucune limite de tentatives côté site. Les jetons de l'API restent dans des cookies httpOnly signés, jamais dans le navigateur. Les server actions (`src/lib/actions/auth.ts`) n'acceptent que POST et vérifient l'origine (CSRF).
 
 ### Tester en local
 
@@ -150,13 +151,13 @@ Aucune limite de tentatives : l'API fera ses propres contrôles. Les server acti
 2. `pnpm dev` (ou `pnpm build && pnpm start`), puis ouvrir `/fr/connexion` ou `/fr/creer-un-compte`.
 3. Saisir un numéro valide (ex. `81 234 5678` avec +243) ou un e-mail, puis **n'importe quel code de 6 chiffres**.
 
-Un identifiant sans compte entre comme apprenant de démonstration. Les comptes sont perdus au redémarrage du serveur.
+Sans `API_URL` (maquette), un identifiant sans compte entre comme apprenant de démonstration et les comptes sont perdus au redémarrage du serveur.
 
 ### Avant la production
 
 - Définir `SESSION_SECRET` (sinon toute connexion échoue).
-- Brancher l'API aux endroits marqués « À brancher » dans `src/lib/actions/auth.ts` (envoi et vérification du code) et `src/lib/server/accounts.ts` (« aucun compte avec ce numéro »).
-- Remplacer `accounts.ts` et `mock-api.ts` par l'API.
+- Définir `API_URL` (URL de base donnée par l'équipe backend, en https) : connexion et création de compte passent alors par l'API.
+- Remplacer `mock-api.ts` (Espace Étudiant) par l'API.
 
 L'inscription à un cours garde les **choix** (programme, campus, vacation, moyen de paiement) dans `localStorage` à chaque étape, jamais le numéro de paiement. La création de compte ne garde rien dans le navigateur.
 

@@ -1,21 +1,20 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { profileDefaults } from "@/lib/schemas/signup";
-import { accountForLogin, createAccount, findAccount } from "./accounts";
+import { createAccount, findAccount } from "./accounts";
 
-describe("comptes (factices)", () => {
-  it("crée puis retrouve un compte", () => {
-    const account = createAccount("+243899999991", "formateur", profileDefaults);
+const profile = {
+  firstName: "Grâce",
+  lastName: "Mbuyi",
+  postName: null,
+  birthDate: "2001-05-14",
+  commune: "Gombe",
+};
+
+describe("comptes (maquette)", () => {
+  it("crée puis retrouve un compte ; un formateur est en attente de validation", () => {
+    const account = createAccount("+243899999991", "formateur", profile);
     expect(findAccount("+243899999991")).toBe(account);
-    expect(accountForLogin("+243899999991")).toMatchObject({ role: "formateur" });
     expect(account.status).toBe("en_attente");
-    expect(createAccount("+243899999993", "apprenant", profileDefaults).status).toBe("actif");
-  });
-
-  it("un inconnu entre comme apprenant de démonstration", () => {
-    expect(accountForLogin("+243899999992")).toEqual({
-      identifier: "+243899999992",
-      role: "apprenant",
-    });
+    expect(createAccount("+243899999993", "apprenant", profile).status).toBe("actif");
   });
 });

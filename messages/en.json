@@ -634,6 +634,8 @@
       "phone": "Invalid number for this country.",
       "email": "This email address is not valid. Example: name@example.com",
       "code": "Wrong code. Check the 6 digits you received.",
+      "noAccount": "No account found. Check what you entered or create an account.",
+      "unavailable": "Service temporarily unavailable. Please try again in a moment.",
       "expired": "This code has expired. Request a new one.",
       "invalid": "Please check the information entered."
     }

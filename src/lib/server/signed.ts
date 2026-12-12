@@ -22,7 +22,7 @@ export function sign(payload: Record<string, unknown>, ttlSeconds: number): stri
 
 /** Données du jeton si la signature est bonne et qu'il n'a pas expiré, sinon `null`. */
 export function verify(token: string | undefined): Record<string, unknown> | null {
-  if (!token || token.length > 2048) return null;
+  if (!token || token.length > 4096) return null;
   const [data, signature, extra] = token.split(".");
   if (!data || !signature || extra !== undefined) return null;
   const expected = mac(data);

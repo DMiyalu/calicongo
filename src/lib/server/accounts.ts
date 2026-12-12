@@ -1,9 +1,8 @@
 import type { Role } from "@/lib/roles";
-import type { ProfileValues } from "@/lib/schemas/signup";
 
 /**
- * Comptes FACTICES en mémoire (perdus au redémarrage du serveur).
- * À remplacer par l'API des comptes.
+ * Comptes FACTICES en mémoire (perdus au redémarrage du serveur), utilisés
+ * seulement par la maquette de src/lib/server/auth-api.ts quand `API_URL` est absent.
  */
 /**
  * Un formateur doit être validé par le CALI avant d'accéder à son espace
@@ -12,11 +11,21 @@ import type { ProfileValues } from "@/lib/schemas/signup";
  */
 export type AccountStatus = "actif" | "en_attente";
 
+/** Profil saisi à l'étape 2 de la création de compte (même forme que POST /auth/register). */
+export interface AccountProfile {
+  firstName: string;
+  lastName: string;
+  postName: string | null;
+  /** AAAA-MM-JJ */
+  birthDate: string;
+  commune: string;
+}
+
 export interface Account {
   identifier: string;
   role: Role;
   status: AccountStatus;
-  profile: ProfileValues;
+  profile: AccountProfile;
   createdAt: number;
 }
 
@@ -27,16 +36,7 @@ export function findAccount(identifier: string): Account | undefined {
   return accounts.get(identifier);
 }
 
-/**
- * Compte utilisé à la connexion. MODE MAQUETTE : un identifiant inconnu entre
- * comme apprenant de démonstration. À brancher : l'API répondra « aucun compte
- * avec ce numéro » et l'interface proposera de créer un compte.
- */
-export function accountForLogin(identifier: string): Pick<Account, "identifier" | "role"> {
-  return findAccount(identifier) ?? { identifier, role: "apprenant" };
-}
-
-export function createAccount(identifier: string, role: Role, profile: ProfileValues): Account {
+export function createAccount(identifier: string, role: Role, profile: AccountProfile): Account {
   const status: AccountStatus = role === "formateur" ? "en_attente" : "actif";
   const account = { identifier, role, status, profile, createdAt: Date.now() };
   accounts.set(identifier, account);

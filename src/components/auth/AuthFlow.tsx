@@ -79,7 +79,7 @@ export function AuthFlow({ mode }: { mode: AuthMode }) {
   };
 
   const send = () =>
-    requestCode(mode, identity, isSignup ? (profile ?? undefined) : undefined, remember);
+    requestCode(mode, identity, isSignup ? (profile ?? undefined) : undefined, remember, locale);
 
   const submitIdentity = () => {
     setSendResult(null);
