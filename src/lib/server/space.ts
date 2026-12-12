@@ -6,6 +6,8 @@ import type { SpaceRole } from "@/lib/roles";
 import { ApiError, authApi, type Me } from "@/lib/server/auth-api";
 import { readSession, SESSION_COOKIE, type Session } from "@/lib/session";
 import { spaceRedirect } from "@/lib/space-guard";
+import { totalUnread } from "@/lib/chats";
+import { listChannels } from "@/server/learner/chats";
 import { getLearnerHome } from "@/server/learner/home";
 
 /**
@@ -82,8 +84,8 @@ export async function getUnreadNotifications(role: SpaceRole): Promise<number> {
   return (await getLearnerHome()).unreadNotifications;
 }
 
-/** Messages de chat non lus (badge). 0 tant que le module Chats n'existe pas. */
-export function getUnreadChats(session: Session): number {
-  void session;
-  return 0;
+/** Messages de chat non lus (badge) : somme des non-lus des canaux. Apprenant seulement. */
+export async function getUnreadChats(session: Session): Promise<number> {
+  if (session.role !== "apprenant") return 0;
+  return totalUnread(await listChannels());
 }

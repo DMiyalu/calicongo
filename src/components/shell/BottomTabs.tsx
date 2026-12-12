@@ -3,8 +3,9 @@
 import { activeItem, itemPath } from "@/config/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { NavBadge } from "./NavBadge";
 import { NavIcon } from "./NavIcon";
-import { badgeText, focusRing, type ShellData } from "./types";
+import { focusRing, type ShellData } from "./types";
 
 /** Barre d'onglets blanche pleine largeur (mobile). Lit la même configuration que la sidebar. */
 export function BottomTabs({ data }: { data: ShellData }) {
@@ -27,7 +28,6 @@ export function BottomTabs({ data }: { data: ShellData }) {
         const active = activeKey === item.key;
         const label = labels[item.key];
         const badge = badges[item.key];
-        const shown = badge ? badgeText(badge.count) : null;
         return (
           <Link
             key={item.key}
@@ -48,12 +48,11 @@ export function BottomTabs({ data }: { data: ShellData }) {
             />
             <NavIcon name={item.icon} size={22} />
             <span className="max-w-full truncate">{label?.short ?? item.key}</span>
-            {badge && shown ? (
-              <span className="absolute top-1.5 left-1/2 ml-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[10px] font-bold text-navy">
-                <span aria-hidden="true">{shown}</span>
-                <span className="sr-only">{badge.label}</span>
-              </span>
-            ) : null}
+            <NavBadge
+              itemKey={item.key}
+              badge={badge}
+              className="absolute top-1.5 left-1/2 ml-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[10px] font-bold text-navy"
+            />
           </Link>
         );
       })}

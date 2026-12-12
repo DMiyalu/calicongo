@@ -50,7 +50,7 @@ export async function AppShell({
     const label = t(item.labelKey);
     labels[item.key] = { label, short: item.shortLabelKey ? t(item.shortLabelKey) : label };
     if (item.badge === "unreadChats") {
-      const count = getUnreadChats(session);
+      const count = await getUnreadChats(session);
       badges[item.key] = { count, label: t("unread", { count }) };
     }
   }

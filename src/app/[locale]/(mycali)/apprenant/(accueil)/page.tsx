@@ -53,7 +53,7 @@ export default async function LearnerHomePage() {
       ? {
           kind: "chat",
           id: item.id,
-          href: `/apprenant/chats/${encodeURIComponent(item.channelId)}?m=${encodeURIComponent(item.id)}`,
+          href: `/apprenant/chats/${encodeURIComponent(item.channelId)}#m-${encodeURIComponent(item.id)}`,
           author: item.author.name,
           initials: item.author.initials,
           admin: item.author.role === "admin",

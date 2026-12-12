@@ -43,7 +43,7 @@ export interface ChatFeedItem {
   kind: "chat";
   id: string;
   channelId: string;
-  /** « #général », « #classe-3b ». */
+  /** « #général », « #classic-level-3-boston ». */
   channelName: string;
   author: { name: string; initials: string; role: "admin" | "formateur" | "apprenant" };
   text: string;

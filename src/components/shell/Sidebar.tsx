@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils";
 import { LogoutButton } from "./LogoutButton";
 import { NavIcon } from "./NavIcon";
 import { ProfileCard } from "./ProfileCard";
+import { NavBadge } from "./NavBadge";
 import { ActiveBar, sideItem } from "./SideItem";
 import { SidebarToggle } from "./SidebarToggle";
 import type { SideState } from "./sidebar-state";
-import { badgeText, focusRing, type ShellData } from "./types";
+import { focusRing, type ShellData } from "./types";
 
 const WIDE = "(min-width: 80rem)";
 
@@ -52,7 +53,6 @@ export function Sidebar({ data }: { data: ShellData }) {
     const active = current?.key === item.key;
     const label = labels[item.key]?.label ?? item.key;
     const badge = badges[item.key];
-    const shown = badge ? badgeText(badge.count) : null;
     return (
       <li key={item.key}>
         <Link
@@ -68,12 +68,11 @@ export function Sidebar({ data }: { data: ShellData }) {
           <ActiveBar active={active} />
           <NavIcon name={item.icon} className="flex-none" />
           <span className="flex-1 truncate side-closed:sr-only">{label}</span>
-          {badge && shown ? (
-            <span className="ml-auto inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[11px] font-bold text-navy side-closed:absolute side-closed:top-0.5 side-closed:right-0.5 side-closed:ml-0">
-              <span aria-hidden="true">{shown}</span>
-              <span className="sr-only">{badge.label}</span>
-            </span>
-          ) : null}
+          <NavBadge
+            itemKey={item.key}
+            badge={badge}
+            className="ml-auto inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[11px] font-bold text-navy side-closed:absolute side-closed:top-0.5 side-closed:right-0.5 side-closed:ml-0"
+          />
         </Link>
       </li>
     );

@@ -91,9 +91,19 @@ describe("données de la coque", () => {
     expect(await getUnreadNotifications("formateur")).toBe(0);
   });
 
-  it("apprenant sans programme et aucun message non lu tant que le module Chats manque", async () => {
+  it("apprenant sans programme", async () => {
     vi.stubEnv("LEARNER_HOME_DEMO", "sans_programme");
     expect(await getLearnerState()).toEqual({ status: "sans_programme" });
-    expect(getUnreadChats({ sub: "x", role: "apprenant" })).toBe(0);
+  });
+
+  it("non-lus des Chats : somme des canaux de l'apprenant connecté, 0 sinon", async () => {
+    const { resetDemoChats } = await import("@/server/learner/chats.mock");
+    resetDemoChats();
+    cookieValue.current = undefined;
+    expect(await getUnreadChats({ sub: "x", role: "apprenant" })).toBe(0);
+    expect(await getUnreadChats({ sub: "x", role: "formateur" })).toBe(0);
+    cookieValue.current = createSessionToken({ sub: "x", role: "apprenant" });
+    // Démo : 1 non-lu dans #général, 2 dans #classic-level-3-boston.
+    expect(await getUnreadChats({ sub: "x", role: "apprenant" })).toBe(3);
   });
 });

@@ -116,6 +116,22 @@
   --color-attendance-upcoming: #e1e4ec; /* séance à venir */
   --color-attendance-upcoming-ink: #8a90a0;
   --color-week-current: #0a3161; /* semaine en cours (texte blanc) */
+  /* Chats (module 05, PROMPT.md §2). */
+  --color-unread-badge: #b2975e; /* compteur de non-lus (texte navy) */
+  --color-unread-badge-ink: #0d132d;
+  --color-new-messages-line: #b2975e; /* ligne « Nouveaux messages » */
+  --color-new-messages-ink: #7a5f2a;
+  --color-system-message: #f4eedf; /* notification du système dans le fil */
+  --color-system-message-ink: #7a5f2a;
+  --color-role-trainer: #e3e9f3; /* badge « Formateur » */
+  --color-role-trainer-ink: #0a3161;
+  --color-role-admin: #0d132d; /* badge « Administration » (texte blanc) */
+  --color-role-me: #f4eedf; /* badge « Vous » */
+  --color-role-me-ink: #7a5f2a;
+  --color-reaction-mine: #0a3161; /* bordure de ma réaction */
+  --color-reaction-mine-bg: #eef2f8;
+  --color-tag-suspended: #fdf1e1; /* repère « Suspendu » */
+  --color-tag-suspended-ink: #9a5b00;
 
   /* --- Typographie --- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
