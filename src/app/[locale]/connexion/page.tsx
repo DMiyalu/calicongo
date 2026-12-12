@@ -27,16 +27,16 @@ export default async function LoginPage() {
   return (
     <div className="flex min-h-svh flex-wrap bg-cream text-ink-soft">
       <section className="flex flex-[1_1_420px] flex-col justify-between gap-10 bg-navy p-8 text-white md:p-12">
-        <Link href="/" className="self-start rounded-lg bg-white px-3.5 py-2.5">
+        <Link href="/" className="flex self-start" aria-label={tc("logoHomeAlt")}>
           <Image
-            src="/images/brand/logo-cali-horizontal.png"
-            alt={tc("logoHomeAlt")}
+            src="/images/brand/logo-cali-blanc.png"
+            alt={tc("logoAlt")}
             width={552}
             height={66}
             preload
             loading="eager"
-            sizes="270px"
-            className="h-8 w-auto"
+            sizes="300px"
+            className="h-7 w-auto md:h-9"
           />
         </Link>
         <div className="max-w-[460px]">

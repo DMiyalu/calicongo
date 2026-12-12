@@ -213,21 +213,6 @@ export function LoginForm() {
         </TabsContent>
       </Tabs>
 
-      <div className="my-6 flex items-center gap-3 text-caption text-muted">
-        <span className="h-px flex-1 bg-stone-line" />
-        {t("or")}
-        <span className="h-px flex-1 bg-stone-line" />
-      </div>
-      <button
-        type="button"
-        aria-disabled
-        title={t("googleSoon")}
-        className="w-full cursor-not-allowed rounded-lg border-[1.5px] border-stone bg-white p-3.5 font-semibold text-ink-soft"
-      >
-        {t("google")}{" "}
-        <span className="text-caption font-normal text-muted">· {t("googleSoon")}</span>
-      </button>
-
       {serverError === "notRegistered" && (
         <div
           role="alert"
