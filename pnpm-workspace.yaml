@@ -1,0 +1,8 @@
+# Réglages pnpm du projet (dépôt simple, pas de monorepo).
+# minimumReleaseAge (délai de 7 jours) à réactiver quand les versions verrouillées
+# auront toutes plus de 7 jours (décision du 2026-12-12).
+
+# Scripts d'installation : aucun n'est autorisé par défaut.
+ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@swc/core"
