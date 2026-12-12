@@ -2,9 +2,10 @@ import type { Locale } from "@/i18n/routing";
 import { signOut } from "@/lib/actions/auth";
 import { cn } from "@/lib/utils";
 import { NavIcon } from "./NavIcon";
+import { sideItem } from "./SideItem";
 import { focusRing } from "./types";
 
-/** « Se déconnecter » : invalide la session puis redirige vers la connexion. */
+/** « Se déconnecter », sur sa propre ligne : invalide la session puis redirige vers la connexion. */
 export function LogoutButton({
   locale,
   label,
@@ -19,12 +20,9 @@ export function LogoutButton({
       <button
         type="submit"
         title={open ? undefined : label}
-        className={cn(
-          "flex h-12 w-full items-center gap-3 rounded-tile bg-shell-danger-bg px-3.5 text-[15px] font-semibold text-shell-danger transition-colors duration-250 hover:bg-shell-danger-hover side-closed:justify-center",
-          focusRing,
-        )}
+        className={cn(sideItem, "text-shell-danger", focusRing)}
       >
-        <NavIcon name="logout" size={20} strokeWidth={1.8} className="flex-none" />
+        <NavIcon name="logout" className="flex-none" />
         <span className="side-closed:sr-only">{label}</span>
       </button>
     </form>

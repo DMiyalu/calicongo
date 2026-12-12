@@ -506,7 +506,12 @@
       "Inter. +",
       "Avancé · diplôme",
       "Avancé +"
-    ]
+    ],
+    "homeError": {
+      "title": "L’accueil n’a pas pu être chargé.",
+      "text": "Vérifiez votre connexion, puis réessayez.",
+      "retry": "Réessayer"
+    }
   },
   "notFound": {
     "title": "Page introuvable",
@@ -718,10 +723,85 @@
     },
     "unread": "{count, plural, one {# message non lu} other {# messages non lus}}",
     "profileFallback": "Mon profil",
-    "publicSite": "Retour au site du CALI"
+    "publicSite": "Retour au site du CALI",
+    "notifications": "Notifications",
+    "help": "Aide",
+    "unreadNotifications": "{count, plural, =0 {aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
+    "soon": "Module à venir."
   },
   "learner": {
     "noProgram": "Aucun programme",
-    "programLevel": "{program} · Level {level}"
+    "programLevel": "{program} · {level}"
+  },
+  "home": {
+    "subtitle": {
+      "new": "Choisissez un programme et inscrivez-vous à la prochaine session",
+      "enrolled": "{date} · {count, plural, =0 {aucun programme en cours} one {# programme en cours} other {# programmes en cours}}"
+    },
+    "next": {
+      "title": "Ma prochaine séance",
+      "none": "Aucune séance prévue",
+      "noneText": "Vous n’avez pas de séance à venir.",
+      "seePrograms": "Voir nos programmes"
+    },
+    "programs": {
+      "mine": "Mes programmes",
+      "offer": "Nos programmes"
+    },
+    "col": {
+      "program": "Programme",
+      "level": "Level",
+      "class": "Classe",
+      "campus": "Campus",
+      "city": "Ville",
+      "period": "Période",
+      "learners": "Apprenants",
+      "status": "Statut",
+      "room": "Salle"
+    },
+    "classLevel": "{classCode} · {level}",
+    "online": "En ligne (Zoom)",
+    "onlineVia": "En ligne via Zoom",
+    "testCenter": "Centre de test : {place}",
+    "openEnrollment": "Ouvrir {program}, {level}",
+    "photoAlt": "Photo du programme {program}",
+    "feed": {
+      "title": "Annonces",
+      "all": "Tout voir dans Chats",
+      "allShort": "Tout voir",
+      "notification": "Notification",
+      "unread": "non lu",
+      "unreadCount": "{count, plural, one {# annonce non lue} other {# annonces non lues}}"
+    },
+    "cta": {
+      "enroll": "S’inscrire",
+      "details": "Voir le programme"
+    },
+    "session": {
+      "current": "Session en cours",
+      "next": "Prochaine session"
+    },
+    "test": {
+      "next": "Prochain test",
+      "following": "Test suivant"
+    },
+    "fee": {
+      "perLevel": "Par niveau",
+      "perSession": "Par session",
+      "perTest": "Par test",
+      "levelTest": "Test de niveau",
+      "amount": "{amount} $"
+    },
+    "enrollPage": {
+      "title": "Inscription"
+    }
+  },
+  "status": {
+    "active": "En cours",
+    "paused": "Suspendu",
+    "done": "Achevé",
+    "open": "Ouvertes",
+    "closed": "Fermées",
+    "full": "complet"
   }
 }

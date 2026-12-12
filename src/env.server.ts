@@ -35,3 +35,14 @@ export function apiBaseUrl(): string | undefined {
   }
   return raw;
 }
+
+export type LearnerHomeDemo = "inscrit" | "sans_programme";
+
+/**
+ * Cas affiché par l'adaptateur de démonstration de l'accueil Apprenant
+ * (src/server/learner/home.mock.ts) : `inscrit` (par défaut) ou `sans_programme`.
+ * Sans effet une fois l'accueil branché sur l'API.
+ */
+export function learnerHomeDemo(): LearnerHomeDemo {
+  return process.env.LEARNER_HOME_DEMO?.trim() === "sans_programme" ? "sans_programme" : "inscrit";
+}

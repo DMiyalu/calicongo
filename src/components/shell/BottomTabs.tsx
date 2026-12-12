@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { NavIcon } from "./NavIcon";
 import { badgeText, focusRing, type ShellData } from "./types";
 
-/** Barre d'onglets flottante (mobile). Lit la même configuration que la sidebar. */
+/** Barre d'onglets blanche pleine largeur (mobile). Lit la même configuration que la sidebar. */
 export function BottomTabs({ data }: { data: ShellData }) {
   const { nav, labels, badges, text } = data;
   const pathname = usePathname();
@@ -21,7 +21,7 @@ export function BottomTabs({ data }: { data: ShellData }) {
   return (
     <nav
       aria-label={text.space}
-      className="fixed inset-x-3 bottom-[calc(14px+env(safe-area-inset-bottom))] z-40 flex rounded-tabbar border border-shell-line bg-surface px-1.5 pb-1 shadow-tabbar lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-shell-line bg-app-bg pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       {tabs.map((item) => {
         const active = activeKey === item.key;
@@ -34,7 +34,7 @@ export function BottomTabs({ data }: { data: ShellData }) {
             href={itemPath(nav, item)}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group/tb relative flex h-15.5 min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-1 rounded-[18px] text-[11px]",
+              "relative flex h-15 min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-1 text-[11px]",
               active ? "font-bold text-navy" : "font-medium text-shell-muted",
               focusRing,
             )}
@@ -42,16 +42,14 @@ export function BottomTabs({ data }: { data: ShellData }) {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute top-0 h-1 w-7 rounded-b-[4px] bg-gold transition-opacity duration-300",
+                "absolute top-0 h-0.75 w-6.5 rounded-b-[3px] bg-gold transition-opacity duration-200",
                 active ? "opacity-100" : "opacity-0",
               )}
             />
-            <span className="inline-flex transition-transform duration-300 ease-cali group-active/tb:scale-92">
-              <NavIcon name={item.icon} size={24} />
-            </span>
+            <NavIcon name={item.icon} size={22} />
             <span className="max-w-full truncate">{label?.short ?? item.key}</span>
             {badge && shown ? (
-              <span className="absolute top-1.5 left-1/2 ml-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[11px] font-extrabold text-navy">
+              <span className="absolute top-1.5 left-1/2 ml-1.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1.25 text-[10px] font-bold text-navy">
                 <span aria-hidden="true">{shown}</span>
                 <span className="sr-only">{badge.label}</span>
               </span>

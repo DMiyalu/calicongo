@@ -18,7 +18,8 @@ vi.mock("next/navigation", () => ({
 const { findAccount } = await import("./accounts");
 const { mockAuthApi } = await import("./auth-api");
 const { createSessionToken } = await import("@/lib/session");
-const { getLearnerState, getShellUser, getUnreadChats, requireSpace } = await import("./space");
+const { getLearnerState, getShellUser, getUnreadChats, getUnreadNotifications, requireSpace } =
+  await import("./space");
 
 describe("requireSpace", () => {
   beforeEach(() => {
@@ -79,9 +80,20 @@ describe("données de la coque", () => {
     ).toEqual({ name: null, initials: null });
   });
 
-  it("apprenant sans programme et aucun message non lu tant que les modules manquent", () => {
-    const session = { sub: "x", role: "apprenant" } as const;
-    expect(getLearnerState(session)).toEqual({ status: "sans_programme" });
-    expect(getUnreadChats(session)).toBe(0);
+  it("état de l'apprenant et cloche lus dans l'accueil (démonstration « inscrit »)", async () => {
+    vi.stubEnv("LEARNER_HOME_DEMO", "inscrit");
+    expect(await getLearnerState()).toEqual({
+      status: "inscrit",
+      program: "Classic",
+      level: "Level 3",
+    });
+    expect(await getUnreadNotifications("apprenant")).toBe(1);
+    expect(await getUnreadNotifications("formateur")).toBe(0);
+  });
+
+  it("apprenant sans programme et aucun message non lu tant que le module Chats manque", async () => {
+    vi.stubEnv("LEARNER_HOME_DEMO", "sans_programme");
+    expect(await getLearnerState()).toEqual({ status: "sans_programme" });
+    expect(getUnreadChats({ sub: "x", role: "apprenant" })).toBe(0);
   });
 });

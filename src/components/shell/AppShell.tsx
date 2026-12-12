@@ -3,17 +3,18 @@ import { getTranslations } from "next-intl/server";
 import { NAVIGATION } from "@/config/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SpaceRole } from "@/lib/roles";
-import { getShellUser, getUnreadChats } from "@/lib/server/space";
+import { getShellUser, getUnreadChats, getUnreadNotifications } from "@/lib/server/space";
 import type { Session } from "@/lib/session";
+import { AppHeader } from "./AppHeader";
 import { BottomTabs } from "./BottomTabs";
-import { MobileTopBar } from "./MobileTopBar";
 import { Sidebar } from "./Sidebar";
 import { parseSide, SIDEBAR_COOKIE } from "./sidebar-state";
 import type { ShellData } from "./types";
 
 /**
- * Coque COMMUNE des espaces connectés (tous les profils) : sidebar repliable sur
- * ordinateur, barre du haut + barre d'onglets sur mobile. Le profil n'intervient que
+ * Coque COMMUNE des espaces connectés (tous les profils), style monday : fond blanc,
+ * sidebar repliable séparée du contenu par une ligne verticale, header à droite de la
+ * ligne (titre, sous-titre, notifications, aide) ; barre du haut et onglets sur mobile. Le profil n'intervient que
  * via sa configuration (src/config/navigation.ts) : aucun profil n'est cité ici.
  * À rendre dans un <Suspense> (cookies de session et de préférence).
  */
@@ -22,6 +23,7 @@ export async function AppShell({
   locale,
   session,
   subtitle,
+  heading,
   children,
 }: {
   role: SpaceRole;
@@ -29,13 +31,18 @@ export async function AppShell({
   session: Session;
   /** Sous-titre de la carte profil, fourni par le profil. */
   subtitle: string;
+  /** Slot `@heading` de l'espace : sous-titre (ou titre hors navigation) fourni par la page. */
+  heading: React.ReactNode;
   children: React.ReactNode;
 }) {
   const nav = NAVIGATION[role];
   const t = await getTranslations("shell");
   const tc = await getTranslations("common");
   const side = parseSide((await cookies()).get(SIDEBAR_COOKIE)?.value);
-  const user = await getShellUser(session, locale);
+  const [user, unreadNotifications] = await Promise.all([
+    getShellUser(session, locale),
+    getUnreadNotifications(role),
+  ]);
 
   const labels: ShellData["labels"] = {};
   const badges: ShellData["badges"] = {};
@@ -54,9 +61,12 @@ export async function AppShell({
     side,
     labels,
     badges,
+    notifications: {
+      count: unreadNotifications,
+      label: t("unreadNotifications", { count: unreadNotifications }),
+    },
     user: { name: user.name ?? t("profileFallback"), initials: user.initials, subtitle },
     text: {
-      brand: t("brand"),
       space: t(nav.spaceLabelKey),
       sealAlt: tc("sealAlt"),
       publicSite: t("publicSite"),
@@ -64,23 +74,23 @@ export async function AppShell({
       logout: t("logout"),
       collapse: t("collapse"),
       expand: t("expand"),
+      notifications: t("notifications"),
+      help: t("help"),
     },
   };
 
   return (
-    <div className="min-h-dvh bg-app-bg font-sans text-navy lg:flex lg:items-start lg:gap-4 lg:p-4">
+    <div className="min-h-dvh bg-app-bg font-sans text-shell-ink lg:flex">
       <Sidebar data={data} />
-      <MobileTopBar
-        brand={data.text.brand}
-        sealAlt={data.text.sealAlt}
-        homeLabel={data.text.publicSite}
-      />
-      <main
-        id="contenu"
-        className="min-w-0 flex-1 px-4 pt-2 pb-[calc(100px+env(safe-area-inset-bottom))] lg:px-6 lg:pt-6 lg:pb-12"
-      >
-        <div className="mx-auto w-full max-w-295">{children}</div>
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <AppHeader data={data} heading={heading} />
+        <main
+          id="contenu"
+          className="min-w-0 flex-1 px-4 pt-4 pb-[calc(84px+env(safe-area-inset-bottom))] lg:px-9 lg:pt-7 lg:pb-12"
+        >
+          <div className="mx-auto w-full max-w-295">{children}</div>
+        </main>
+      </div>
       <BottomTabs data={data} />
     </div>
   );

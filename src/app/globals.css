@@ -85,23 +85,30 @@
   --color-whatsapp: #1a7a43; /* contraste AA avec le texte blanc */
   --color-error: #b42318; /* erreurs des champs (connexion, création de compte) */
 
-  /* --- Espaces connectés : layout et navigation (module 02) ---
-     `line`, `muted` et `danger` existent déjà avec d’autres valeurs : préfixe `shell-`. */
-  --color-app-bg: #f2f3f6; /* fond de toute l’application connectée */
-  --color-surface: #ffffff; /* sidebar, barre d’onglets, cartes */
-  --color-gold-tint: #f8f6f1; /* fond de l’élément actif */
-  --color-ink-2: #5a6170; /* icône et libellé de menu inactifs */
-  --color-label: #8a90a0; /* titre de groupe « Mon dossier » */
-  --color-avatar-bg: #e8eef6;
-  --color-shell-line: #e6e8ee; /* bordure de la sidebar et de la barre d’onglets */
-  --color-shell-divider: #eef0f4; /* filets internes de la sidebar */
-  --color-shell-card-line: #eceef2; /* bordure de la carte profil */
-  --color-shell-card-line-hover: #d5d8e0;
-  --color-shell-hover: #f6f7f9; /* survol d’un élément de menu */
-  --color-shell-muted: #6b7285; /* sous-titres, onglet inactif */
-  --color-shell-danger: #b42318;
-  --color-shell-danger-bg: #fdf2f1;
-  --color-shell-danger-hover: #fbe4e2;
+  /* --- Espaces connectés : socle style monday (module 03, remplace le module 02) ---
+     `line`, `ink`, `muted` et `danger` existent déjà pour le site public : préfixe `shell-`. */
+  --color-app-bg: #ffffff; /* un seul fond blanc partout, sidebar comprise */
+  --color-surface: #ffffff;
+  --color-shell-line: #e1e4ec; /* ligne verticale, bordures des cartes et des tableaux */
+  --color-shell-ink: #323848; /* texte courant */
+  --color-shell-muted: #676e80; /* textes secondaires, en-têtes de colonnes */
+  --color-shell-body: #4b5263; /* descriptions des cartes */
+  --color-shell-danger: #b42318; /* « Se déconnecter » */
+  --color-gold-text: #7a5f2a; /* texte or */
+  --color-gold-tint: #f4eedf; /* fond des notifications */
+  --color-nav-active: #edeff5; /* élément de menu actif */
+  --color-nav-hover: #f3f4f8; /* élément de menu survolé, boutons d’icône */
+  --color-row-hover: #f8f9fc; /* ligne de tableau, élément du fil survolés */
+  --color-toggle-line: #d5d9e3; /* bordure de la flèche de repli */
+  --color-button-line: #c9ceda; /* bouton contour */
+  --color-avatar-bg: #e3e9f3;
+  --color-header-line: rgb(103 110 128 / 0.12); /* trait doux sous le header (3 px) */
+  --color-status-active: #00a86b; /* « En cours », « Ouvertes » (texte blanc) */
+  --color-status-paused: #f2a33a; /* « Suspendu » (texte blanc) */
+  --color-status-done: #c3c6d4; /* « Achevé » */
+  --color-status-done-ink: #323338;
+  --color-status-closed: #e1e4ec; /* « Fermées » */
+  --color-skeleton: #eef0f4;
 
   /* --- Typographie --- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -156,9 +163,7 @@
   --shadow-segment: 0 1px 3px rgb(13 19 45 / 0.14);
   --shadow-menu: 0 18px 40px rgb(13 19 45 / 0.16);
   --shadow-flag: 0 0 0 1px rgb(13 19 45 / 0.12);
-  --shadow-sidebar: 0 1px 2px rgb(13 19 45 / 0.04), 0 12px 32px rgb(13 19 45 / 0.05);
-  --shadow-sidebar-toggle: 0 2px 8px rgb(13 19 45 / 0.08);
-  --shadow-tabbar: 0 10px 30px rgb(13 19 45 / 0.1);
+  --shadow-sidebar-toggle: 0 1px 3px rgb(13 19 45 / 0.1); /* flèche de repli */
 
   /* --- Rayons --- */
   --radius-card: 1.5rem; /* 24px */
@@ -166,8 +171,10 @@
   --radius-panel: 1.75rem; /* 28px : bloc d’intro des campus */
   --radius-block: 1.25rem; /* 20px */
   --radius-field: 0.625rem; /* 10px : boutons et champs des pages secondaires */
-  --radius-sidebar: 1.75rem; /* 28px : carte sidebar des espaces connectés */
-  --radius-tabbar: 1.625rem; /* 26px : barre d’onglets mobile */
+  /* Espaces connectés : 8 px cartes et tableaux, 6 px vignettes et menu, 4 px boutons */
+  --radius-shell-card: 0.5rem;
+  --radius-shell-item: 0.375rem;
+  --radius-shell-btn: 0.25rem;
 
   /* --- Mouvement --- */
   --ease-cali: cubic-bezier(0.2, 0.7, 0.2, 1);

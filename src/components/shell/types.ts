@@ -2,6 +2,12 @@ import type { RoleNav } from "@/config/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SideState } from "./sidebar-state";
 
+/** Compteur affiché (badge) et son libellé pour les lecteurs d'écran. */
+export interface Counter {
+  count: number;
+  label: string;
+}
+
 /** Données sérialisables passées par AppShell (serveur) aux composants client. */
 export interface ShellData {
   nav: RoleNav;
@@ -10,10 +16,12 @@ export interface ShellData {
   /** Libellés résolus par rubrique (clé = NavItem.key). */
   labels: Record<string, { label: string; short: string }>;
   /** Badges par rubrique : valeur et libellé lu par les lecteurs d'écran. */
-  badges: Record<string, { count: number; label: string }>;
+  badges: Record<string, Counter>;
+  /** Cloche du header : notifications non lues. */
+  notifications: Counter;
   user: { name: string; initials: string | null; subtitle: string };
   text: {
-    brand: string;
+    /** Nom de l'espace : libellé des navigations pour les lecteurs d'écran. */
     space: string;
     sealAlt: string;
     publicSite: string;
@@ -21,6 +29,8 @@ export interface ShellData {
     logout: string;
     collapse: string;
     expand: string;
+    notifications: string;
+    help: string;
   };
 }
 

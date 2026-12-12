@@ -28,7 +28,8 @@ export function matchSpace(pathname: string): SpaceMatch | null {
  * Redirection à appliquer pour un chemin d'espace, ou null si l'accès est permis :
  * - sans session : connexion, avec `next` pour revenir à la page demandée ;
  * - espace d'un autre profil : base de son propre espace ;
- * - rubrique absente de la configuration du profil : base de son espace.
+ * - rubrique absente de la configuration du profil (menu ou pages hors menu) : base de
+ *   son espace.
  */
 export function spaceRedirect(
   pathname: string,
@@ -45,8 +46,9 @@ export function spaceRedirect(
 
   const nav = NAVIGATION[space.role];
   const rest = pathname.slice(own.length).replace(/\/+$/, "");
-  const known = nav.items.some(
-    (item) => rest === item.href || (item.href !== "" && rest.startsWith(`${item.href}/`)),
+  const routes = [...nav.items.map((item) => item.href), ...(nav.extraRoutes ?? [])];
+  const known = routes.some(
+    (href) => rest === href || (href !== "" && rest.startsWith(`${href}/`)),
   );
   return known ? null : own;
 }

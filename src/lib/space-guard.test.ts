@@ -42,6 +42,12 @@ describe("spaceRedirect", () => {
     expect(spaceRedirect("/fr/apprenant/profile", learner)).toBeNull();
   });
 
+  it("pages hors menu déclarées par le profil (inscription) permises", () => {
+    expect(spaceRedirect("/fr/apprenant/inscription", learner)).toBeNull();
+    expect(spaceRedirect("/en/apprenant/inscription/", learner)).toBeNull();
+    expect(spaceRedirect("/fr/formateur/inscription", { role: "formateur" })).toBe("/fr/formateur");
+  });
+
   it("rubrique absente de la configuration du profil : base de son espace", () => {
     expect(spaceRedirect("/fr/apprenant/inconnu", learner)).toBe("/fr/apprenant");
     expect(spaceRedirect("/fr/formateur/cours", { role: "formateur" })).toBe("/fr/formateur");

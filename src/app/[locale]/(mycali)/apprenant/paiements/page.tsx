@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/components/shell/PageHeader";
+import { ModuleSoon } from "@/components/mycali/ModuleSoon";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -8,8 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("mycaliSectionTitle", { section: ts("nav.payments") }) };
 }
 
-/** Titre seul : le contenu fera l'objet d'un module dédié. */
-export default async function Page() {
-  const t = await getTranslations("shell");
-  return <PageHeader title={t("nav.payments")} />;
+/** Le titre est dans le header ; le contenu fera l'objet d'un module dédié. */
+export default function Page() {
+  return <ModuleSoon />;
 }

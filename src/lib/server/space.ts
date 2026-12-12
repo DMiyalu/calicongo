@@ -6,6 +6,7 @@ import type { SpaceRole } from "@/lib/roles";
 import { ApiError, authApi, type Me } from "@/lib/server/auth-api";
 import { readSession, SESSION_COOKIE, type Session } from "@/lib/session";
 import { spaceRedirect } from "@/lib/space-guard";
+import { getLearnerHome } from "@/server/learner/home";
 
 /**
  * Données serveur de la coque des espaces connectés. Le proxy protège déjà les
@@ -63,12 +64,22 @@ export async function getShellUser(session: Session, locale: string): Promise<Sh
 }
 
 export type LearnerState =
-  { status: "sans_programme" } | { status: "inscrit"; program: string; level: number };
+  { status: "sans_programme" } | { status: "inscrit"; program: string; level: string | null };
 
-/** État de l'apprenant (sous-titre de la carte profil). Pas encore d'API : sans programme. */
-export function getLearnerState(session: Session): LearnerState {
-  void session;
-  return { status: "sans_programme" };
+/** État de l'apprenant (sous-titre de la carte profil), lu dans les données de l'accueil. */
+export async function getLearnerState(): Promise<LearnerState> {
+  const home = await getLearnerHome();
+  if (home.state === "sans_programme") return { status: "sans_programme" };
+  const first = home.enrollments[0];
+  return home.current
+    ? { status: "inscrit", program: home.current.program, level: home.current.level }
+    : { status: "inscrit", program: first?.program ?? "", level: null };
+}
+
+/** Notifications non lues (cloche du header). Seul l'espace apprenant en a pour l'instant. */
+export async function getUnreadNotifications(role: SpaceRole): Promise<number> {
+  if (role !== "apprenant") return 0;
+  return (await getLearnerHome()).unreadNotifications;
 }
 
 /** Messages de chat non lus (badge). 0 tant que le module Chats n'existe pas. */

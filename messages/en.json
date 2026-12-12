@@ -502,7 +502,12 @@
       "Inter. +",
       "Advanced · diploma",
       "Advanced +"
-    ]
+    ],
+    "homeError": {
+      "title": "The home page could not be loaded.",
+      "text": "Check your connection, then try again.",
+      "retry": "Try again"
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -714,10 +719,85 @@
     },
     "unread": "{count, plural, one {# unread message} other {# unread messages}}",
     "profileFallback": "My profile",
-    "publicSite": "Back to the CALI website"
+    "publicSite": "Back to the CALI website",
+    "notifications": "Notifications",
+    "help": "Help",
+    "unreadNotifications": "{count, plural, =0 {no unread notifications} one {# unread notification} other {# unread notifications}}",
+    "soon": "Coming soon."
   },
   "learner": {
     "noProgram": "No program",
-    "programLevel": "{program} · Level {level}"
+    "programLevel": "{program} · {level}"
+  },
+  "home": {
+    "subtitle": {
+      "new": "Choose a program and enroll in the next session",
+      "enrolled": "{date} · {count, plural, =0 {no program in progress} one {# program in progress} other {# programs in progress}}"
+    },
+    "next": {
+      "title": "My next class",
+      "none": "No class scheduled",
+      "noneText": "You have no upcoming class.",
+      "seePrograms": "See our programs"
+    },
+    "programs": {
+      "mine": "My programs",
+      "offer": "Our programs"
+    },
+    "col": {
+      "program": "Program",
+      "level": "Level",
+      "class": "Class",
+      "campus": "Campus",
+      "city": "City",
+      "period": "Period",
+      "learners": "Learners",
+      "status": "Status",
+      "room": "Room"
+    },
+    "classLevel": "{classCode} · {level}",
+    "online": "Online (Zoom)",
+    "onlineVia": "Online via Zoom",
+    "testCenter": "Test center: {place}",
+    "openEnrollment": "Open {program}, {level}",
+    "photoAlt": "Photo of the {program} program",
+    "feed": {
+      "title": "Announcements",
+      "all": "See all in Chats",
+      "allShort": "See all",
+      "notification": "Notification",
+      "unread": "unread",
+      "unreadCount": "{count, plural, one {# unread announcement} other {# unread announcements}}"
+    },
+    "cta": {
+      "enroll": "Enroll",
+      "details": "View program"
+    },
+    "session": {
+      "current": "Current session",
+      "next": "Next session"
+    },
+    "test": {
+      "next": "Next test",
+      "following": "Following test"
+    },
+    "fee": {
+      "perLevel": "Per level",
+      "perSession": "Per session",
+      "perTest": "Per test",
+      "levelTest": "Placement test",
+      "amount": "${amount}"
+    },
+    "enrollPage": {
+      "title": "Enrollment"
+    }
+  },
+  "status": {
+    "active": "In progress",
+    "paused": "Suspended",
+    "done": "Completed",
+    "open": "Open",
+    "closed": "Closed",
+    "full": "full"
   }
 }

@@ -43,6 +43,11 @@ export interface RoleNav {
   spaceLabelKey: `space.${SpaceRole}`;
   /** Profile (group 'profile') = carte profil en bas, toujours présente. */
   items: readonly NavItem[];
+  /**
+   * Pages de l'espace hors menu (relatives à la base, sous-pages comprises), ouvertes
+   * depuis une page : '/inscription'. Le header n'a pas de titre de rubrique pour elles.
+   */
+  extraRoutes?: readonly string[];
 }
 
 const home: NavItem = {
@@ -105,6 +110,7 @@ export const NAVIGATION: Record<SpaceRole, RoleNav> = {
       },
       profile,
     ],
+    extraRoutes: ["/inscription"],
   },
   formateur: { base: "/formateur", spaceLabelKey: "space.formateur", items: [home, profile] },
   entreprise: { base: "/entreprise", spaceLabelKey: "space.entreprise", items: [home, profile] },
