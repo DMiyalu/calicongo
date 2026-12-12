@@ -20,7 +20,10 @@ export interface NextSession {
   level: string;
   classCode: string;
   place: Place;
+  /** Salle de la séance (elle peut changer ponctuellement). */
   room: string | null;
+  /** Salle CALI de la classe (« Boston »), qui la nomme ; null en ligne ou inconnue. */
+  classRoom: string | null;
   start: string;
   end: string;
   /** Fuseau du campus (« Africa/Kinshasa », « Africa/Lubumbashi ») : affichage des heures. */
@@ -32,6 +35,8 @@ export interface EnrollmentRow {
   program: string;
   level: string;
   classCode: string;
+  /** Salle CALI de la classe (« Boston »), qui la nomme ; null en ligne ou inconnue. */
+  room: string | null;
   place: Place;
   periodStart: string;
   periodEnd: string;

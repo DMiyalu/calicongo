@@ -69,7 +69,11 @@ export async function CourseCard({ view }: { view: CourseView }) {
               id="course-title"
               className="font-heading text-[22px] font-bold tracking-[-0.01em] text-navy lg:text-[26px]"
             >
-              {t("classLevel", { level: detail.level, classCode: detail.classCode })}
+              {t("classLevel", {
+                level: detail.level,
+                classCode: detail.classCode,
+                room: detail.room ?? "none",
+              })}
             </h2>
           </div>
           <StatusPill tone={enrollmentTone[detail.status]}>

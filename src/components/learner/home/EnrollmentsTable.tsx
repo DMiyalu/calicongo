@@ -33,6 +33,8 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
     period: formatPeriod(row.periodStart, row.periodEnd, locale),
     statusLabel: ts(statusKey[row.status]),
     openLabel: t("openEnrollment", { program: row.program, level: row.level }),
+    // La classe est nommée par sa salle (« Salle Boston »), sinon par son code.
+    group: t("classGroup", { room: row.room ?? "none", classCode: row.classCode }),
   }));
   const columns = [
     t("col.level"),
@@ -92,7 +94,7 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
                     </Link>
                   </td>
                   <td className={cell}>{row.level}</td>
-                  <td className={cell}>{row.classCode}</td>
+                  <td className={cell}>{row.group}</td>
                   <td className={cell}>{placeCampus(row.place, online)}</td>
                   <td className={cell}>{row.place.city ?? "—"}</td>
                   <td className={cell}>{row.period}</td>
@@ -128,7 +130,7 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
               </span>
               <span className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                 {[
-                  [t("col.class"), row.classCode],
+                  [t("col.class"), row.group],
                   [t("col.period"), row.period],
                   [t("col.campus"), placeLine(row.place, online)],
                   [t("col.learners"), String(row.learnersCount)],

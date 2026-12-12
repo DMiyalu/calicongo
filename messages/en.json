@@ -755,7 +755,7 @@
       "status": "Status",
       "room": "Room"
     },
-    "classLevel": "{classCode} · {level}",
+    "classLevel": "{room, select, none {Class {classCode}} other {Room {room}}} · {level}",
     "online": "Online (Zoom)",
     "onlineVia": "Online via Zoom",
     "testCenter": "Test center: {place}",
@@ -790,7 +790,8 @@
     },
     "enrollPage": {
       "title": "Enrollment"
-    }
+    },
+    "classGroup": "{room, select, none {Class {classCode}} other {Room {room}}}"
   },
   "status": {
     "active": "In progress",
@@ -805,8 +806,8 @@
     "empty": "You are not enrolled in any course",
     "emptyText": "Choose a program on the home page and enroll in the next session.",
     "emptyCta": "See programs",
-    "subtitle": "{program} · {level} · Class {classCode}",
-    "classLevel": "{level} · Class {classCode}",
+    "subtitle": "{program} · {level} · {room, select, none {Class {classCode}} other {Room {room}}}",
+    "classLevel": "{level} · {room, select, none {Class {classCode}} other {Room {room}}}",
     "trainer": "Trainer",
     "noTrainer": "To be confirmed",
     "schedule": "Schedule",

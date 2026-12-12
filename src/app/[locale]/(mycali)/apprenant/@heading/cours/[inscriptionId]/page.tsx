@@ -10,6 +10,10 @@ export default async function CourseHeading({
   const view = await getCourse(inscriptionId);
   if (!view) return null;
   const t = await getTranslations("courses");
-  const { program, level, classCode } = view.detail;
-  return <HeaderSubtitle>{t("subtitle", { program, level, classCode })}</HeaderSubtitle>;
+  const { program, level, classCode, room } = view.detail;
+  return (
+    <HeaderSubtitle>
+      {t("subtitle", { program, level, classCode, room: room ?? "none" })}
+    </HeaderSubtitle>
+  );
 }

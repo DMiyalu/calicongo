@@ -32,6 +32,7 @@ function enrollment(overrides: Partial<RawEnrollment>): RawEnrollment {
     shortProgram: "Classic",
     level: "Level 3",
     classCode: "3B",
+    room: "Boston",
     place: { campus: "Gombe", city: "Kinshasa" },
     periodStart: "2026-11-23",
     periodEnd: "2027-01-30",
@@ -46,7 +47,7 @@ function enrollment(overrides: Partial<RawEnrollment>): RawEnrollment {
 const slot = (start: string, extra: Partial<RawEnrollment["sessions"][number]> = {}) => ({
   start,
   end: start.replace(/T(\d\d)/, (_, h: string) => `T${String(Number(h) + 1).padStart(2, "0")}`),
-  room: "144",
+  room: "Boston",
   cancelled: false,
   ...extra,
 });
@@ -189,7 +190,11 @@ describe("buildLearnerHome", () => {
     );
     if (home.state !== "inscrit") throw new Error("état inattendu");
     expect(home.enrollments.map((e) => e.status)).toEqual(["en_cours", "suspendu", "acheve"]);
-    expect(home.nextSession).toMatchObject({ classCode: "3B", room: "144" });
+    expect(home.nextSession).toMatchObject({
+      classCode: "3B",
+      room: "Boston",
+      classRoom: "Boston",
+    });
     expect(formatTimeRange(home.nextSession!.start, home.nextSession!.end, "fr", KIN)).toBe(
       "08:00 – 09:50",
     );

@@ -35,10 +35,17 @@ export async function NextSessionCard({ session }: { session: NextSession | null
     { label: t("col.program"), value: session.program },
     {
       label: t("col.class"),
-      value: t("classLevel", { classCode: session.classCode, level: session.level }),
+      value: t("classLevel", {
+        classCode: session.classCode,
+        room: session.classRoom ?? "none",
+        level: session.level,
+      }),
     },
     { label: t("col.campus"), value: placeLine(session.place, t("online")) },
-    ...(session.room ? [{ label: t("col.room"), value: session.room }] : []),
+    // La salle de la classe est déjà dans « Classe » : seule une salle différente s'affiche.
+    ...(session.room && session.room !== session.classRoom
+      ? [{ label: t("col.room"), value: session.room }]
+      : []),
   ];
 
   return (

@@ -759,7 +759,7 @@
       "status": "Statut",
       "room": "Salle"
     },
-    "classLevel": "{classCode} · {level}",
+    "classLevel": "{room, select, none {Classe {classCode}} other {Salle {room}}} · {level}",
     "online": "En ligne (Zoom)",
     "onlineVia": "En ligne via Zoom",
     "testCenter": "Centre de test : {place}",
@@ -794,7 +794,8 @@
     },
     "enrollPage": {
       "title": "Inscription"
-    }
+    },
+    "classGroup": "{room, select, none {Classe {classCode}} other {Salle {room}}}"
   },
   "status": {
     "active": "En cours",
@@ -809,8 +810,8 @@
     "empty": "Vous n’êtes inscrit à aucun cours",
     "emptyText": "Choisissez un programme sur l’accueil et inscrivez-vous à la prochaine session.",
     "emptyCta": "Voir les programmes",
-    "subtitle": "{program} · {level} · Classe {classCode}",
-    "classLevel": "{level} · Classe {classCode}",
+    "subtitle": "{program} · {level} · {room, select, none {Classe {classCode}} other {Salle {room}}}",
+    "classLevel": "{level} · {room, select, none {Classe {classCode}} other {Salle {room}}}",
     "trainer": "Formateur",
     "noTrainer": "À confirmer",
     "schedule": "Horaire",

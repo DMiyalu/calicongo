@@ -71,7 +71,7 @@ const P = "present";
 const L = "late";
 const A = "absent";
 
-/* --- CALI Classic English · Level 3 · Classe 3B (en cours) ---------------------------- */
+/* --- CALI Classic English · Level 3 · Salle Boston, classe 3B (en cours) ---------------------------- */
 
 const classic3bDays: WeekDay[] = ["mon", "wed", "fri"];
 const classic3bMondays = mondays("2026-11-23");
@@ -85,7 +85,7 @@ const classic3b: CourseDetail = {
   trainer: { name: "Mr. [NOM]" },
   schedule: { days: classic3bDays, start: "08:00", end: "09:50" },
   place: { campus: "Gombe", city: "Kinshasa" },
-  room: "144",
+  room: "Boston",
   periodStart: "2026-11-23",
   periodEnd: "2027-01-30",
   timezone: KINSHASA,
@@ -172,7 +172,7 @@ const powerEnglish: CourseDetail = {
   reportCards: [],
 };
 
-/* --- CALI Classic English · Level 2 · Classe 2A (achevé) -------------------------------- */
+/* --- CALI Classic English · Level 2 · Salle San Pedro, classe 2A (achevé) -------------------------------- */
 
 const classic2a: CourseDetail = {
   enrollmentId: "insc-classic-2a",
@@ -183,7 +183,7 @@ const classic2a: CourseDetail = {
   trainer: { name: "Mr. [NOM]" },
   schedule: { days: classic3bDays, start: "08:00", end: "09:50" },
   place: { campus: "Gombe", city: "Kinshasa" },
-  room: "112",
+  room: "San Pedro",
   periodStart: "2026-09-07",
   periodEnd: "2026-11-13",
   timezone: KINSHASA,
@@ -309,7 +309,7 @@ export function demoCourseSource(
           .concat(".pdf"),
         bytes: samplePdf([
           "Bulletin de demonstration",
-          `${detail.program} - ${detail.level} - Classe ${detail.classCode}`,
+          `${detail.program} - ${detail.level} - ${detail.room ? `Salle ${detail.room}` : `Classe ${detail.classCode}`}`,
           "Document d'exemple : le vrai bulletin est fourni par le backend CALI.",
         ]),
       };
