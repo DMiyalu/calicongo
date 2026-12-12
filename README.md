@@ -47,10 +47,11 @@ Les contrôles sont exécutés par des hooks Git, puis **rejoués en CI** (`.git
 
 ### Variables d'environnement
 
-| Variable                    | Défaut                  | Rôle                                                  |
-| --------------------------- | ----------------------- | ----------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | `https://calicongo.org` | URL absolue : canonical, sitemap, Open Graph, JSON-LD |
-| `NEXT_PUBLIC_ZOLA_PROVIDER` | `scripted`              | `api` pour que Mister Zola interroge `/api/zola`      |
+| Variable                    | Défaut                  | Rôle                                                                                                 |
+| --------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`      | `https://calicongo.org` | URL absolue : canonical, sitemap, Open Graph, JSON-LD                                                |
+| `NEXT_PUBLIC_ZOLA_PROVIDER` | `scripted`              | `api` pour que Mister Zola interroge `/api/zola`                                                     |
+| `SESSION_SECRET` (serveur)  | clé de dev fixe         | Clé HMAC des cookies signés, ≥ 32 caractères. **Obligatoire en production** (`openssl rand -hex 32`) |
 
 Aucune clé secrète n'est lue côté client. Pour brancher un vrai modèle sur Mister Zola, ajouter la clé côté serveur et compléter `src/app/api/zola/route.ts`.
 
@@ -65,17 +66,19 @@ messages/fr.json, en.json      tous les textes (aucun texte en dur dans les comp
 public/images/                 brand/ (logos), photos/ (programmes), campus/, reserve/
 public/sw.js, icons/           PWA
 src/
-  proxy.ts                     i18n + garde myCALI (cookie) + 404 des slugs inconnus
+  proxy.ts                     i18n + garde myCALI et /inscription/cours (session signée) + 404 des slugs inconnus
   i18n/                        routing (fr par défaut, en), request, navigation
-  content/                     données typées : site, campuses, programs, sessions, schools, registration
+  content/                     données typées : site, campuses, programs, sessions, schools, registration,
+                               countries (indicatifs), places (villes et communes)
   app/
     [locale]/layout.tsx        polices, métadonnées, lien d'évitement, providers
     [locale]/(site)/           pages avec header + footer + Mister Zola
       page.tsx                 landing
       campus/[slug]/           5 pages campus
       programmes/, programmes/[slug]/
-    [locale]/inscription/      parcours en 4 étapes
-    [locale]/connexion/        connexion (SMS ou mot de passe)
+    [locale]/inscription/      création de compte en 2 étapes
+    [locale]/inscription/cours inscription à un cours en 3 étapes (compte connecté)
+    [locale]/connexion/        connexion par code (SMS ou e-mail)
     [locale]/(mycali)/         apprenant, formateur, entreprise (protégés)
     [locale]/[...rest]/        404
     api/zola/route.ts          réponses de Mister Zola côté serveur
@@ -83,8 +86,9 @@ src/
   components/                  ArrowLink, UnderlineLink, SiteHeader, Hero, ReferencesGrid,
                                ProgramCarousel/ProgramCard, LevelTestBlock, CampusAccordion,
                                SchoolsMarquee, SiteFooter, MisterZola/, campus/, forms/,
-                               inscription/, connexion/, mycali/, ui/ (shadcn)
-  lib/                         utils (cn), seo, dates, session, schemas/ (zod), actions/, zola/, mock-api
+                               auth/, inscription/, connexion/, mycali/, ui/ (shadcn)
+  lib/                         utils (cn), seo, dates, roles, session, safe-next, schemas/ (zod),
+                               actions/, server/ (jetons signés, OTP, limites, comptes), zola/, mock-api
 ```
 
 Les composants sont des Server Components par défaut. Seuls les éléments interactifs (header, carrousel, Mister Zola, formulaires, tableau de bord) sont en `"use client"`.
@@ -115,16 +119,49 @@ La page `/[locale]/campus/<slug>`, l'onglet, la carte de la landing, le sitemap 
 2. `messages/*.json` : ajouter `programs.items.<id>` (nom, accroche, description, points…).
 3. Si le programme s'inscrit en ligne, l'ajouter aussi à `src/content/registration.ts` et au schéma `src/lib/schemas/registration.ts`.
 
-## Connexion et myCALI (maquette fonctionnelle)
+## Connexion, inscription et myCALI (maquette fonctionnelle)
 
-L'authentification est **factice** et doit être remplacée par le vrai back-end :
+Pas de mot de passe : on se connecte et on s'inscrit **toujours avec un code à 6 chiffres**, reçu par SMS ou par e-mail.
 
-- `src/lib/actions/auth.ts` (server action) pose un cookie httpOnly `cali_session` contenant le rôle.
-- `src/proxy.ts` redirige `/apprenant`, `/formateur`, `/entreprise` vers `/connexion?next=…` sans cookie.
-- Pour tester : n'importe quel numéro ou e-mail valide, puis un code à 6 chiffres. Un identifiant contenant `000000` affiche l'erreur « compte introuvable ».
-- Les données de l'espace apprenant viennent de `src/lib/mock-api.ts` via TanStack Query : remplacer les fonctions de ce fichier par les appels API.
+### Parcours
 
-L'inscription garde un brouillon dans `localStorage` à chaque étape. Le paiement est simulé (référence de démonstration).
+- **Connexion** (`/connexion`) : choix SMS ou e-mail, puis le champ correspondant (indicatif pays + suite du numéro, chiffres uniquement ; ou adresse e-mail), puis le code. L'espace ouvert dépend du rôle du compte.
+- **Création de compte** (`/inscription`) : étape 1, profil (apprenant, formateur, entreprise/tuteur) et vérification du code ; étape 2, prénom, nom, post-nom (facultatif), date de naissance, ville et commune (`src/content/places.ts`).
+- **Inscription à un cours** (`/inscription/cours`) : programme, campus et vacation, paiement. Réservée aux comptes connectés ; sans session, le proxy renvoie vers `/inscription?next=…`, puis ramène au cours choisi. Les liens du site (`?programme=…`, `?campus=…`) pointent ici.
+- **Espaces** (`/apprenant`, `/formateur`, `/entreprise`) : sans session, renvoi vers `/connexion?next=…` ; un compte qui ouvre l'espace d'un autre rôle est renvoyé vers le sien.
+
+### Ce qui est réel, ce qui est factice
+
+| Élément                                                                    | Où                                                  | État                                     |
+| -------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
+| Validation des saisies (client **et** serveur, mêmes schémas Zod)          | `src/lib/schemas/identity.ts`, `signup.ts`          | Réel                                     |
+| Codes : aléatoires, hachés, 5 min, usage unique, 5 essais                  | `src/lib/server/otp.ts`                             | Réel                                     |
+| Limites : 1 envoi/min et 5/h par identifiant, 20/h par IP, essais limités  | `src/lib/server/rate-limit.ts`                      | Réel, en mémoire                         |
+| Session : cookie httpOnly signé HMAC, 7 jours, `__Host-` en production     | `src/lib/session.ts`, `src/lib/server/signed.ts`    | Réel                                     |
+| Retour après connexion limité à l'espace du rôle ou à `/inscription/cours` | `src/lib/safe-next.ts`                              | Réel                                     |
+| Envoi du SMS / de l'e-mail                                                 | `deliverCode` dans `src/lib/server/otp.ts`          | **Factice**                              |
+| Comptes                                                                    | `src/lib/server/accounts.ts`                        | **Factice**, en mémoire                  |
+| Données de l'espace apprenant                                              | `src/lib/mock-api.ts` (TanStack Query)              | **Factice**                              |
+| Paiement                                                                   | `src/components/inscription/RegistrationWizard.tsx` | **Factice** (référence de démonstration) |
+
+La connexion répond de la même façon que le compte existe ou non (pas d'énumération des comptes). Les server actions (`src/lib/actions/auth.ts`) n'acceptent que POST et vérifient l'origine (CSRF).
+
+### Tester en local
+
+1. `pnpm dev`, puis ouvrir `/fr/connexion` ou `/fr/inscription`.
+2. Saisir un numéro valide (ex. `81 234 5678` avec +243) ou un e-mail.
+3. Le code s'affiche **dans le terminal du serveur** : `[CALI OTP] sms → +243812345678 : 123456`. Il n'est jamais envoyé au navigateur.
+
+En développement, un identifiant sans compte peut se connecter et entre comme apprenant de démonstration ; en production, il ne reçoit aucun code. Les comptes, codes et compteurs sont perdus au redémarrage du serveur.
+
+### Avant la production
+
+- Définir `SESSION_SECRET` (sinon toute connexion échoue).
+- Brancher le prestataire SMS / e-mail dans `deliverCode`.
+- Remplacer `accounts.ts` et `mock-api.ts` par l'API, et passer les limites et les codes sur un stockage partagé (Redis…) dès qu'il y a plus d'une instance.
+- La limite par IP lit `X-Forwarded-For` : ne la faire confiance que derrière le proxy de l'hébergeur.
+
+L'inscription à un cours garde les **choix** (programme, campus, vacation, moyen de paiement) dans `localStorage` à chaque étape, jamais le numéro de paiement. La création de compte ne garde rien dans le navigateur.
 
 ## Contenus encore à fournir
 
