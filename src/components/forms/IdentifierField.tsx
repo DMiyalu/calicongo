@@ -120,7 +120,7 @@ export function IdentifierField({ form }: { form: UseFormReturn<IdentityValues> 
                     onChange={(e) => field.onChange(cleanNationalNumber(country, e.target.value))}
                     onBeforeInput={(e) => {
                       // Refuse dès la frappe tout caractère qui n'est pas un chiffre.
-                      const data = (e.nativeEvent as InputEvent).data;
+                      const data = e.nativeEvent.data;
                       if (data && /\D/.test(data)) e.preventDefault();
                     }}
                     type="tel"

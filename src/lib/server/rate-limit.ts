@@ -16,7 +16,7 @@ export function hit(key: string, { max, windowMs }: Limit): { ok: boolean; retry
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) {
     hits.set(key, recent);
-    return { ok: false, retryAfter: Math.ceil((recent[0] + windowMs - now) / 1000) };
+    return { ok: false, retryAfter: Math.ceil(((recent[0] ?? now) + windowMs - now) / 1000) };
   }
   recent.push(now);
   hits.set(key, recent);

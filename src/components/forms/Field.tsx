@@ -8,11 +8,11 @@ export const inputClass =
 interface FieldProps {
   id: string;
   label: ReactNode;
-  hint?: ReactNode;
-  error?: string;
+  hint?: ReactNode | undefined;
+  error?: string | undefined;
   children: ReactNode;
-  className?: string;
-  labelAside?: ReactNode;
+  className?: string | undefined;
+  labelAside?: ReactNode | undefined;
 }
 
 /** Libellé, champ et message d'erreur reliés pour les lecteurs d'écran. */

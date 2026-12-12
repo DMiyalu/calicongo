@@ -73,6 +73,7 @@ export function ProgramCarousel({ children, aside, labels }: ProgramCarouselProp
     <div role="region" aria-roledescription={labels.roledescription} aria-label={labels.region}>
       <ul
         ref={trackRef}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- zone défilante : doit être focusable au clavier (WCAG 2.1.1, règle axe scrollable-region-focusable)
         tabIndex={0}
         aria-label={labels.region}
         className="-mx-1 -mt-2 no-scrollbar flex snap-x snap-mandatory scroll-px-1 gap-5 overflow-x-auto overscroll-x-contain px-1 pt-2 pb-7 md:gap-7"

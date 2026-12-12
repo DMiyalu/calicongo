@@ -4,21 +4,46 @@ Application Next.js du **Congo American Language Institute** : site vitrine bili
 
 ## Installation
 
-Prérequis : Node 24 et npm 11.
+Prérequis : Node 24 (`.nvmrc`), pnpm via corepack, et [gitleaks](https://github.com/gitleaks/gitleaks) (obligatoire pour commiter).
 
 ```bash
-npm install
+corepack enable              # active la version de pnpm épinglée dans package.json
+brew install gitleaks        # Linux : voir le dépôt gitleaks
+pnpm install                 # installe aussi les hooks Git (husky)
 cp .env.example .env.local   # facultatif
-npm run dev                  # http://localhost:3000 → redirige vers /fr
+pnpm dev                     # http://localhost:3000 → redirige vers /fr
 ```
 
-| Script           | Rôle                                       |
-| ---------------- | ------------------------------------------ |
-| `npm run dev`    | Serveur de développement (Turbopack)       |
-| `npm run build`  | Build de production (à garder sans erreur) |
-| `npm run start`  | Sert le build de production                |
-| `npm run lint`   | ESLint                                     |
-| `npm run format` | Prettier (avec tri des classes Tailwind)   |
+| Script            | Rôle                                                           |
+| ----------------- | -------------------------------------------------------------- |
+| `pnpm dev`        | Serveur de développement (Turbopack)                           |
+| `pnpm build`      | Build de production                                            |
+| `pnpm start`      | Sert le build de production                                    |
+| `pnpm lint`       | ESLint, 0 warning toléré (`pnpm lint:fix` pour corriger)       |
+| `pnpm typecheck`  | Types des routes Next + `tsc --noEmit`                         |
+| `pnpm test`       | Vitest en mode watch (`pnpm test:ci` : une passe + couverture) |
+| `pnpm format`     | Prettier (avec tri des classes Tailwind)                       |
+| `pnpm audit:deps` | Vulnérabilités hautes/critiques des dépendances de prod        |
+| `pnpm check`      | Tout ce que la CI vérifie, dans l'ordre                        |
+
+## Règles qualité et sécurité (bloquantes)
+
+Les contrôles sont exécutés par des hooks Git, puis **rejoués en CI** (`.github/workflows/ci.yml`) : contourner un hook avec `--no-verify` ne sert à rien, la pull request restera rouge.
+
+| Moment       | Contrôles                                                                               |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `pre-commit` | gitleaks (secrets) → ESLint + Prettier sur les fichiers indexés → typecheck complet     |
+| `commit-msg` | [Conventional Commits](https://www.conventionalcommits.org/fr/) via commitlint          |
+| `pre-push`   | push direct sur `main` refusé → tests + couverture → `pnpm audit` → build               |
+| CI (PR)      | tout ce qui précède + Semgrep, CodeQL, gitleaks sur l'historique, revue des dépendances |
+
+**Messages de commit** : `<type>(<portée>)?: <sujet>`, types `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`, `security`. Exemple : `feat(inscription): ajoute le récapitulatif de paiement`.
+
+**ESLint** : règles Next + TypeScript typé (`no-explicit-any`, promesses non gérées…), sécurité (`eslint-plugin-security`, `react/no-danger`), accessibilité (`jsx-a11y`). Une exception doit être locale et justifiée : `// eslint-disable-next-line <règle> -- <raison>` (les exceptions inutiles sont elles-mêmes des erreurs).
+
+**Variables d'environnement** : uniquement via `@/env` (`src/env.ts`, validé par Zod). Lire `process.env` ailleurs est une erreur de lint. Ajouter toute nouvelle variable au schéma et à `.env.example`.
+
+**Commit refusé ?** Lire le message : `pnpm lint:fix` et `pnpm format` corrigent la plupart des cas. Pour un faux positif gitleaks, ajuster `.gitleaks.toml` dans une PR revue, jamais en désactivant le hook.
 
 ### Variables d'environnement
 

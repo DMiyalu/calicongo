@@ -11,7 +11,7 @@ import { primaryButton } from "./authStyles";
 import { useAuthError } from "./useAuthError";
 
 interface IdentityFormProps {
-  defaultValues?: IdentityValues;
+  defaultValues?: IdentityValues | undefined;
   /** Champs affichés avant l'identifiant (ex. choix du profil à l'inscription). */
   before?: ReactNode;
   onSubmit: (values: IdentityValues) => Promise<AuthResult>;

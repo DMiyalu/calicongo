@@ -1,8 +1,10 @@
+import { env } from "@/env";
+
 /** Coordonnées générales du CALI (reprises de calicongo.org et de la maquette). */
 export const site = {
   name: "CALI – Congo American Language Institute",
   shortName: "CALI",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://calicongo.org",
+  url: env.NEXT_PUBLIC_SITE_URL,
   foundingYear: 1962,
   /** Année du copyright (statique : pas de `new Date()` au prérendu). */
   copyrightYear: 2026,

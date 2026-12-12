@@ -1,0 +1,15 @@
+# Détection de secrets (pre-commit + CI). Règles officielles + règles CALI.
+title = "CaliEnglish web"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "makuta-key"
+description = "Clé ou secret Makuta"
+regex = '''(?i)makuta[_-]?(api[_-]?)?(key|secret|token)\s*[:=]\s*['"]?[A-Za-z0-9_\-]{16,}'''
+keywords = ["makuta"]
+
+[allowlist]
+description = "Fichiers sans secrets réels"
+paths = ['''pnpm-lock\.yaml''', '''\.env\.example$''', '''^\.next/''', '''^node_modules/''', '''^coverage/''']

@@ -375,7 +375,7 @@ function ProfileForm({
 type SelectProps = React.ComponentProps<"select"> & {
   label?: string;
   invalid?: boolean;
-  describedBy?: string;
+  describedBy?: string | undefined;
 };
 
 function Select({ label, invalid, describedBy, className, children, ...props }: SelectProps) {

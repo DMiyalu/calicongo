@@ -1,21 +1,14 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { isProduction } from "@/env";
+import { sessionSecret } from "@/env.server";
 
 /**
  * Jetons signés HMAC-SHA256 (`<données base64url>.<signature base64url>`) pour
  * les cookies : toute modification côté navigateur invalide la signature.
  * Les données sont lisibles (pas chiffrées) : n'y mettre aucun secret.
  */
-/** Clé de développement uniquement : le proxy et les actions serveur doivent partager la même. */
-const DEV_SECRET = "cali-dev-only-secret-never-used-in-production";
-
-function secret(): string {
-  const fromEnv = process.env.SESSION_SECRET;
-  if (fromEnv && fromEnv.length >= 32) return fromEnv;
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("SESSION_SECRET manquant ou trop court (32 caractères minimum).");
-  }
-  return DEV_SECRET;
-}
+// Le proxy et les actions serveur partagent la même clé (voir src/env.server.ts).
+const secret = sessionSecret;
 
 function mac(data: string): Buffer {
   return createHmac("sha256", secret()).update(data).digest();
@@ -47,7 +40,7 @@ export function verify(token: string | undefined): Record<string, unknown> | nul
   }
 }
 
-const secure = process.env.NODE_ENV === "production";
+const secure = isProduction;
 
 /** Nom de cookie : préfixe `__Host-` en production (HTTPS, domaine exact, path=/). */
 export function cookieName(base: string): string {

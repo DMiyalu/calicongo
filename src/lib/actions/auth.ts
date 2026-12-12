@@ -5,6 +5,7 @@ import { z } from "zod";
 import { redirect } from "@/i18n/navigation";
 import { isLocale, routing, type Locale } from "@/i18n/routing";
 import { roles, type Role } from "@/lib/roles";
+import { safeNext } from "@/lib/safe-next";
 import {
   identitySchema,
   otpCodeSchema,
@@ -50,7 +51,6 @@ const HOUR = 60 * MINUTE;
 
 const purposeSchema = z.enum(["login", "signup"]);
 const roleSchema = z.enum(roles);
-const nextSchema = z.string().max(512);
 
 function langOf(locale: unknown): Locale {
   return typeof locale === "string" && isLocale(locale) ? locale : routing.defaultLocale;
@@ -60,22 +60,6 @@ async function clientIp(): Promise<string> {
   const h = await headers();
   // Derrière un proxy de confiance uniquement (hébergeur) : sinon l'en-tête est falsifiable.
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
-}
-
-/** Page de retour : seulement l'espace du rôle ou l'inscription au cours, jamais une URL externe. */
-function safeNext(lang: Locale, role: Role, next: unknown): string {
-  const parsed = nextSchema.safeParse(next);
-  const fallback = `/${role}`;
-  if (!parsed.success) return fallback;
-  const value = parsed.data;
-  if (!value.startsWith(`/${lang}/`) || value.includes("//") || value.includes("\\")) {
-    return fallback;
-  }
-  const path = value.slice(lang.length + 1);
-  const allowed = [`/${role}`, "/inscription/cours"].some(
-    (base) => path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}?`),
-  );
-  return allowed ? path : fallback;
 }
 
 async function openSession(lang: Locale, sub: string, role: Role, next: unknown): Promise<never> {

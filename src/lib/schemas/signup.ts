@@ -61,7 +61,7 @@ export const profileSchema = z
     const parts = ["birthDay", "birthMonth", "birthYear"] as const;
     const missing = parts.filter((p) => !v[p]);
     if (missing.length) {
-      ctx.addIssue({ code: "custom", path: [missing[0]], message: "birthDate" });
+      ctx.addIssue({ code: "custom", path: [missing[0] ?? "birthDay"], message: "birthDate" });
     } else if (!isValidBirthDate(Number(v.birthDay), Number(v.birthMonth), Number(v.birthYear))) {
       ctx.addIssue({ code: "custom", path: ["birthDay"], message: "birthDate" });
     }

@@ -9,9 +9,13 @@ import { readSession, SESSION_COOKIE } from "@/lib/session";
 const intl = createMiddleware(routing);
 
 const locales = routing.locales.join("|");
+// Motifs construits depuis des constantes du code (locales, rôles), jamais depuis la requête.
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const protectedPath = new RegExp(`^/(${locales})/(${roles.join("|")})(/|$)`);
 /** Inscription à un cours : réservée aux comptes connectés. */
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const coursePath = new RegExp(`^/(${locales})/inscription/cours/?$`);
+// eslint-disable-next-line security/detect-non-literal-regexp -- voir ci-dessus
 const slugPath = new RegExp(`^/(${locales})/(campus|programmes)/([^/]+)/?$`);
 const knownSlugs = {
   campus: new Set(campuses.map((c) => c.slug)),
@@ -29,7 +33,8 @@ export default function proxy(request: NextRequest) {
     // pour l'inscription à un cours. `next` ramène à la page demandée ensuite.
     if (!session) {
       const url = request.nextUrl.clone();
-      url.pathname = `/${(space ?? course)![1]}/${space ? "connexion" : "inscription"}`;
+      const lang = (space ?? course)?.[1] ?? routing.defaultLocale;
+      url.pathname = `/${lang}/${space ? "connexion" : "inscription"}`;
       url.search = `?next=${encodeURIComponent(pathname + search)}`;
       return NextResponse.redirect(url);
     }
@@ -45,9 +50,10 @@ export default function proxy(request: NextRequest) {
   // Slug inconnu : réécriture vers la page 404 AVANT le streaming, pour un vrai statut 404
   // (avec Cache Components, un notFound() dans la page garde le statut 200).
   const slug = pathname.match(slugPath);
-  if (slug && !knownSlugs[slug[2] as keyof typeof knownSlugs].has(slug[3])) {
+  const [, slugLocale = "", slugKind = "", slugValue = ""] = slug ?? [];
+  if (slug && !knownSlugs[slugKind as keyof typeof knownSlugs].has(slugValue)) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${slug[1]}/introuvable`;
+    url.pathname = `/${slugLocale}/introuvable`;
     return NextResponse.rewrite(url);
   }
 

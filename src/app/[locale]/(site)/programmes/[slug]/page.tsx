@@ -44,10 +44,10 @@ export async function generateMetadata({
 
 /** Textes du sélecteur de campus (composant client) : uniquement les clés utiles. */
 async function sessionPickerMessages() {
-  const { campusPage, campusSection } = (await getMessages()) as Record<
-    string,
-    Record<string, unknown>
-  >;
+  const { campusPage, campusSection } = (await getMessages()) as {
+    campusPage: Record<string, unknown>;
+    campusSection: Record<string, unknown>;
+  };
   const { sessionsTitle, sessionUntil, testPrompt, testCta } = campusPage;
   return {
     campusPage: { sessionsTitle, sessionUntil, testPrompt, testCta },

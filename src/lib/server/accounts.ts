@@ -1,3 +1,4 @@
+import { isProduction } from "@/env";
 import type { Role } from "@/lib/roles";
 import type { ProfileValues } from "@/lib/schemas/signup";
 
@@ -28,7 +29,7 @@ export function accountForLogin(
 ): Pick<Account, "identifier" | "role"> | undefined {
   const account = findAccount(identifier);
   if (account) return account;
-  if (process.env.NODE_ENV !== "production") return { identifier, role: "apprenant" };
+  if (!isProduction) return { identifier, role: "apprenant" };
   return undefined;
 }
 

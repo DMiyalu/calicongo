@@ -1,4 +1,5 @@
 import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
+import { isProduction } from "@/env";
 import type { Role } from "@/lib/roles";
 import type { Channel } from "@/lib/schemas/identity";
 
@@ -15,7 +16,7 @@ export interface Challenge {
   purpose: Purpose;
   channel: Channel;
   identifier: string;
-  role?: Role;
+  role?: Role | undefined;
   salt: string;
   hash: string;
   expiresAt: number;
@@ -80,8 +81,10 @@ export function checkChallenge(id: string, purpose: Purpose, code: string): Chec
  * Envoi FACTICE. À remplacer par le prestataire SMS / e-mail.
  * En développement seulement, le code est écrit dans la console du serveur.
  */
-export async function deliverCode(channel: Channel, to: string, code: string) {
-  if (process.env.NODE_ENV !== "production") {
+export function deliverCode(channel: Channel, to: string, code: string): Promise<void> {
+  if (!isProduction) {
+    // eslint-disable-next-line no-console -- développement uniquement : pas de fournisseur SMS en local
     console.info(`[CALI OTP] ${channel} → ${to} : ${code}`);
   }
+  return Promise.resolve();
 }
