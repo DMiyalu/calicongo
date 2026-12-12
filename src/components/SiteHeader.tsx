@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { campuses } from "@/content/campuses";
 import { site } from "@/content/site";
 import { programHref } from "@/content/programs";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { CloseIcon, MenuIcon, SocialIcon, UserIcon } from "./icons";
+import { CampusMegaMenu } from "./CampusMegaMenu";
 import { UnderlineLink } from "./UnderlineLink";
 
 const SCROLL_THRESHOLD = 40;
@@ -140,17 +142,25 @@ export function SiteHeader() {
 
         <nav aria-label={t("mainNav")} className="hidden flex-1 justify-end lg:flex">
           <ul className="flex flex-wrap gap-x-[34px] gap-y-2 text-base font-semibold">
-            {nav.map((item) => (
-              <li key={item.key}>
+            {nav.map((item) => {
+              const link = (expanded?: boolean) => (
                 <UnderlineLink
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
+                  aria-haspopup={expanded === undefined ? undefined : "true"}
+                  aria-expanded={expanded}
+                  aria-controls={expanded === undefined ? undefined : "campus-mega-menu"}
                   className={isActive(item.href) ? "text-gold-light" : "text-white"}
                 >
                   {t(`nav.${item.key}`)}
                 </UnderlineLink>
-              </li>
-            ))}
+              );
+              return item.key === "campus" ? (
+                <CampusMegaMenu key={item.key} renderTrigger={(open) => link(open)} />
+              ) : (
+                <li key={item.key}>{link()}</li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -198,6 +208,26 @@ export function SiteHeader() {
                     >
                       {t(`nav.${item.key}`)}
                     </UnderlineLink>
+                    {item.key === "campus" && (
+                      <ul className="mt-3 flex flex-col gap-2.5 border-l border-white/15 pl-4 font-sans text-base font-semibold">
+                        {campuses.map((c) => (
+                          <li key={c.id}>
+                            <UnderlineLink
+                              href={`/campus/${c.slug}`}
+                              onClick={() => setMenuOpen(false)}
+                              aria-current={pathname === `/campus/${c.slug}` ? "page" : undefined}
+                              className={
+                                pathname === `/campus/${c.slug}`
+                                  ? "text-gold-light"
+                                  : "text-white/80"
+                              }
+                            >
+                              {c.name}
+                            </UnderlineLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

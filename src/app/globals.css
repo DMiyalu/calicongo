@@ -119,6 +119,17 @@
   --animate-rise-late: rise 1s 0.2s ease both;
   --animate-marquee: marquee 60s linear infinite;
   --animate-pulse-gold: pulse-gold 2.4s infinite;
+  /* Ligne dorée qui se dessine de gauche à droite (même tempo que .u-grow) */
+  --animate-draw-line: draw-line 0.55s var(--ease-cali) both;
+
+  @keyframes draw-line {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   @keyframes rise {
     from {

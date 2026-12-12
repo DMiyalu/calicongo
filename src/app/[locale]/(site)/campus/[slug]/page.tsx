@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { locale as rootLocale } from "next/root-params";
-import { getFormatter, getTranslations } from "next-intl/server";
-import { ArrowLink } from "@/components/ArrowLink";
+import { getTranslations } from "next-intl/server";
 import { CampusProgramCard } from "@/components/campus/CampusProgramCard";
+import { CampusSessions } from "@/components/campus/CampusSessions";
 import { CampusTabs } from "@/components/campus/CampusTabs";
 import { PhoneIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { campuses, getCampus, type Campus } from "@/content/campuses";
 import { programHref, programs } from "@/content/programs";
-import { classicSessions2027, classicSlotHours, powerEnglishSlots } from "@/content/sessions";
+import { classicSlotHours, powerEnglishSlots } from "@/content/sessions";
 import { site } from "@/content/site";
 import { Link } from "@/i18n/navigation";
 import { isLocale, routing } from "@/i18n/routing";
-import { formatHour, isoToDate } from "@/lib/dates";
+import { formatHour } from "@/lib/dates";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +55,29 @@ function directionsUrl(campus: Campus) {
 const buttonBase =
   "inline-flex items-center justify-center rounded-field px-6 py-[15px] font-semibold transition-colors duration-300";
 
-export default async function CampusPage({ params }: PageProps<"/[locale]/campus/[slug]">) {
+/**
+ * Le slug (donnée d'URL) est lu sous <Suspense> : la coquille de la route reste
+ * partagée entre tous les liens campus (navigations instantanées).
+ */
+export default function CampusPage({ params }: PageProps<"/[locale]/campus/[slug]">) {
+  return (
+    <Suspense fallback={<CampusSkeleton />}>
+      <CampusContent params={params} />
+    </Suspense>
+  );
+}
+
+/** Squelette aux dimensions du hero et du fond de page (pas de saut de mise en page). */
+function CampusSkeleton() {
+  return (
+    <>
+      <div className="h-[min(620px,80svh)] min-h-[440px] bg-black" />
+      <div className="min-h-[60svh] bg-cream" />
+    </>
+  );
+}
+
+async function CampusContent({ params }: Pick<PageProps<"/[locale]/campus/[slug]">, "params">) {
   const { slug } = await params;
   const campus = getCampus(slug);
   if (!campus) notFound();
@@ -63,14 +86,11 @@ export default async function CampusPage({ params }: PageProps<"/[locale]/campus
   const t = await getTranslations("campusPage");
   const tc = await getTranslations("common");
   const tp = await getTranslations("programs");
-  const format = await getFormatter();
   const { name, city } = campus;
   const classic = programs.find((p) => p.id === "classic")!;
   const power = programs.find((p) => p.id === "power")!;
   const powerLogo = power.logo!;
   const galleryAlts = t.raw("galleryAlts") as string[];
-  const dayMonth = (iso: string) =>
-    format.dateTime(isoToDate(iso), { day: "numeric", month: "long" });
 
   const place = {
     "@context": "https://schema.org",
@@ -296,40 +316,7 @@ export default async function CampusPage({ params }: PageProps<"/[locale]/campus
 
           {/* Sessions 2027 */}
           <section aria-labelledby="campus-sessions" className="py-14">
-            <div className="rounded-3xl bg-navy p-6 text-white md:p-10">
-              <h2 id="campus-sessions" className="mb-6 text-title-sm font-extrabold">
-                {t("sessionsTitle")}
-              </h2>
-              <ul className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4">
-                {classicSessions2027.map((s, i) => (
-                  <li
-                    key={s.start}
-                    className={cn(
-                      "border-t-[3px] pt-3.5",
-                      i % 2 === 0 ? "border-gold" : "border-gold-light",
-                    )}
-                  >
-                    <b className="block font-heading text-xl">{dayMonth(s.start)}</b>
-                    <span className="text-sm text-white/75">
-                      {t("sessionUntil", { date: dayMonth(s.end) })}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
-                <span className="text-white/85">
-                  {t.rich("testPrompt", {
-                    price: (chunks) => <b className="text-gold-light">{chunks}</b>,
-                  })}
-                </span>
-                <ArrowLink
-                  href={`/inscription?programme=levelTest&campus=${campus.slug}`}
-                  variant="light"
-                >
-                  {t("testCta")}
-                </ArrowLink>
-              </div>
-            </div>
+            <CampusSessions campusSlug={campus.slug} />
           </section>
 
           {/* Galerie */}
