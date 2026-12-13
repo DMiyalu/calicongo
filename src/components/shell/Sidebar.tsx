@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import { activeItem, itemPath, type NavItem } from "@/config/navigation";
+import { highlightedItem, itemPath, type NavItem } from "@/config/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { LogoutButton } from "./LogoutButton";
@@ -44,7 +44,7 @@ export function Sidebar({ data }: { data: ShellData }) {
     () => true,
   );
   const open = side === "auto" ? wide : side === "open";
-  const current = activeItem(nav, pathname);
+  const current = highlightedItem(nav, pathname);
   const main = nav.items.filter((item) => item.group === "main");
   const record = nav.items.filter((item) => item.group === "record");
   const profile = nav.items.find((item) => item.group === "profile");

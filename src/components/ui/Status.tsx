@@ -1,4 +1,4 @@
-import type { EnrollmentStatus } from "@/server/learner/types";
+import type { RowStatus } from "@/server/learner/types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -6,7 +6,15 @@ import { cn } from "@/lib/utils";
  * statut reste lisible sans la couleur. Texte blanc en 600 et 14 px au minimum (contraste).
  */
 export type StatusTone =
-  "active" | "paused" | "done" | "open" | "closed" | "weekDone" | "weekCurrent" | "weekUpcoming";
+  | "active"
+  | "paused"
+  | "done"
+  | "open"
+  | "closed"
+  | "weekDone"
+  | "weekCurrent"
+  | "weekUpcoming"
+  | "pendingAssignment";
 
 const tones: Record<StatusTone, string> = {
   active: "bg-status-active text-white",
@@ -18,9 +26,12 @@ const tones: Record<StatusTone, string> = {
   weekDone: "bg-status-active text-white",
   weekCurrent: "bg-week-current text-white",
   weekUpcoming: "bg-attendance-upcoming text-status-done-ink",
+  /* Inscription payée, en attente d'affectation (module 06). */
+  pendingAssignment: "bg-status-pending-assignment text-white",
 };
 
-export const enrollmentTone: Record<EnrollmentStatus, StatusTone> = {
+export const enrollmentTone: Record<RowStatus, StatusTone> = {
+  pending_assignment: "pendingAssignment",
   en_cours: "active",
   suspendu: "paused",
   acheve: "done",

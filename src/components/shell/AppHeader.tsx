@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { activeItem } from "@/config/navigation";
-import { Link, usePathname } from "@/i18n/navigation";
+import { ChevronLeft } from "lucide-react";
+import { activeItem, extraRoute } from "@/config/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { HeaderActions } from "./HeaderActions";
 import { focusRing, type ShellData } from "./types";
@@ -21,13 +22,31 @@ export function AppHeader({ data, heading }: { data: ShellData; heading: React.R
   const pathname = usePathname();
   const current = activeItem(nav, pathname);
   const title = current ? (labels[current.key]?.label ?? current.key) : null;
+  const flow = !!extraRoute(nav, pathname)?.flow;
+  const router = useRouter();
+  // Retour du navigateur (étape précédente du parcours), sinon l'accueil de l'espace.
+  const back = () => (window.history.length > 1 ? router.back() : router.push(nav.base));
 
   return (
     <header className="sticky top-0 z-30 flex h-14.5 flex-none items-center gap-2 border-b-3 border-header-line bg-app-bg pr-3 pl-4 lg:static lg:h-16 lg:pr-5 lg:pl-9">
+      {flow ? (
+        <button
+          type="button"
+          onClick={back}
+          aria-label={text.back}
+          title={text.back}
+          className={cn(
+            "-ml-1.5 inline-flex size-9 flex-none items-center justify-center rounded-shell-item text-navy hover:bg-nav-hover lg:hidden",
+            focusRing,
+          )}
+        >
+          <ChevronLeft size={22} strokeWidth={1.9} aria-hidden="true" />
+        </button>
+      ) : null}
       <Link
         href="/"
         aria-label={text.publicSite}
-        className={cn("mr-1 flex-none rounded-full lg:hidden", focusRing)}
+        className={cn("mr-1 flex-none rounded-full lg:hidden", flow && "hidden", focusRing)}
       >
         <Image
           src="/images/brand/sceau-cali.png"
@@ -47,6 +66,7 @@ export function AppHeader({ data, heading }: { data: ShellData; heading: React.R
         notifications={data.notifications}
         notificationsLabel={text.notifications}
         helpLabel={text.help}
+        hideBellOnMobile={flow}
       />
     </header>
   );

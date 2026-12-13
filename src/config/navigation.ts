@@ -47,7 +47,19 @@ export interface RoleNav {
    * Pages de l'espace hors menu (relatives à la base, sous-pages comprises), ouvertes
    * depuis une page : '/inscription'. Le header n'a pas de titre de rubrique pour elles.
    */
-  extraRoutes?: readonly string[];
+  extraRoutes?: readonly ExtraRoute[];
+}
+
+export interface ExtraRoute {
+  /** Relatif à la base du profil : '/inscription'. */
+  href: string;
+  /** Rubrique qui reste active dans la sidebar et les onglets (« Accueil »). */
+  parent?: string;
+  /**
+   * Parcours plein écran sur mobile : bouton retour à la place du sceau, ni cloche ni
+   * barre d'onglets (la page affiche sa propre barre d'actions fixe).
+   */
+  flow?: boolean;
 }
 
 const home: NavItem = {
@@ -110,7 +122,10 @@ export const NAVIGATION: Record<SpaceRole, RoleNav> = {
       },
       profile,
     ],
-    extraRoutes: ["/inscription"],
+    extraRoutes: [
+      { href: "/inscription", parent: "home", flow: true },
+      { href: "/test-de-niveau", parent: "home" },
+    ],
   },
   formateur: { base: "/formateur", spaceLabelKey: "space.formateur", items: [home, profile] },
   entreprise: { base: "/entreprise", spaceLabelKey: "space.entreprise", items: [home, profile] },
@@ -136,4 +151,24 @@ export function activeItem(nav: RoleNav, pathname: string): NavItem | undefined 
     if (match && (!best || item.href.length > best.href.length)) best = item;
   }
   return best;
+}
+
+/** Page hors menu correspondant au chemin (sans locale), sous-pages comprises. */
+export function extraRoute(nav: RoleNav, pathname: string): ExtraRoute | undefined {
+  const path = pathname.replace(/\/+$/, "");
+  return nav.extraRoutes?.find((route) => {
+    const full = `${nav.base}${route.href}`;
+    return path === full || path.startsWith(`${full}/`);
+  });
+}
+
+/**
+ * Rubrique à mettre en évidence (sidebar, onglets) : la rubrique active, sinon la rubrique
+ * parente d'une page hors menu (l'inscription garde « Accueil » actif).
+ */
+export function highlightedItem(nav: RoleNav, pathname: string): NavItem | undefined {
+  const current = activeItem(nav, pathname);
+  if (current) return current;
+  const parent = extraRoute(nav, pathname)?.parent;
+  return parent ? nav.items.find((item) => item.key === parent) : undefined;
 }

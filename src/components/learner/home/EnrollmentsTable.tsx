@@ -5,18 +5,25 @@ import { enrollmentTone, StatusCell, StatusPill } from "@/components/ui/Status";
 import { Link } from "@/i18n/navigation";
 import { formatPeriod, placeCampus, placeLine } from "@/lib/learner-home";
 import { cn } from "@/lib/utils";
-import type { EnrollmentRow, EnrollmentStatus } from "@/server/learner/types";
+import type { EnrollmentRow, RowStatus } from "@/server/learner/types";
 
-const statusKey: Record<EnrollmentStatus, "active" | "paused" | "done"> = {
+const statusKey: Record<RowStatus, "active" | "paused" | "done" | "pendingAssignment"> = {
+  pending_assignment: "pendingAssignment",
   en_cours: "active",
   suspendu: "paused",
   acheve: "done",
 };
 
-/** Ouvre Mes cours sur ce programme (page de détail à venir). */
-function courseHref(id: string) {
-  return `/apprenant/cours/${encodeURIComponent(id)}`;
+/** Ouvre Mes cours sur ce programme ; en attente d'affectation, sa confirmation d'inscription. */
+function courseHref(row: EnrollmentRow) {
+  const id = encodeURIComponent(row.id);
+  return row.status === "pending_assignment"
+    ? `/apprenant/inscription/confirmation/${id}`
+    : `/apprenant/cours/${id}`;
 }
+
+/** Pas encore de classe ni de campus attribués : « — ». */
+const NONE = "—";
 
 /**
  * « Mes programmes » : tableau de type monday (ordinateur), une carte par ligne (mobile).
@@ -27,15 +34,25 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
   const ts = await getTranslations("status");
   const locale = await getLocale();
   const online = t("online");
-  const view = rows.map((row) => ({
-    ...row,
-    href: courseHref(row.id),
-    period: formatPeriod(row.periodStart, row.periodEnd, locale),
-    statusLabel: ts(statusKey[row.status]),
-    openLabel: t("openEnrollment", { program: row.program, level: row.level }),
-    // La classe est nommée par sa salle (« Salle Boston »), sinon par son code.
-    group: t("classGroup", { room: row.room ?? "none", classCode: row.classCode }),
-  }));
+  const view = rows.map((row) => {
+    const pending = row.status === "pending_assignment";
+    return {
+      ...row,
+      pending,
+      href: courseHref(row),
+      period: formatPeriod(row.periodStart, row.periodEnd, locale),
+      statusLabel: ts(statusKey[row.status]),
+      openLabel: t("openEnrollment", { program: row.program, level: row.level }),
+      // La classe est nommée par sa salle (« Salle Boston »), sinon par son code.
+      group: pending
+        ? NONE
+        : t("classGroup", { room: row.room ?? "none", classCode: row.classCode }),
+      campus: pending ? NONE : placeCampus(row.place, online),
+      city: pending ? NONE : (row.place.city ?? NONE),
+      campusLine: pending ? NONE : placeLine(row.place, online),
+      learners: pending ? NONE : String(row.learnersCount),
+    };
+  });
   const columns = [
     t("col.level"),
     t("col.class"),
@@ -95,10 +112,10 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
                   </td>
                   <td className={cell}>{row.level}</td>
                   <td className={cell}>{row.group}</td>
-                  <td className={cell}>{placeCampus(row.place, online)}</td>
-                  <td className={cell}>{row.place.city ?? "—"}</td>
+                  <td className={cell}>{row.campus}</td>
+                  <td className={cell}>{row.city}</td>
                   <td className={cell}>{row.period}</td>
-                  <td className={cell}>{row.learnersCount}</td>
+                  <td className={cell}>{row.learners}</td>
                   <StatusCell tone={enrollmentTone[row.status]}>{row.statusLabel}</StatusCell>
                 </tr>
               ))}
@@ -132,8 +149,8 @@ export async function EnrollmentsTable({ rows }: { rows: EnrollmentRow[] }) {
                 {[
                   [t("col.class"), row.group],
                   [t("col.period"), row.period],
-                  [t("col.campus"), placeLine(row.place, online)],
-                  [t("col.learners"), String(row.learnersCount)],
+                  [t("col.campus"), row.campusLine],
+                  [t("col.learners"), row.learners],
                 ].map(([label, value]) => (
                   <span key={label} className="flex min-w-0 flex-col">
                     <span className="text-xs text-shell-muted">{label}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { activeItem, itemPath } from "@/config/navigation";
+import { extraRoute, highlightedItem, itemPath } from "@/config/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { NavBadge } from "./NavBadge";
@@ -11,13 +11,15 @@ import { focusRing, type ShellData } from "./types";
 export function BottomTabs({ data }: { data: ShellData }) {
   const { nav, labels, badges, text } = data;
   const pathname = usePathname();
-  const current = activeItem(nav, pathname);
+  const current = highlightedItem(nav, pathname);
   // Une rubrique sans onglet mais ouverte depuis Profile (ex. Certificats) active Profile.
   const activeKey =
     current?.mobile === "profile"
       ? nav.items.find((item) => item.group === "profile")?.key
       : current?.key;
   const tabs = nav.items.filter((item) => item.mobile === "tab");
+  // Parcours plein écran (inscription) : la page affiche sa propre barre fixe.
+  if (extraRoute(nav, pathname)?.flow) return null;
 
   return (
     <nav

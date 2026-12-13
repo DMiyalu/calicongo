@@ -1,7 +1,6 @@
 import type {
   ChatFeedItem,
   EnrollmentRow,
-  EnrollmentStatus,
   FeedItem,
   LearnerHome,
   NextSession,
@@ -9,6 +8,7 @@ import type {
   Place,
   ProgramOffer,
   RawEnrollment,
+  RowStatus,
 } from "@/server/learner/types";
 import { isoToDate } from "./dates";
 
@@ -20,9 +20,14 @@ import { isoToDate } from "./dates";
 
 /* --- Règles ------------------------------------------------------------------------ */
 
-const STATUS_RANK: Record<EnrollmentStatus, number> = { en_cours: 0, suspendu: 1, acheve: 2 };
+const STATUS_RANK: Record<RowStatus, number> = {
+  en_cours: 0,
+  pending_assignment: 1,
+  suspendu: 2,
+  acheve: 3,
+};
 
-/** En cours, puis Suspendu, puis Achevé ; à statut égal, du plus récent au plus ancien. */
+/** En cours, En attente d'affectation, puis Suspendu, puis Achevé ; à statut égal, du plus récent au plus ancien. */
 export function sortEnrollments<T extends EnrollmentRow>(rows: readonly T[]): T[] {
   return [...rows].sort(
     (a, b) =>

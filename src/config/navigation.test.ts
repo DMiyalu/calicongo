@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeItem, itemPath, NAVIGATION } from "./navigation";
+import { activeItem, extraRoute, highlightedItem, itemPath, NAVIGATION } from "./navigation";
 
 describe("NAVIGATION", () => {
   it("apprenant : 5 rubriques en 2 groupes + Profile, 5 onglets mobiles", () => {
@@ -43,5 +43,22 @@ describe("activeItem", () => {
   it("itemPath joint la base et la rubrique", () => {
     const chats = nav.items.find((i) => i.key === "chats");
     expect(chats && itemPath(nav, chats)).toBe("/apprenant/chats");
+  });
+});
+
+describe("pages hors menu", () => {
+  const nav = NAVIGATION.apprenant;
+
+  it("l'inscription garde « Accueil » en évidence, sans titre de rubrique", () => {
+    expect(activeItem(nav, "/apprenant/inscription")).toBeUndefined();
+    expect(highlightedItem(nav, "/apprenant/inscription")?.key).toBe("home");
+    expect(highlightedItem(nav, "/apprenant/inscription/paiement/p1")?.key).toBe("home");
+    expect(highlightedItem(nav, "/apprenant/cours/1")?.key).toBe("courses");
+  });
+
+  it("l'inscription est un parcours plein écran sur mobile", () => {
+    expect(extraRoute(nav, "/apprenant/inscription/confirmation/1")?.flow).toBe(true);
+    expect(extraRoute(nav, "/apprenant/test-de-niveau")?.flow).toBeUndefined();
+    expect(extraRoute(nav, "/apprenant/inscriptionx")).toBeUndefined();
   });
 });

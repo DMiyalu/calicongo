@@ -76,6 +76,7 @@ export async function AppShell({
       expand: t("expand"),
       notifications: t("notifications"),
       help: t("help"),
+      back: t("back"),
     },
   };
 

@@ -4,8 +4,9 @@ import { cache } from "react";
 import { learnerHomeDemo } from "@/env.server";
 import { buildLearnerHome } from "@/lib/learner-home";
 import { readSession, SESSION_COOKIE } from "@/lib/session";
+import { enrollmentHomeData } from "./enrollment";
 import { demoLearnerHomeSource } from "./home.mock";
-import type { LearnerHome, LearnerHomeSource } from "./types";
+import type { LearnerHome, LearnerHomeSource, NotificationFeedItem, RawEnrollment } from "./types";
 
 /**
  * Service SERVEUR de l'accueil Apprenant : tout l'accueil en un seul appel.
@@ -31,11 +32,66 @@ export const getLearnerHome = cache(async (): Promise<LearnerHome> => {
   const session = readSession(token);
   const learnerId = session?.sub ?? "";
   const src = source();
-  const [enrollments, notifications, messages, offers] = await Promise.all([
+  const [enrollments, notifications, messages, offers, enrolled] = await Promise.all([
     src.enrollments(learnerId),
     src.notifications(learnerId),
     src.channelLastMessages(learnerId),
     src.publishedOffers(),
+    enrollmentHomeData(),
   ]);
-  return buildLearnerHome({ enrollments, notifications, messages, offers }, new Date());
+  return buildLearnerHome(
+    {
+      enrollments: [...enrollments, ...enrolled.enrollments.map(toRawEnrollment)],
+      notifications: [...notifications, ...enrolled.notifications.map(toFeedNotification)],
+      messages,
+      offers,
+    },
+    new Date(),
+  );
 });
+
+type EnrolledItem = Awaited<ReturnType<typeof enrollmentHomeData>>["enrollments"][number];
+type EnrollmentNotification = Awaited<
+  ReturnType<typeof enrollmentHomeData>
+>["notifications"][number];
+
+/**
+ * Inscriptions faites par le parcours d'inscription (module 06) : l'accueil passe « inscrit »
+ * dès le paiement. Le futur backend les renverra directement dans `enrollments`.
+ */
+function toRawEnrollment(item: EnrolledItem): RawEnrollment {
+  const { enrollment: e } = item;
+  return {
+    id: e.id,
+    program: item.program,
+    shortProgram: item.shortProgram,
+    level: item.level,
+    classCode: e.classId ?? "",
+    room: e.roomName,
+    place: { campus: item.campus, city: item.city },
+    periodStart: item.periodStart,
+    periodEnd: item.periodEnd,
+    learnersCount: 0,
+    status: e.status,
+    timeZone: item.timeZone,
+    sessions: [],
+  };
+}
+
+const NOTIFICATION_SOURCE = {
+  enrollment_confirmed: "Inscription",
+  enrollment_assigned: "Inscription",
+  refund_pending: "Paiements",
+} as const;
+
+function toFeedNotification(n: EnrollmentNotification): NotificationFeedItem {
+  return {
+    kind: "notification",
+    id: n.id,
+    source: NOTIFICATION_SOURCE[n.kind],
+    text: n.text,
+    href: n.href,
+    at: n.at,
+    unread: n.unread,
+  };
+}

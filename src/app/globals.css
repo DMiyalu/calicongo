@@ -132,6 +132,23 @@
   --color-reaction-mine-bg: #eef2f8;
   --color-tag-suspended: #fdf1e1; /* repère « Suspendu » */
   --color-tag-suspended-ink: #9a5b00;
+  /* Inscription (module 06, PROMPT.md §2). */
+  --color-availability-ok: #e6f6ef; /* « 24 places », « Inscriptions ouvertes » */
+  --color-availability-ok-ink: #00754a;
+  --color-availability-few: #fdf1e1; /* peu de places (≤ 5) */
+  --color-availability-few-ink: #9a5b00;
+  --color-availability-full: #f3f4f8; /* « Complet » (option à 55 %, non cliquable) */
+  --color-availability-full-ink: #8a90a0;
+  --color-hold-banner: #f4eedf; /* « Votre place est gardée pendant 19:42 » */
+  --color-hold-banner-ink: #7a5f2a;
+  --color-option-selected: #0d132d; /* bordure + ombre interne de l'option choisie */
+  --color-option-selected-bg: #f8f9fc;
+  --color-step-done: #00a86b; /* étape terminée et trait vers la suivante */
+  --color-status-pending-assignment: #f2a33a; /* « En attente d'affectation » (texte blanc) */
+  --color-operator-mpesa: #e60000;
+  --color-operator-orange: #ff7900;
+  --color-operator-airtel: #ed1c24;
+  --color-operator-afrimoney: #6a2c91;
 
   /* --- Typographie --- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

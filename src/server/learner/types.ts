@@ -7,6 +7,12 @@
 
 export type EnrollmentStatus = "en_cours" | "suspendu" | "acheve";
 
+/**
+ * Statut d'une ligne de « Mes programmes » : en plus, une inscription payée qui attend son
+ * affectation dans une classe et une salle (module 06).
+ */
+export type RowStatus = EnrollmentStatus | "pending_assignment";
+
 /** `online` : séance ou programme « En ligne (Zoom) », sans ville ni salle. */
 export interface Place {
   campus: string;
@@ -41,7 +47,7 @@ export interface EnrollmentRow {
   periodStart: string;
   periodEnd: string;
   learnersCount: number;
-  status: EnrollmentStatus;
+  status: RowStatus;
 }
 
 export interface ChatFeedItem {

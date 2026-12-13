@@ -46,3 +46,10 @@ export const uploadAttachment: Service["uploadAttachment"] = (...a) =>
   service.uploadAttachment(...a);
 export const getAttachment: Service["getAttachment"] = (...a) => service.getAttachment(...a);
 export const chatEvents: Service["events"] = (...a) => service.events(...a);
+
+/**
+ * Ajout d'un apprenant au canal de sa classe, appelé par l'affectation (module 06). Pas de
+ * vérification de session : c'est l'Administration (ou la répartition) qui affecte.
+ */
+export const joinClassChannel: ChatSource["joinClassChannel"] = (userId, input) =>
+  source().joinClassChannel(userId, input);

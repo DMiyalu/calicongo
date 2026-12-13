@@ -46,7 +46,10 @@ export function spaceRedirect(
 
   const nav = NAVIGATION[space.role];
   const rest = pathname.slice(own.length).replace(/\/+$/, "");
-  const routes = [...nav.items.map((item) => item.href), ...(nav.extraRoutes ?? [])];
+  const routes = [
+    ...nav.items.map((item) => item.href),
+    ...(nav.extraRoutes ?? []).map((r) => r.href),
+  ];
   const known = routes.some(
     (href) => rest === href || (href !== "" && rest.startsWith(`${href}/`)),
   );

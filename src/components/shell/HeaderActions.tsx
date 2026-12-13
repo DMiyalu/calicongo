@@ -15,17 +15,20 @@ export function HeaderActions({
   notifications,
   notificationsLabel,
   helpLabel,
+  hideBellOnMobile = false,
 }: {
   notifications: Counter;
   notificationsLabel: string;
   helpLabel: string;
+  /** Parcours plein écran (inscription) : la barre du haut mobile n'a que l'aide. */
+  hideBellOnMobile?: boolean;
 }) {
   const shown = badgeText(notifications.count);
   return (
     <div className="flex flex-none items-center gap-1">
       <button
         type="button"
-        className={iconButton}
+        className={cn(iconButton, hideBellOnMobile && "max-lg:hidden")}
         aria-label={shown ? `${notificationsLabel} · ${notifications.label}` : notificationsLabel}
         title={notificationsLabel}
       >

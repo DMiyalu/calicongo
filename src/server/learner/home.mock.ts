@@ -1,3 +1,4 @@
+import { CLASSIC_LEVEL_PRICE_USD, CLASSIC_PROGRAM } from "@/config/pricing";
 import type { LearnerHomeDemo } from "@/env.server";
 import type {
   ChatFeedItem,
@@ -167,11 +168,36 @@ function channelLastMessages(now: Date): ChatFeedItem[] {
   ];
 }
 
+/** Nombres en toutes lettres (descriptions de l'API, en français). */
+const WORDS = [
+  "zéro",
+  "un",
+  "deux",
+  "trois",
+  "quatre",
+  "cinq",
+  "six",
+  "sept",
+  "huit",
+  "neuf",
+  "dix",
+  "onze",
+  "douze",
+];
+const word = (n: number) => WORDS[n] ?? String(n);
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** « Huit niveaux, de Foundation au Level 7. Dix semaines par niveau. » (src/config/pricing.ts) */
+function classicDescription(): string {
+  const { levels, firstLevel, lastLevel, weeksPerLevel } = CLASSIC_PROGRAM;
+  return `${capitalized(word(levels))} niveaux, de ${firstLevel} au ${lastLevel}. ${capitalized(word(weeksPerLevel))} semaines par niveau.`;
+}
+
 const offers: ProgramOffer[] = [
   {
     id: "cali-classic-english",
     name: "CALI Classic English",
-    description: "Sept niveaux, de Foundation au Level 6. Dix semaines par niveau.",
+    description: classicDescription(),
     imageUrl: null,
     places: [
       { campus: "Gombe", city: "Kinshasa" },
@@ -189,7 +215,7 @@ const offers: ProgramOffer[] = [
     },
     next: { id: "classic-2027-02", start: "2027-02-08", end: "2027-04-17", registrationOpen: true },
     fees: [
-      { label: "perLevel", amount: null, currency: "USD" },
+      { label: "perLevel", amount: CLASSIC_LEVEL_PRICE_USD, currency: "USD" },
       { label: "levelTest", amount: 10, currency: "USD" },
     ],
     detailsUrl: "/programmes/cali-classic-english",

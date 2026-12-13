@@ -31,6 +31,8 @@ export interface ShellData {
     expand: string;
     notifications: string;
     help: string;
+    /** Bouton retour du header mobile (parcours plein écran). */
+    back: string;
   };
 }
 

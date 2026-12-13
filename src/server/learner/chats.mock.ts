@@ -745,6 +745,37 @@ export function demoChatSource(): ChatSource {
       return Promise.resolve(store().attachments.get(attachmentId) ?? null);
     },
 
+    joinClassChannel(userId, input) {
+      const me = demoUser(userId);
+      const s = store();
+      const existing = s.channels.find((c) => c.slug === input.slug);
+      if (existing) {
+        if (!existing.memberIds.includes(me)) {
+          existing.memberIds.push(me);
+          existing.memberCount += 1;
+        }
+        return Promise.resolve();
+      }
+      s.channels.push({
+        id: `ch-${input.slug}`,
+        slug: input.slug,
+        name: input.slug,
+        kind: "class",
+        state: "active",
+        program: input.program,
+        level: input.level,
+        room: input.room,
+        campus: input.campus,
+        city: input.city,
+        timeZone: input.timeZone,
+        description: null,
+        pinnedIds: [],
+        memberIds: [me],
+        memberCount: 1,
+      });
+      return Promise.resolve();
+    },
+
     async *events(userId, signal) {
       const me = demoUser(userId);
       const queue: ChatEvent[] = [];

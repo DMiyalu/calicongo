@@ -170,6 +170,22 @@ export interface ChatSource {
     file: { name: string; mimeType: string; bytes: Uint8Array },
   ): Promise<Attachment>;
   attachment(attachmentId: string): Promise<StoredAttachment | null>;
+  /**
+   * Ajoute l'utilisateur au canal de sa classe (affectation, module 06) ; le canal est
+   * créé s'il n'existe pas encore. Sans effet s'il en est déjà membre.
+   */
+  joinClassChannel(userId: string, channel: ClassChannelInput): Promise<void>;
   /** Flux d'événements de l'utilisateur, jusqu'à `signal.abort()`. */
   events(userId: string, signal: AbortSignal): AsyncIterable<ChatEvent>;
+}
+
+/** Canal d'une classe : nom `programme-level-salle` (« classic-level-3-boston »). */
+export interface ClassChannelInput {
+  slug: string;
+  program: string;
+  level: string;
+  room: string;
+  campus: string;
+  city: string;
+  timeZone: string;
 }
