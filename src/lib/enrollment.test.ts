@@ -17,6 +17,7 @@ import {
   remainingSeats,
   secondsLeft,
   sessionMonth,
+  formatSessionDates,
   toE164,
   usd,
 } from "./enrollment";
@@ -149,6 +150,11 @@ describe("montants, reçus, canaux, étapes", () => {
   it("mois de la session et élision", () => {
     expect(sessionMonth("2027-02-08", "fr")).toBe("février 2027");
     expect(sessionMonth("2027-04-26", "en")).toBe("April 2027");
+    // Mêmes espaces côté serveur et navigateur (pas d'espace fine ni insécable).
+    expect(formatSessionDates("2027-02-08", "2027-04-17", "fr")).toBe("8 févr. – 17 avr. 2027");
+    expect(formatSessionDates("2027-02-08", "2027-04-17", "fr")).not.toMatch(
+      /[\u00a0\u2009\u202f]/,
+    );
     expect(elides("avril")).toBe(true);
     expect(elides("février")).toBe(false);
   });

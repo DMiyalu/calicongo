@@ -176,6 +176,23 @@ export function sessionMonth(start: string, locale: string): string {
   }).format(new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, 1)));
 }
 
+/**
+ * Dates d'une session : « 8 févr. – 17 avr. 2027 ». Rendu par le serveur puis le
+ * navigateur : les versions d'ICU de Node et de Chrome n'utilisent pas les mêmes espaces
+ * (fines ou insécables) autour du tiret de `formatRange`, d'où l'erreur d'hydratation. On les
+ * ramène toutes à une espace simple.
+ */
+export function formatSessionDates(start: string, end: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+    .formatRange(new Date(`${start}T00:00:00Z`), new Date(`${end}T00:00:00Z`))
+    .replace(/[\u00a0\u2009\u202f]/g, " ");
+}
+
 /** Le français élide « de » devant une voyelle : « Session d’avril 2027 ». */
 export function elides(word: string): boolean {
   return /^[aeiouàâéèêîïôûœ]/i.test(word);

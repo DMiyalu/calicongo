@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { elides, formatMoney, sessionMonth } from "@/lib/enrollment";
+import { elides, formatMoney, formatSessionDates, sessionMonth } from "@/lib/enrollment";
 import type { Money, SessionOption, SlotOption } from "@/server/learner/enrollment-types";
 
 /**
@@ -27,12 +27,7 @@ export function useEnrollLabels() {
     sessionMonth: month,
     /** « 8 févr. – 17 avr. 2027 ». */
     sessionDates: (s: Pick<SessionOption, "start" | "end">) =>
-      new Intl.DateTimeFormat(locale, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      }).formatRange(new Date(`${s.start}T00:00:00Z`), new Date(`${s.end}T00:00:00Z`)),
+      formatSessionDates(s.start, s.end, locale),
     /** « 5 déc. 2026 », dans le fuseau du campus. */
     day: (iso: string, timeZone: string) =>
       new Intl.DateTimeFormat(locale, {
