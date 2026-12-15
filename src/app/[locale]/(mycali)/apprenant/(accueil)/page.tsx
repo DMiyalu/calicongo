@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AnnouncementsFeed, type FeedView } from "@/components/learner/home/AnnouncementsFeed";
 import { EnrollmentsTable } from "@/components/learner/home/EnrollmentsTable";
 import { NextSessionCard } from "@/components/learner/home/NextSessionCard";
-import { ProgramOfferCard } from "@/components/learner/home/ProgramOfferCard";
+import { ProgramOffers } from "@/components/learner/home/ProgramOffers";
 import { CollapsibleSection } from "@/components/ui/CollapsibleSection";
 import { buttonLink, buttonOutlineSmall } from "@/components/ui/shell-styles";
 import { Link } from "@/i18n/navigation";
@@ -27,19 +27,7 @@ export default async function LearnerHomePage() {
   const t = await getTranslations("home");
 
   if (home.state === "sans_programme") {
-    return (
-      <div className="flex animate-[rise_0.45s_ease_both] flex-col gap-3">
-        {/* Sur mobile, le header n'a pas de sous-titre : la consigne est rappelée ici. */}
-        <p className="text-sm text-shell-muted lg:hidden">{t("subtitle.new")}</p>
-        <CollapsibleSection id="home-offer" title={t("programs.offer")}>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {home.programs.map((offer) => (
-              <ProgramOfferCard key={offer.id} offer={offer} />
-            ))}
-          </div>
-        </CollapsibleSection>
-      </div>
-    );
+    return <ProgramOffers sectionId="home-offer" offers={home.programs} />;
   }
 
   const locale = await getLocale();

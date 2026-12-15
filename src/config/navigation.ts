@@ -7,7 +7,7 @@ import type { SpaceRole } from "@/lib/roles";
  */
 
 export type NavIconName =
-  "home" | "courses" | "chats" | "payments" | "certificates" | "profile" | "logout";
+  "home" | "courses" | "chats" | "payments" | "certificates" | "onboarding" | "profile" | "logout";
 
 export interface NavItem {
   /** Identifiant stable : 'home', 'courses'… */
@@ -34,6 +34,7 @@ export type ShellLabelKey =
   | "nav.payments"
   | "nav.paymentsShort"
   | "nav.certificates"
+  | "nav.onboarding"
   | "nav.profile";
 
 export interface RoleNav {
@@ -117,6 +118,15 @@ export const NAVIGATION: Record<SpaceRole, RoleNav> = {
         href: "/certificats",
         icon: "certificates",
         labelKey: "nav.certificates",
+        group: "record",
+        mobile: "profile",
+      },
+      {
+        // Offre de programmes, toujours accessible (souscrire à un autre programme).
+        key: "onboarding",
+        href: "/onboarding",
+        icon: "onboarding",
+        labelKey: "nav.onboarding",
         group: "record",
         mobile: "profile",
       },

@@ -50,6 +50,12 @@ export const getLearnerHome = cache(async (): Promise<LearnerHome> => {
   );
 });
 
+/**
+ * Programmes ouverts à l'inscription, quel que soit l'état de l'apprenant : page Onboarding,
+ * où un apprenant déjà inscrit peut souscrire à un autre programme.
+ */
+export const getProgramOffers = cache(async () => source().publishedOffers());
+
 type EnrolledItem = Awaited<ReturnType<typeof enrollmentHomeData>>["enrollments"][number];
 type EnrollmentNotification = Awaited<
   ReturnType<typeof enrollmentHomeData>

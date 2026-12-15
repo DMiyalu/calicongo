@@ -41,6 +41,13 @@ const paths: Record<NavIconName, React.ReactNode> = {
       <path d="M21.5 9.2v5.3" />
     </>
   ),
+  // Boussole : découvrir les programmes.
+  onboarding: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z" />
+    </>
+  ),
   profile: (
     <>
       <circle cx="12" cy="8.3" r="3.8" />

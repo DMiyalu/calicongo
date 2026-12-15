@@ -28,7 +28,7 @@ function enrollSession(offer: ProgramOffer): OfferSession | null {
 }
 
 /**
- * Carte d'un programme ouvert à l'inscription (cas « sans programme ») : photo, nom,
+ * Carte d'un programme ouvert à l'inscription (accueil « sans programme », page Onboarding) : photo, nom,
  * description, campus et villes, session en cours et prochaine session (ou dates de
  * test), frais, puis « Voir le programme » et « S'inscrire ».
  */
