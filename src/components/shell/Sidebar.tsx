@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
 import { highlightedItem, itemPath, type NavItem } from "@/config/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -10,40 +9,17 @@ import { NavIcon } from "./NavIcon";
 import { ProfileCard } from "./ProfileCard";
 import { NavBadge } from "./NavBadge";
 import { ActiveBar, sideItem } from "./SideItem";
-import { SidebarToggle } from "./SidebarToggle";
-import type { SideState } from "./sidebar-state";
 import { focusRing, type ShellData } from "./types";
-
-const WIDE = "(min-width: 80rem)";
-
-function subscribeWide(onChange: () => void) {
-  const query = window.matchMedia(WIDE);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-/** 248 px ouverte, 64 px repliée (icônes seules). */
-const width: Record<SideState, string> = {
-  open: "w-62",
-  closed: "w-16",
-  auto: "w-16 xl:w-62",
-};
 
 /**
  * Sidebar plate (ordinateur), séparée du contenu par une ligne verticale du haut jusqu'en
- * bas de l'écran ; la flèche de repli est posée sur la ligne. Lit uniquement la
- * configuration du profil.
+ * bas de l'écran. Toujours repliée (64 px, icônes seules) : elle s'ouvre (248 px) au
+ * survol ou au clavier (:hover / focus clavier, variantes side-open / side-closed de
+ * globals.css), en surimpression sur le contenu, et se referme dès qu'on la quitte. Lit uniquement la configuration du profil.
  */
 export function Sidebar({ data }: { data: ShellData }) {
   const { nav, labels, badges, user, text } = data;
   const pathname = usePathname();
-  const [side, setSide] = useState<SideState>(data.side);
-  const wide = useSyncExternalStore(
-    subscribeWide,
-    () => window.matchMedia(WIDE).matches,
-    () => true,
-  );
-  const open = side === "auto" ? wide : side === "open";
   const current = highlightedItem(nav, pathname);
   const main = nav.items.filter((item) => item.group === "main");
   const record = nav.items.filter((item) => item.group === "record");
@@ -58,7 +34,6 @@ export function Sidebar({ data }: { data: ShellData }) {
         <Link
           href={itemPath(nav, item)}
           aria-current={active ? "page" : undefined}
-          title={open ? undefined : label}
           className={cn(
             sideItem,
             active ? "bg-nav-active font-semibold text-navy" : "text-shell-ink",
@@ -79,22 +54,12 @@ export function Sidebar({ data }: { data: ShellData }) {
   };
 
   return (
-    <div
-      data-side={side}
-      className={cn(
-        "sticky top-0 z-40 hidden h-dvh flex-none border-r border-shell-line bg-app-bg transition-[width] duration-300 ease-cali lg:block",
-        width[side],
-      )}
-    >
-      <SidebarToggle
-        open={open}
-        onChange={setSide}
-        collapseLabel={text.collapse}
-        expandLabel={text.expand}
-      />
+    // Emplacement fixe de 64 px : le contenu ne bouge pas quand la sidebar s'ouvre.
+    <div className="sticky top-0 z-40 hidden h-dvh w-16 flex-none lg:block">
       <nav
         aria-label={text.space}
-        className="flex h-full flex-col gap-1 overflow-x-hidden overflow-y-auto px-3 pb-3.5 side-closed:px-2.5"
+        data-side=""
+        className="absolute inset-y-0 left-0 flex w-16 flex-col gap-1 overflow-x-hidden overflow-y-auto border-r border-shell-line bg-app-bg px-2.5 pb-3.5 transition-[width,box-shadow] duration-300 ease-cali hover:w-62 hover:px-3 hover:shadow-sidebar-open has-focus-visible:w-62 has-focus-visible:px-3 has-focus-visible:shadow-sidebar-open"
       >
         <Link
           href="/"
@@ -136,10 +101,9 @@ export function Sidebar({ data }: { data: ShellData }) {
               initials={user.initials}
               subtitle={user.subtitle}
               active={current?.key === profile.key}
-              open={open}
             />
           ) : null}
-          <LogoutButton locale={data.locale} label={text.logout} open={open} />
+          <LogoutButton locale={data.locale} label={text.logout} />
         </div>
       </nav>
     </div>

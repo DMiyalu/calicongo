@@ -1,6 +1,5 @@
 import type { RoleNav } from "@/config/navigation";
 import type { Locale } from "@/i18n/routing";
-import type { SideState } from "./sidebar-state";
 
 /** Compteur affiché (badge) et son libellé pour les lecteurs d'écran. */
 export interface Counter {
@@ -12,7 +11,6 @@ export interface Counter {
 export interface ShellData {
   nav: RoleNav;
   locale: Locale;
-  side: SideState;
   /** Libellés résolus par rubrique (clé = NavItem.key). */
   labels: Record<string, { label: string; short: string }>;
   /** Badges par rubrique : valeur et libellé lu par les lecteurs d'écran. */
@@ -27,8 +25,6 @@ export interface ShellData {
     publicSite: string;
     myRecord: string;
     logout: string;
-    collapse: string;
-    expand: string;
     notifications: string;
     help: string;
     /** Bouton retour du header mobile (parcours plein écran). */

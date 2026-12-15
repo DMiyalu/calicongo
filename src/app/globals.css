@@ -2,26 +2,15 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Sidebar des espaces connectés : état porté par [data-side] sur la coque.
-   `auto` (aucun choix mémorisé) : repliée de 1024 à 1279 px, ouverte au-delà. */
+/* Sidebar des espaces connectés ([data-side]) : repliée, ouverte au survol ou au clavier. */
 @custom-variant side-open {
-  [data-side="open"] & {
+  [data-side]:is(:hover, :has(:focus-visible)) & {
     @slot;
-  }
-  @media (width >= 80rem) {
-    [data-side="auto"] & {
-      @slot;
-    }
   }
 }
 @custom-variant side-closed {
-  [data-side="closed"] & {
+  [data-side]:not(:hover, :has(:focus-visible)) & {
     @slot;
-  }
-  @media (width < 80rem) {
-    [data-side="auto"] & {
-      @slot;
-    }
   }
 }
 
@@ -203,7 +192,7 @@
   --shadow-segment: 0 1px 3px rgb(13 19 45 / 0.14);
   --shadow-menu: 0 18px 40px rgb(13 19 45 / 0.16);
   --shadow-flag: 0 0 0 1px rgb(13 19 45 / 0.12);
-  --shadow-sidebar-toggle: 0 1px 3px rgb(13 19 45 / 0.1); /* flèche de repli */
+  --shadow-sidebar-open: 4px 0 16px rgb(13 19 45 / 0.08); /* sidebar ouverte au survol */
 
   /* --- Rayons --- */
   --radius-card: 1.5rem; /* 24px */

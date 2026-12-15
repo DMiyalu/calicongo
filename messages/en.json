@@ -705,8 +705,6 @@
       "myRecord": "My record"
     },
     "logout": "Sign out",
-    "collapse": "Collapse menu",
-    "expand": "Expand menu",
     "space": {
       "apprenant": "Learner space",
       "formateur": "Trainer space",

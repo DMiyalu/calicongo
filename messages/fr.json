@@ -709,8 +709,6 @@
       "myRecord": "Mon dossier"
     },
     "logout": "Se déconnecter",
-    "collapse": "Réduire le menu",
-    "expand": "Agrandir le menu",
     "space": {
       "apprenant": "Espace apprenant",
       "formateur": "Espace formateur",

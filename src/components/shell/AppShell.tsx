@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { NAVIGATION } from "@/config/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -8,15 +7,14 @@ import type { Session } from "@/lib/session";
 import { AppHeader } from "./AppHeader";
 import { BottomTabs } from "./BottomTabs";
 import { Sidebar } from "./Sidebar";
-import { parseSide, SIDEBAR_COOKIE } from "./sidebar-state";
 import type { ShellData } from "./types";
 
 /**
  * Coque COMMUNE des espaces connectés (tous les profils), style monday : fond blanc,
- * sidebar repliable séparée du contenu par une ligne verticale, header à droite de la
+ * sidebar repliée (ouverte au survol) séparée du contenu par une ligne verticale, header à droite de la
  * ligne (titre, sous-titre, notifications, aide) ; barre du haut et onglets sur mobile. Le profil n'intervient que
  * via sa configuration (src/config/navigation.ts) : aucun profil n'est cité ici.
- * À rendre dans un <Suspense> (cookies de session et de préférence).
+ * À rendre dans un <Suspense> (cookie de session).
  */
 export async function AppShell({
   role,
@@ -38,7 +36,6 @@ export async function AppShell({
   const nav = NAVIGATION[role];
   const t = await getTranslations("shell");
   const tc = await getTranslations("common");
-  const side = parseSide((await cookies()).get(SIDEBAR_COOKIE)?.value);
   const [user, unreadNotifications] = await Promise.all([
     getShellUser(session, locale),
     getUnreadNotifications(role),
@@ -58,7 +55,6 @@ export async function AppShell({
   const data: ShellData = {
     nav,
     locale,
-    side,
     labels,
     badges,
     notifications: {
@@ -72,8 +68,6 @@ export async function AppShell({
       publicSite: t("publicSite"),
       myRecord: t("nav.myRecord"),
       logout: t("logout"),
-      collapse: t("collapse"),
-      expand: t("expand"),
       notifications: t("notifications"),
       help: t("help"),
       back: t("back"),

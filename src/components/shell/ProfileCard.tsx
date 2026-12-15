@@ -12,7 +12,6 @@ export function ProfileCard({
   initials,
   subtitle,
   active,
-  open,
 }: {
   href: string;
   /** Libellé de la rubrique (« Profile »). */
@@ -21,13 +20,11 @@ export function ProfileCard({
   initials: string | null;
   subtitle: string;
   active: boolean;
-  open: boolean;
 }) {
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      title={open ? undefined : `${label} · ${name}`}
       className={cn(sideItem, "h-13 px-2", active && "bg-nav-active", focusRing)}
     >
       <ActiveBar active={active} />
